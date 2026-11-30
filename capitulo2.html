@@ -450,7 +450,6 @@ window.Quarto = {
   <li><a href="#matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov" id="toc-matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov" class="nav-link" data-scroll-target="#matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov"><span class="header-section-number">5.2.2</span> Matriz Generadora Infinitesimal <span class="math inline">\(Q\)</span> y Ecuaciones de Kolmogorov</a></li>
   <li><a href="#ecuaciones-diferenciales-de-kolmogorov" id="toc-ecuaciones-diferenciales-de-kolmogorov" class="nav-link" data-scroll-target="#ecuaciones-diferenciales-de-kolmogorov"><span class="header-section-number">5.2.3</span> Ecuaciones diferenciales de Kolmogorov</a></li>
   <li><a href="#la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores" id="toc-la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores" class="nav-link" data-scroll-target="#la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores"><span class="header-section-number">5.2.4</span> La matriz exponencial <span class="math inline">\(P(t) = e^{Qt}\)</span> como semigrupo de operadores</a></li>
-  <li><a href="#ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo" id="toc-ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo" class="nav-link" data-scroll-target="#ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo"><span class="header-section-number">5.2.5</span> Ecuaciones de Chapman-Kolmogorov y propiedad de semigrupo</a></li>
   </ul></li>
   <li><a href="#modelos-ocultos-de-markov-categóricos" id="toc-modelos-ocultos-de-markov-categóricos" class="nav-link" data-scroll-target="#modelos-ocultos-de-markov-categóricos"><span class="header-section-number">5.3</span> Modelos Ocultos de Markov Categóricos</a>
   <ul class="collapse">
@@ -616,9 +615,9 @@ q_{ii} = \lim_{h \to 0^+} \frac{p_{ii}(h) - 1}{h} = \lim_{h \to 0^+} \frac{-\sum
 <p>La relación fundamental entre las probabilidades de transición en distintos horizontes temporales viene dada por las ecuaciones de Chapman-Kolmogorov.</p>
 </section>
 <div id="imp-chapman-kolmogorov">
-<section id="ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo" class="level3" data-number="5.2.5">
-<h3 data-number="5.2.5" class="anchored" data-anchor-id="ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo"><span class="header-section-number">5.2.5</span> Ecuaciones de Chapman-Kolmogorov y propiedad de semigrupo</h3>
-<p>Para cualesquiera tiempos <span class="math inline">\(s, t \ge 0\)</span> e índices <span class="math inline">\(i, j \in S\)</span>, condicionando respecto al estado intermedio <span class="math inline">\(X(s) = k\)</span> y aplicando la propiedad de Markov (<a href="#eq-propiedad-markov" class="quarto-xref">Ecuación&nbsp;<span>5.1</span></a>), se obtiene:</p>
+<section id="ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo">Ecuaciones de Chapman-Kolmogorov y propiedad de semigrupo</h3>
+<p>Para cualesquiera tiempos <span class="math inline">\(s, t \ge 0\)</span> e índices <span class="math inline">\(i, j \in S\)</span>, condicionando respecto al estado intermedio <span class="math inline">\(X(t) = k\)</span> y aplicando la propiedad de Markov (<a href="#eq-propiedad-markov" class="quarto-xref">Ecuación&nbsp;<span>5.1</span></a>), se obtiene:</p>
 <p><span id="eq-chapman"><span class="math display">\[
 p_{ij}(t + s) = \sum_{k \in S} p_{ik}(t)\, p_{kj}(s).
 \tag{5.6}\]</span></span></p>
@@ -643,8 +642,8 @@ Figura&nbsp;5.1: La probabilidad de transición <span class="math inline">\(p_{i
 P(t) = e^{Qt} := \sum_{n=0}^{\infty} \frac{(Qt)^n}{n!} = I + Qt + \frac{Q^2 t^2}{2!} + \frac{Q^3 t^3}{3!} + \cdots
 \tag{5.7}\]</span></span></p>
 <p>La serie de potencias (<a href="#eq-exponencial-matricial" class="quarto-xref">Ecuación&nbsp;<span>5.7</span></a>) converge absolutamente para todo <span class="math inline">\(t \in \mathbb{R}\)</span> y garantiza tanto la propiedad de semigrupo <span class="math inline">\(e^{Q(t+s)} = e^{Qt}e^{Qs}\)</span> como la conservación de la estocasticidad de <span class="math inline">\(P(t)\)</span> para todo <span class="math inline">\(t \ge 0\)</span>.</p>
-<section id="discretización-espacial-hacia-la-cadena-embebida" class="level4" data-number="5.2.5.1">
-<h4 data-number="5.2.5.1" class="anchored" data-anchor-id="discretización-espacial-hacia-la-cadena-embebida"><span class="header-section-number">5.2.5.1</span> Discretización espacial hacia la cadena embebida</h4>
+<section id="discretización-espacial-hacia-la-cadena-embebida" class="level4" data-number="5.2.4.1">
+<h4 data-number="5.2.4.1" class="anchored" data-anchor-id="discretización-espacial-hacia-la-cadena-embebida"><span class="header-section-number">5.2.4.1</span> Discretización espacial hacia la cadena embebida</h4>
 <p>En el análisis computacional de imágenes de glifos náhuatl, el dominio espacial se muestrea mediante una ventana deslizante vertical a pasos constantes <span class="math inline">\(\Delta t = 1\)</span> (correspondientes al <em>stride</em> horizontal). Evaluando el semigrupo <span class="math inline">\(P(t)\)</span> en los instantes discretos <span class="math inline">\(t_k = k\Delta t\)</span> (<span class="math inline">\(k = 1, 2, \dots, T\)</span>), se induce una Cadena de Markov a Tiempo Discreto <span class="math inline">\(\{X_k\}_{k=1}^T\)</span> cuya matriz de transición de un paso es invariante:</p>
 <p><span id="eq-discretizacion-cadena"><span class="math display">\[
 A = P(\Delta t) = e^{Q\Delta t} = [a_{ij}]_{i,j \in S}, \qquad \text{donde } a_{ij} = \mathbb{P}(X_{k+1} = j \mid X_k = i).
