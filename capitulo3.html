@@ -457,16 +457,26 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#stride" id="toc-stride" class="nav-link" data-scroll-target="#stride"><span class="header-section-number">6.5.1</span> Stride</a></li>
   <li><a href="#padding" id="toc-padding" class="nav-link" data-scroll-target="#padding"><span class="header-section-number">6.5.2</span> Padding</a></li>
-  <li><a href="#función-de-activación" id="toc-función-de-activación" class="nav-link" data-scroll-target="#función-de-activación"><span class="header-section-number">6.5.3</span> Función de activación</a></li>
-  <li><a href="#pooling" id="toc-pooling" class="nav-link" data-scroll-target="#pooling"><span class="header-section-number">6.5.4</span> Pooling</a></li>
-  <li><a href="#capas-completamente-conectadas" id="toc-capas-completamente-conectadas" class="nav-link" data-scroll-target="#capas-completamente-conectadas"><span class="header-section-number">6.5.5</span> Capas completamente conectadas</a></li>
-  <li><a href="#aplicación-de-la-función-de-activación" id="toc-aplicación-de-la-función-de-activación" class="nav-link" data-scroll-target="#aplicación-de-la-función-de-activación"><span class="header-section-number">6.5.6</span> Aplicación de la función de activación</a></li>
-  <li><a href="#función-de-pérdida" id="toc-función-de-pérdida" class="nav-link" data-scroll-target="#función-de-pérdida"><span class="header-section-number">6.5.7</span> Función de pérdida</a></li>
-  <li><a href="#entrenamiento" id="toc-entrenamiento" class="nav-link" data-scroll-target="#entrenamiento"><span class="header-section-number">6.5.8</span> Entrenamiento</a></li>
-  <li><a href="#método-del-descenso-del-gradiente" id="toc-método-del-descenso-del-gradiente" class="nav-link" data-scroll-target="#método-del-descenso-del-gradiente"><span class="header-section-number">6.5.9</span> Método del descenso del gradiente</a></li>
-  <li><a href="#dropout" id="toc-dropout" class="nav-link" data-scroll-target="#dropout"><span class="header-section-number">6.5.10</span> Dropout</a></li>
-  <li><a href="#optimización" id="toc-optimización" class="nav-link" data-scroll-target="#optimización"><span class="header-section-number">6.5.11</span> Optimización</a></li>
   </ul></li>
+  <li><a href="#función-de-activación" id="toc-función-de-activación" class="nav-link" data-scroll-target="#función-de-activación"><span class="header-section-number">6.6</span> Función de activación</a></li>
+  <li><a href="#pooling" id="toc-pooling" class="nav-link" data-scroll-target="#pooling"><span class="header-section-number">6.7</span> Pooling</a></li>
+  <li><a href="#capas-completamente-conectadas" id="toc-capas-completamente-conectadas" class="nav-link" data-scroll-target="#capas-completamente-conectadas"><span class="header-section-number">6.8</span> Capas completamente conectadas</a></li>
+  <li><a href="#aplicación-de-la-función-de-activación" id="toc-aplicación-de-la-función-de-activación" class="nav-link" data-scroll-target="#aplicación-de-la-función-de-activación"><span class="header-section-number">6.9</span> Aplicación de la función de activación</a></li>
+  <li><a href="#función-de-pérdida" id="toc-función-de-pérdida" class="nav-link" data-scroll-target="#función-de-pérdida"><span class="header-section-number">6.10</span> Función de pérdida</a>
+  <ul class="collapse">
+  <li><a href="#entrenamiento" id="toc-entrenamiento" class="nav-link" data-scroll-target="#entrenamiento"><span class="header-section-number">6.10.1</span> Entrenamiento</a></li>
+  </ul></li>
+  <li><a href="#método-del-descenso-del-gradiente" id="toc-método-del-descenso-del-gradiente" class="nav-link" data-scroll-target="#método-del-descenso-del-gradiente"><span class="header-section-number">6.11</span> Método del descenso del gradiente</a>
+  <ul class="collapse">
+  <li><a href="#regla-de-la-cadena-y-retropropagación" id="toc-regla-de-la-cadena-y-retropropagación" class="nav-link" data-scroll-target="#regla-de-la-cadena-y-retropropagación"><span class="header-section-number">6.11.1</span> Regla de la cadena y retropropagación</a></li>
+  </ul></li>
+  <li><a href="#regularización" id="toc-regularización" class="nav-link" data-scroll-target="#regularización"><span class="header-section-number">6.12</span> Regularización</a>
+  <ul class="collapse">
+  <li><a href="#sobreajuste" id="toc-sobreajuste" class="nav-link" data-scroll-target="#sobreajuste"><span class="header-section-number">6.12.1</span> Sobreajuste</a></li>
+  <li><a href="#penalización-de-parámetros-weight-decay" id="toc-penalización-de-parámetros-weight-decay" class="nav-link" data-scroll-target="#penalización-de-parámetros-weight-decay"><span class="header-section-number">6.12.2</span> Penalización de parámetros (Weight Decay)</a></li>
+  <li><a href="#dropout" id="toc-dropout" class="nav-link" data-scroll-target="#dropout"><span class="header-section-number">6.12.3</span> Dropout</a></li>
+  </ul></li>
+  <li><a href="#optimización" id="toc-optimización" class="nav-link" data-scroll-target="#optimización"><span class="header-section-number">6.13</span> Optimización</a></li>
   </ul>
 </nav>
     </div>
@@ -926,8 +936,9 @@ Figura&nbsp;6.6: Ejemplo de convolución con y sin padding. La incorporación de
 </figure>
 </div>
 </section>
-<section id="función-de-activación" class="level3" data-number="6.5.3">
-<h3 data-number="6.5.3" class="anchored" data-anchor-id="función-de-activación"><span class="header-section-number">6.5.3</span> Función de activación</h3>
+</section>
+<section id="función-de-activación" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="función-de-activación"><span class="header-section-number">6.6</span> Función de activación</h2>
 <p>Una función de activación es una aplicación no lineal que se introduce después de una transformación afín, con el objetivo de dotar al modelo de la capacidad de aproximar funciones no lineales.</p>
 <p><strong>Definición</strong></p>
 <p>Sea <span class="math inline">\(x \in \mathbb{R}^n\)</span> un vector de entrada, <span class="math inline">\(w \in \mathbb{R}^n\)</span> un vector de pesos y <span class="math inline">\(b \in \mathbb{R}\)</span> un sesgo. Se define la preactivación como:</p>
@@ -1006,8 +1017,8 @@ f_\theta = \sigma_L \circ T_L \circ \cdots \circ \sigma_1 \circ T_1
 T_i(x) = W_i x + b_i
 \]</span></p>
 </section>
-<section id="pooling" class="level3" data-number="6.5.4">
-<h3 data-number="6.5.4" class="anchored" data-anchor-id="pooling"><span class="header-section-number">6.5.4</span> Pooling</h3>
+<section id="pooling" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="pooling"><span class="header-section-number">6.7</span> Pooling</h2>
 <p>El <em>pooling</em> es una operación que reduce la dimensión espacial de la representación, conservando las características más relevantes <span class="citation" data-cites="lecun1998 goodfellow2016">(<a href="referencias.html#ref-lecun1998" role="doc-biblioref">LeCun et&nbsp;al. 1998</a>; <a href="referencias.html#ref-goodfellow2016" role="doc-biblioref">Goodfellow, Bengio, y Courville 2016</a>)</span>. Esta operación se aplica de manera independiente en cada canal del tensor de entrada.</p>
 <p>Sea:</p>
 <p><span class="math display">\[
@@ -1051,8 +1062,8 @@ Figura&nbsp;6.8: En la parte superior de la figura se ilustra el funcionamiento 
 <p>El pooling puede interpretarse como una forma de resumen local de la información. En el caso del max pooling, se selecciona la característica más prominente dentro de cada región, mientras que el average pooling produce una media de las intensidades.</p>
 <p>En arquitecturas profundas, el pooling contribuye a la construcción de representaciones más abstractas, al reducir progresivamente la resolución espacial.</p>
 </section>
-<section id="capas-completamente-conectadas" class="level3" data-number="6.5.5">
-<h3 data-number="6.5.5" class="anchored" data-anchor-id="capas-completamente-conectadas"><span class="header-section-number">6.5.5</span> Capas completamente conectadas</h3>
+<section id="capas-completamente-conectadas" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="capas-completamente-conectadas"><span class="header-section-number">6.8</span> Capas completamente conectadas</h2>
 <p>Las capas completamente conectadas (<em>Fully Connected</em>, FC) constituyen la etapa final de una red neuronal convolucional. Su función es combinar las características extraídas por las capas anteriores para realizar la tarea de clasificación o regresión.</p>
 <p><strong>Vectorización de la entrada</strong></p>
 <p>Sea:</p>
@@ -1075,8 +1086,8 @@ z = Wx + b
 <li><span class="math inline">\(k\)</span> es el número de neuronas en la capa</li>
 </ul>
 </section>
-<section id="aplicación-de-la-función-de-activación" class="level3" data-number="6.5.6">
-<h3 data-number="6.5.6" class="anchored" data-anchor-id="aplicación-de-la-función-de-activación"><span class="header-section-number">6.5.6</span> Aplicación de la función de activación</h3>
+<section id="aplicación-de-la-función-de-activación" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="aplicación-de-la-función-de-activación"><span class="header-section-number">6.9</span> Aplicación de la función de activación</h2>
 <p>La salida de la capa está dada por:</p>
 <p><span id="eq-fc-activacion"><span class="math display">\[
 y = \sigma(z)
@@ -1102,8 +1113,8 @@ y = \sigma(z)
 <p><strong>Observación</strong></p>
 <p>Debido al elevado número de parámetros, las capas completamente conectadas son más propensas al sobreajuste. Por esta razón, en arquitecturas modernas, su uso se reduce o se reemplaza parcialmente mediante técnicas como <em>global average pooling</em>.</p>
 </section>
-<section id="función-de-pérdida" class="level3" data-number="6.5.7">
-<h3 data-number="6.5.7" class="anchored" data-anchor-id="función-de-pérdida"><span class="header-section-number">6.5.7</span> Función de pérdida</h3>
+<section id="función-de-pérdida" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="función-de-pérdida"><span class="header-section-number">6.10</span> Función de pérdida</h2>
 <p>La función de pérdida (<em>loss function</em>) cuantifica la discrepancia entre las predicciones del modelo y los valores reales. Constituye el criterio fundamental que guía el proceso de entrenamiento, ya que permite evaluar la calidad de las predicciones y definir un objetivo de optimización.</p>
 <p><strong>Definición general</strong></p>
 <p>Sea <span class="math inline">\(f_\theta(x)\)</span> la salida del modelo para una entrada <span class="math inline">\(x\)</span>, y sea <span class="math inline">\(y\)</span> la etiqueta real asociada. Una función de pérdida se define como:</p>
@@ -1141,17 +1152,17 @@ J(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}(f_\theta(x_i), y_i)
 \theta^* = \arg\min_{\theta} J(\theta)
 \tag{6.37}\]</span></span></p>
 <p>Este problema se resuelve típicamente mediante métodos de optimización iterativos, como el descenso por gradiente y sus variantes.</p>
-</section>
-<section id="entrenamiento" class="level3" data-number="6.5.8">
-<h3 data-number="6.5.8" class="anchored" data-anchor-id="entrenamiento"><span class="header-section-number">6.5.8</span> Entrenamiento</h3>
+<section id="entrenamiento" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="entrenamiento"><span class="header-section-number">6.10.1</span> Entrenamiento</h3>
 <p>El entrenamiento de una red neuronal convolucional consiste en ajustar los parámetros <span class="math inline">\(\theta\)</span> del modelo con el objetivo de minimizar la función de pérdida definida previamente.</p>
 <p>Dado un conjunto de datos <span class="math inline">\(\{(x_i, y_i)\}_{i=1}^{N}\)</span>, el problema de entrenamiento puede formularse como:</p>
 <p><span id="eq-entrenamiento"><span class="math display">\[
 \min_{\theta} J(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}(f_\theta(x_i), y_i)
 \tag{6.38}\]</span></span></p>
 </section>
-<section id="método-del-descenso-del-gradiente" class="level3" data-number="6.5.9">
-<h3 data-number="6.5.9" class="anchored" data-anchor-id="método-del-descenso-del-gradiente"><span class="header-section-number">6.5.9</span> Método del descenso del gradiente</h3>
+</section>
+<section id="método-del-descenso-del-gradiente" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="método-del-descenso-del-gradiente"><span class="header-section-number">6.11</span> Método del descenso del gradiente</h2>
 <p>Considérese el problema de optimización irrestricta</p>
 <p><span class="math display">\[
 \min_{x \in \mathbb{R}^n} f(x),
@@ -1288,7 +1299,8 @@ y_{k+1} = (1 - 2\alpha)y_k.
 \frac{dx(t)}{dt} = -\nabla f(x(t)),
 \]</span></p>
 <p>conocida como flujo de gradiente (<em>gradient flow</em>). Esta ecuación describe una dinámica continua en la cual el sistema evoluciona siguiendo la dirección de máximo decrecimiento de la función energía <span class="math inline">\(f\)</span>.</p>
-<p><strong>Regla de la cadena y retropropagación</strong></p>
+<section id="regla-de-la-cadena-y-retropropagación" class="level3" data-number="6.11.1">
+<h3 data-number="6.11.1" class="anchored" data-anchor-id="regla-de-la-cadena-y-retropropagación"><span class="header-section-number">6.11.1</span> Regla de la cadena y retropropagación</h3>
 <p>El cálculo del gradiente en redes neuronales profundas se realiza mediante el algoritmo de retropropagación (<em>backpropagation</em>), el cual se basa en la aplicación sistemática de la regla de la cadena <span class="citation" data-cites="rumelhart1986">(<a href="referencias.html#ref-rumelhart1986" role="doc-biblioref">Rumelhart, Hinton, y Williams 1986</a>)</span>.</p>
 <p>Sea una red expresada como:</p>
 <p><span class="math display">\[
@@ -1300,12 +1312,18 @@ f_\theta = f^{(L)} \circ \cdots \circ f^{(1)}
 \nabla_{\theta^{(l)}} J(\theta)
 \]</span></p>
 <p>para cada capa <span class="math inline">\(l\)</span> de la red.</p>
-<p><strong>Regularización</strong></p>
+</section>
+</section>
+<section id="regularización" class="level2" data-number="6.12">
+<h2 data-number="6.12" class="anchored" data-anchor-id="regularización"><span class="header-section-number">6.12</span> Regularización</h2>
 <p>En el entrenamiento de redes neuronales, es común que el modelo se ajuste excesivamente a los datos de entrenamiento, fenómeno conocido como sobreajuste (<em>overfitting</em>). En este caso, el modelo presenta un buen desempeño en los datos de entrenamiento, pero generaliza pobremente a datos no vistos.</p>
 <p>La regularización consiste en un conjunto de técnicas diseñadas para mejorar la capacidad de generalización del modelo <span class="citation" data-cites="goodfellow2016">(<a href="referencias.html#ref-goodfellow2016" role="doc-biblioref">Goodfellow, Bengio, y Courville 2016</a>)</span>.</p>
-<p><strong>Sobreajuste</strong></p>
+<section id="sobreajuste" class="level3" data-number="6.12.1">
+<h3 data-number="6.12.1" class="anchored" data-anchor-id="sobreajuste"><span class="header-section-number">6.12.1</span> Sobreajuste</h3>
 <p>El sobreajuste ocurre cuando el modelo aprende no solo las características relevantes del problema, sino también el ruido presente en los datos. Esto suele suceder cuando el modelo tiene una alta capacidad de representación en relación con la cantidad de datos disponibles.</p>
-<p><strong>Penalización de parámetros (Weight Decay)</strong></p>
+</section>
+<section id="penalización-de-parámetros-weight-decay" class="level3" data-number="6.12.2">
+<h3 data-number="6.12.2" class="anchored" data-anchor-id="penalización-de-parámetros-weight-decay"><span class="header-section-number">6.12.2</span> Penalización de parámetros (Weight Decay)</h3>
 <p>Una estrategia común consiste en añadir un término de penalización a la función de costo:</p>
 <p><span id="eq-weight-decay"><span class="math display">\[
 J(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}(f_\theta(x_i), y_i) + \lambda \|\theta\|^2
@@ -1317,8 +1335,8 @@ J(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}(f_\theta(x_i), y_i) + \lambda
 </ul>
 <p>Este término penaliza valores grandes de los parámetros, favoreciendo modelos más simples.</p>
 </section>
-<section id="dropout" class="level3" data-number="6.5.10">
-<h3 data-number="6.5.10" class="anchored" data-anchor-id="dropout"><span class="header-section-number">6.5.10</span> Dropout</h3>
+<section id="dropout" class="level3" data-number="6.12.3">
+<h3 data-number="6.12.3" class="anchored" data-anchor-id="dropout"><span class="header-section-number">6.12.3</span> Dropout</h3>
 <p>El <em>dropout</em> es una técnica de regularización utilizada en redes neuronales profundas cuyo objetivo principal es reducir el sobreajuste y mejorar la capacidad de generalización del modelo <span class="citation" data-cites="srivastava2014">(<a href="referencias.html#ref-srivastava2014" role="doc-biblioref">Srivastava et&nbsp;al. 2014</a>)</span>. La idea esencial consiste en introducir aleatoriedad durante el entrenamiento mediante la desactivación temporal de neuronas. Como consecuencia, en cada iteración se entrena efectivamente una subred distinta de la arquitectura original.</p>
 <p>Consideremos una capa neuronal cuya entrada es un vector</p>
 <p><span class="math display">\[
@@ -1396,8 +1414,9 @@ h_i.
 <p>En el caso particular de las capas convolucionales, dado que los píxeles adyacentes dentro de un mismo mapa de activación poseen una fuerte correlación espacial, se emplea la extensión denominada <em>SpatialDropout2D</em>, la cual anula mapas de características completos <span class="math inline">\(Y(:,:,f)\)</span> en lugar de unidades individuales, garantizando una regularización efectiva sobre tensores tridimensionales.</p>
 <p>Aunque arquitecturas modernas incorporan otros mecanismos de regularización, como <em>Batch Normalization</em> y conexiones residuales, el dropout continúa siendo una herramienta fundamental, especialmente en redes densas tradicionales y en problemas donde la cantidad de datos disponibles es limitada.</p>
 </section>
-<section id="optimización" class="level3" data-number="6.5.11">
-<h3 data-number="6.5.11" class="anchored" data-anchor-id="optimización"><span class="header-section-number">6.5.11</span> Optimización</h3>
+</section>
+<section id="optimización" class="level2" data-number="6.13">
+<h2 data-number="6.13" class="anchored" data-anchor-id="optimización"><span class="header-section-number">6.13</span> Optimización</h2>
 <p>El proceso de entrenamiento de una red neuronal implica la resolución de un problema de optimización en alta dimensión. En la práctica, este problema se aborda mediante métodos iterativos basados en gradiente <span class="citation" data-cites="goodfellow2016">(<a href="referencias.html#ref-goodfellow2016" role="doc-biblioref">Goodfellow, Bengio, y Courville 2016</a>)</span>.</p>
 <p><strong>Descenso por gradiente estocástico (SGD)</strong></p>
 <p>En lugar de utilizar todo el conjunto de datos en cada iteración, el <em>Stochastic Gradient Descent</em> (SGD) emplea subconjuntos (<em>mini-batches</em>):</p>
@@ -1449,7 +1468,6 @@ Rumelhart, David E., Geoffrey E. Hinton, y Ronald J. Williams. 1986. <span>«Lea
 Srivastava, Nitish, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, y Ruslan Salakhutdinov. 2014. <span>«Dropout: A Simple Way to Prevent Neural Networks from Overfitting»</span>. <em>Journal of Machine Learning Research</em> 15 (56): 1929-58. <a href="http://jmlr.org/papers/v15/srivastava14a.html">http://jmlr.org/papers/v15/srivastava14a.html</a>.
 </div>
 </div>
-</section>
 </section>
 
 </main> <!-- /main -->
