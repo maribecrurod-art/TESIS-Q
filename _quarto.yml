@@ -25,22 +25,23 @@ website:
     hypothesis: true
 
 book:
-  title: "Tesis HMM vs CNN"
+  title: "Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos."
   reader-mode: true
   language: es
   date: today
   output-file: "Tesis_MBCR"
   image: LOGOunach.png
-  cover-image: LOGOunach.png
   sharing: [twitter, facebook]
   downloads: [pdf, epub]
   favicon: LOGOunach.png
   chapters: 
     - index.qmd
+    - introduccion.qmd
     - objetivos.qmd
     - capitulo1.qmd
+    - cap4hmm.qmd
     - capitulo2.qmd
-    - capitulo3.qmd
+    - capitulo5a.qmd
     - capitulo4.qmd
     - capitulo5.qmd
     - conclusiones.qmd

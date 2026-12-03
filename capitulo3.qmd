@@ -18,6 +18,8 @@ Los glifos presentan variaciones en forma, trazo y estilo, lo que dificulta su i
 
 ## Formulación Matemática de una CNN
 
+::: {#nte-cnn-formal}
+### Aplicación Convolucional Parametrizada
 Una red neuronal convolucional puede modelarse como una aplicación parametrizada [@goodfellow2016]:
 
 $$
@@ -32,6 +34,7 @@ donde:
 -   $C$ representa el número de canales (channels), que corresponde a la cantidad de valores asociados a cada píxel,
 -   $k$ es la dimensión del espacio de salida (por ejemplo, número de clases en clasificación),
 -   $\theta$ denota el conjunto total de parámetros entrenables del modelo.
+:::
 
 ## Representación Tensorial de Imágenes
 
@@ -49,7 +52,7 @@ $$ {#eq-pixel-vector}
 
 Por tanto, cada píxel contiene un vector que describe información en distintos canales.
 
-![En la imágen se observa que cada píxel está formado en realidad por la combinación de valores de los tres canales.](Imagenes_tesis/Imagen%20flor%201%20corregida.png){#fig-imagen_multicanal}
+![En la imágen se observa que cada píxel está formado en realidad por la combinación de valores de los tres canales (RGB).](Imagenes_tesis/Imagen%20flor%201%20corregida.png){#fig-imagen_multicanal}
 
 ### Estructura Funcional de la Red
 
@@ -473,9 +476,11 @@ Esto permite interpretar la salida como una representación de la información l
 
 ### Ejemplos de filtros
 
+En la práctica, cada filtro aprende a responder a un patrón visual específico de la imagen de entrada, como bordes horizontales, bordes verticales, esquinas o cambios de contraste. En la @fig-Ejemplos_kernels se muestran ejemplos clásicos de núcleos convolucionales y el efecto que producen al aplicarse sobre una imagen bidimensional.
+
 ![Los distintos filtros convolucionales permiten detectar características específicas en la imagen de entrada. En la imagen se muestran ejemplos representativos del efecto de diferentes kernels sobre una misma imagen.](images/paste-4.png){#fig-Ejemplos_kernels}
 
-### Observación estructural
+**Observación estructural**
 
 Es importante notar que el número de filtros $F$ determina la capacidad de representación de la capa. Un mayor número de filtros permite capturar una mayor variedad de patrones, pero también incrementa el número de parámetros y el costo computacional.
 
@@ -544,7 +549,7 @@ Para ilustrar el efecto del padding sobre las dimensiones de salida, se presenta
 
 ![Ejemplo de convolución con y sin padding. La incorporación de padding permite controlar el tamaño de la salida. En particular, cuando se utiliza padding adecuado, es posible preservar las dimensiones espaciales de la imagen original tras la aplicación de la convolución. El color rosa identifica la imagen de entrada y la salida de la convolución, mientras que el verde representa el filtro empleado. En el caso del ejemplo con padding, las celdas correspondientes al relleno se distinguen al estar por fuera del cuadro rojo, para resaltar que no forman parte de la imagen original.](Imagenes_tesis/img_kernel_mapa.png){#fig-padding fig-align="center" width="80%"}
 
-### Función de activación
+## Función de activación
 
 Una función de activación es una aplicación no lineal que se introduce después de una transformación afín, con el objetivo de dotar al modelo de la capacidad de aproximar funciones no lineales.
 
@@ -648,7 +653,7 @@ $$
 T_i(x) = W_i x + b_i
 $$
 
-### Pooling
+## Pooling
 
 El *pooling* es una operación que reduce la dimensión espacial de la representación, conservando las características más relevantes [@lecun1998; @goodfellow2016]. Esta operación se aplica de manera independiente en cada canal del tensor de entrada.
 
@@ -702,7 +707,7 @@ El pooling puede interpretarse como una forma de resumen local de la informació
 
 En arquitecturas profundas, el pooling contribuye a la construcción de representaciones más abstractas, al reducir progresivamente la resolución espacial.
 
-### Capas completamente conectadas
+## Capas completamente conectadas
 
 Las capas completamente conectadas (*Fully Connected*, FC) constituyen la etapa final de una red neuronal convolucional. Su función es combinar las características extraídas por las capas anteriores para realizar la tarea de clasificación o regresión.
 
@@ -734,7 +739,7 @@ donde:
 -   $b \in \mathbb{R}^{k}$ es el vector de sesgos
 -   $k$ es el número de neuronas en la capa
 
-### Aplicación de la función de activación
+## Aplicación de la función de activación
 
 La salida de la capa está dada por:
 
@@ -773,7 +778,7 @@ Las capas completamente conectadas presentan las siguientes características:
 
 Debido al elevado número de parámetros, las capas completamente conectadas son más propensas al sobreajuste. Por esta razón, en arquitecturas modernas, su uso se reduce o se reemplaza parcialmente mediante técnicas como *global average pooling*.
 
-### Función de pérdida
+## Función de pérdida
 
 La función de pérdida (*loss function*) cuantifica la discrepancia entre las predicciones del modelo y los valores reales. Constituye el criterio fundamental que guía el proceso de entrenamiento, ya que permite evaluar la calidad de las predicciones y definir un objetivo de optimización.
 
@@ -847,7 +852,7 @@ $$
 \min_{\theta} J(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}(f_\theta(x_i), y_i)
 $$ {#eq-entrenamiento}
 
-### Método del descenso del gradiente
+## Método del descenso del gradiente
 
 Considérese el problema de optimización irrestricta
 
@@ -1040,7 +1045,7 @@ $$
 
 conocida como flujo de gradiente (*gradient flow*). Esta ecuación describe una dinámica continua en la cual el sistema evoluciona siguiendo la dirección de máximo decrecimiento de la función energía $f$.
 
-**Regla de la cadena y retropropagación**
+### Regla de la cadena y retropropagación
 
 El cálculo del gradiente en redes neuronales profundas se realiza mediante el algoritmo de retropropagación (*backpropagation*), el cual se basa en la aplicación sistemática de la regla de la cadena [@rumelhart1986].
 
@@ -1060,17 +1065,17 @@ $$
 
 para cada capa $l$ de la red.
 
-**Regularización**
+## Regularización
 
 En el entrenamiento de redes neuronales, es común que el modelo se ajuste excesivamente a los datos de entrenamiento, fenómeno conocido como sobreajuste (*overfitting*). En este caso, el modelo presenta un buen desempeño en los datos de entrenamiento, pero generaliza pobremente a datos no vistos.
 
 La regularización consiste en un conjunto de técnicas diseñadas para mejorar la capacidad de generalización del modelo [@goodfellow2016].
 
-**Sobreajuste**
+### Sobreajuste
 
 El sobreajuste ocurre cuando el modelo aprende no solo las características relevantes del problema, sino también el ruido presente en los datos. Esto suele suceder cuando el modelo tiene una alta capacidad de representación en relación con la cantidad de datos disponibles.
 
-**Penalización de parámetros (Weight Decay)**
+### Penalización de parámetros (Weight Decay)
 
 Una estrategia común consiste en añadir un término de penalización a la función de costo:
 
@@ -1205,7 +1210,7 @@ En el caso particular de las capas convolucionales, dado que los píxeles adyace
 
 Aunque arquitecturas modernas incorporan otros mecanismos de regularización, como *Batch Normalization* y conexiones residuales, el dropout continúa siendo una herramienta fundamental, especialmente en redes densas tradicionales y en problemas donde la cantidad de datos disponibles es limitada.
 
-### Optimización
+## Optimización
 
 El proceso de entrenamiento de una red neuronal implica la resolución de un problema de optimización en alta dimensión. En la práctica, este problema se aborda mediante métodos iterativos basados en gradiente [@goodfellow2016].
 

@@ -9,16 +9,6 @@ format:
     code-overflow: wrap
   pdf:
     code-overflow: wrap
-    include-in-header:
-      - packa.tex
-      - text: |
-          \usepackage{fvextra}
-          \DefineVerbatimEnvironment{Highlighting}{Verbatim}{
-            breaklines=true,
-            breakanywhere=true,
-            commandchars=\\\{\},
-            fontsize=\footnotesize
-          }
 ---
 
 En este apartado se contrasta el diseño, implementación y comportamiento empírico de dos paradigmas de modelado sobre el conjunto de datos de glifos del alfabeto náhuatl ($45{,}000$ muestras distribuidas equitativamente en $18$ clases, a razón de $2{,}500$ imágenes de $28 \times 28$ píxeles por grafema): un enfoque generativo secuencial basado en **Modelos Ocultos de Markov Categóricos con topología de Bakis (`CategoricalHMM`)** y un enfoque discriminativo espacial profundo basado en **Redes Neuronales Convolucionales (`CNN`)**.
@@ -465,7 +455,7 @@ global_acc_cnn = accuracy_score(y_val, y_pred)
 
 Ambos modelos fueron ejecutados sobre el conjunto completo de $45{,}000$ muestras ($36{,}000$ de entrenamiento y $9{,}000$ de validación, con $500$ instancias por glifo en validación). La @tbl-comparativa-modelos resume las métricas globales de desempeño, incertidumbre estadística y eficiencia computacional obtenidas.
 
-| Métrica / Indicador | `CategoricalHMM` (Topología de Bakis) | Red Neuronal Convolucional (`CNN`) | Diferencia / Relación |
+| Métrica / Indicador | *CategoricalHMM* (Topología de Bakis) | Red Neuronal Convolucional (*CNN*) | Diferencia / Relación |
 |:-----------------|:----------------:|:----------------:|:----------------:|
 | **Exactitud Global (*Accuracy*)** | $50.03\%$ | $99.38\%$ | $+49.35\text{ pp}$ a favor de CNN |
 | **IC Bootstrap** $95\%$ ($B = 200$) | $[48.93\%,\; 51.02\%]$ | $[99.23\%,\; 99.54\%]$ | Intervalos completamente disjuntos |
@@ -476,23 +466,23 @@ Ambos modelos fueron ejecutados sobre el conjunto completo de $45{,}000$ muestra
 
 : Comparación cuantitativa entre el Modelo Oculto de Markov Categórico de Bakis y la Red Neuronal Convolucional sobre el conjunto de validación ($N_{\text{val}} = 9{,}000$). {#tbl-comparativa-modelos}
 
-### Análisis del desempeño del Modelo Oculto de Markov (`CategoricalHMM`)
+### Análisis del desempeño del Modelo Oculto de Markov (*CategoricalHMM*)
 
 La cuantificación de los descriptores geométricos produjo una **entropía de Shannon de** $H(Y) = 4.3121 \text{ bits}$ sobre el máximo teórico de $8.0000 \text{ bits}$, confirmando que la discretización conserva diversidad morfológica sin colapsar en un único símbolo trivial, aunque concentra la masa probabilística en aproximadamente $2^{4.31} \approx 20$ configuraciones verticales dominantes.
 
-![Resultados del modelo `CategoricalHMM` con topología de Bakis ($N=6$, $\Delta=2$): matriz de confusión sobre validación (izquierda), exactitud individual por glifo frente al promedio global (centro) y matriz de transición aprendida para el glifo `A` (derecha).](images/paste-10.png){#fig-resultados-hmm fig-align="center" width="100%"}
+![Resultados del modelo *CategoricalHMM* con topología de Bakis ($N=6$, $\Delta=2$): matriz de confusión sobre validación (izquierda), exactitud individual por glifo frente al promedio global (centro) y matriz de transición aprendida para el glifo A (derecha).](images/paste-10.png){#fig-resultados-hmm fig-align="center" width="100%"}
 
 Como se observa en la @fig-resultados-hmm, el comportamiento del HMM revela tres hallazgos fundamentales:
 
-1.  **Verificación empírica de la topología de Bakis:** En el panel derecho de la @fig-resultados-hmm, la matriz de transición aprendida para el glifo `A` presenta valores estrictamente iguales a $0.00$ en toda la región triangular inferior ($j < i$) y fuera de la banda $\Delta = 2$, culminando en un estado final absorbente ($a_{66} = 1.00$). Esto demuestra que el algoritmo Baum-Welch respeta la restricción de progresión unidireccional de izquierda a derecha.
+1.  **Verificación empírica de la topología de Bakis:** En el panel derecho de la @fig-resultados-hmm, la matriz de transición aprendida para el glifo *A* presenta valores estrictamente iguales a $0.00$ en toda la región triangular inferior ($j < i$) y fuera de la banda $\Delta = 2$, culminando en un estado final absorbente ($a_{66} = 1.00$). Esto demuestra que el algoritmo Baum-Welch respeta la restricción de progresión unidireccional de izquierda a derecha.
 2.  **Alta discriminabilidad en glifos con envolvente asimétrica:** Los caracteres **`O`** ($\text{Recall} = 92\%$, $\text{F1} = 0.80$), **`HJ`** ($\text{Recall} = 89\%$, $\text{F1} = 0.55$), **`T`** ($\text{Recall} = 69\%$, $\text{F1} = 0.65$) y **`M`** ($\text{Recall} = 63\%$, $\text{F1} = 0.68$) son identificados con alta eficacia gracias a que su perfil vertical cambia de manera distintiva a lo largo del eje horizontal.
 3.  **Ambigüedad por proyección dimensional en glifos con trazos compuestos:** Los glifos **`A`** ($\text{F1} = 0.17$), **`Ch`** ($\text{F1} = 0.25$) y **`E`** ($\text{F1} = 0.31$) presentan las tasas más altas de confusión cruzada con `P` y `HJ`. Asimismo, existe una confusión simétrica marcada entre **`I`** y **`UW`** ($126$ muestras de `I` clasificadas como `UW` y $57$ viceversa). Este fenómeno evidencia la limitación teórica anticipada en el mapeo $\mathbb{R}^{28 \times 28} \to O^{13}$: al proyectar rebanadas verticales mediante centroides y espesores agregados, dos glifos distintos cuyas secciones verticales poseen similar altura media y grosor generan secuencias de símbolos casi idénticas.
 
-### Análisis del desempeño de la Red Neuronal Convolucional (`CNN`)
+### Análisis del desempeño de la Red Neuronal Convolucional (*CNN*)
 
 Por su parte, la arquitectura convolucional alcanzó una **exactitud global de** $99.38\%$ ($\text{IC } 95\%: [99.23\%, 99.54\%]$) y un $\text{Macro F1-Score} = 0.99$, activando la parada temprana en la época $39$ tras alcanzar su pérdida mínima de validación en la época $32$ ($\text{val\_loss} = 0.0182$).
 
-![Resultados de la Red Neuronal Convolucional (`CNN`): evolución de la exactitud (izquierda), curva de pérdida de entropía cruzada (centro) y matriz de confusión sobre el conjunto de validación (derecha).](images/paste-11.png){#fig-resultados-cnn fig-align="center" width="100%"}
+![Resultados de la Red Neuronal Convolucional (*CNN*): evolución de la exactitud (izquierda), curva de pérdida de entropía cruzada (centro) y matriz de confusión sobre el conjunto de validación (derecha).](images/paste-11.png){#fig-resultados-cnn fig-align="center" width="100%"}
 
 A partir de la @fig-resultados-cnn se destacan los siguientes aspectos:
 

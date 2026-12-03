@@ -23,16 +23,18 @@ Para construir de manera axiomática una Cadena de Markov a Tiempo Continuo (CTM
 En el modelado de fenómenos estocásticos que evolucionan a lo largo de un parámetro continuo (ya sea temporal o, en nuestro caso, un eje espacial de barrido horizontal sobre un glifo), resulta indispensable formalizar cómo se acumula la información disponible conforme avanza dicho parámetro.
 
 ::: {#def-espacio-probabilidad}
+
 ### Espacio de probabilidad
 
 Un **espacio de probabilidad** es una terna $(\Omega, \mathcal{F}, \mathbb{P})$, donde:
 
-1. $\Omega$ es un conjunto no vacío denominado *espacio muestral*, cuyos elementos $\omega \in \Omega$ representan resultados elementales o realizaciones completas del fenómeno aleatorio (por ejemplo, una instancia particular de un glifo manuscrito sometido a ruido).
-2. $\mathcal{F} \subseteq \mathcal{P}(\Omega)$ es una **$\sigma$-álgebra** de subconjuntos de $\Omega$ (denominados *eventos*), cerrada bajo complementos y uniones numerables, con $\Omega \in \mathcal{F}$.
-3. $\mathbb{P}: \mathcal{F} \to [0, 1]$ es una **medida de probabilidad**, es decir, una función de conjunto numerablemente aditiva ($\sigma$-aditiva) tal que $\mathbb{P}(\emptyset) = 0$ y $\mathbb{P}(\Omega) = 1$.
+1.  $\Omega$ es un conjunto no vacío denominado *espacio muestral*, cuyos elementos $\omega \in \Omega$ representan resultados elementales o realizaciones completas del fenómeno aleatorio (por ejemplo, una instancia particular de un glifo manuscrito sometido a ruido).
+2.  $\mathcal{F} \subseteq \mathcal{P}(\Omega)$ es una $\sigma$-álgebra de subconjuntos de $\Omega$ (denominados *eventos*), cerrada bajo complementos y uniones numerables, con $\Omega \in \mathcal{F}$.
+3.  $\mathbb{P}: \mathcal{F} \to [0, 1]$ es una **medida de probabilidad**, es decir, una función de conjunto numerablemente aditiva ($\sigma$-aditiva) tal que $\mathbb{P}(\emptyset) = 0$ y $\mathbb{P}(\Omega) = 1$.
 :::
 
 ::: {#def-espacio-filtrado}
+
 ### Filtración y espacio de probabilidad filtrado
 
 Sea $(\Omega, \mathcal{F}, \mathbb{P})$ un espacio de probabilidad. Una **filtración** $\mathbb{F} = \{\mathcal{F}_t\}_{t \ge 0}$ es una familia no decreciente de sub-$\sigma$-álgebras de $\mathcal{F}$, es decir, una colección que satisface:
@@ -45,14 +47,15 @@ La cuádrupla $(\Omega, \mathcal{F}, \mathbb{F}, \mathbb{P})$ se denomina **espa
 :::
 
 ::: {#def-espacio-discreto}
+
 ### Espacio de estados discreto
 
 Definimos el **espacio de estados** $S$ como un conjunto discreto y finito de cardinalidad $N = |S| < \infty$. Al dotar a $S$ de la topología discreta, su $\sigma$-álgebra de Borel coincide con su conjunto potencia $\mathcal{S} = \mathcal{P}(S)$, por lo que todo subconjunto de $S$ es medible.
 
 En el contexto del reconocimiento de glifos del alfabeto náhuatl, $S$ admite dos niveles de interpretación física:
 
-- **Nivel microscópico (píxel):** $S$ representa el conjunto finito de intensidades verdaderas de un píxel (por ejemplo, $S = \{B, N\}$ en imágenes binarias o $S = \{0, 1, \dots, 255\}$ en escala de grises).
-- **Nivel macroscópico (estructura del carácter):** $S = \{1, 2, \dots, N\}$ indexa las fases estructurales latentes consecutivas que componen la morfología de un glifo al ser recorrido de izquierda a derecha.
+-   **Nivel microscópico (píxel):** $S$ representa el conjunto finito de intensidades verdaderas de un píxel (por ejemplo, $S = \{B, N\}$ en imágenes binarias o $S = \{0, 1, \dots, 255\}$ en escala de grises).
+-   **Nivel macroscópico (estructura del carácter):** $S = \{1, 2, \dots, N\}$ indexa las fases estructurales latentes consecutivas que componen la morfología de un glifo al ser recorrido de izquierda a derecha.
 :::
 
 ### Definición formal de Procesos a Tiempo Continuo
@@ -82,6 +85,7 @@ La transición desde un proceso estocástico general hacia una Cadena de Markov 
 La propiedad markoviana establece que, condicionado al estado presente del sistema, su evolución futura es estocásticamente independiente de toda su historia pasada.
 
 ::: {#def-propiedad-markov}
+
 ### Propiedad de Markov en tiempo continuo
 
 Un proceso estocástico adaptado $X = \{X(t)\}_{t \ge 0}$ con espacio de estados discreto $S$ sobre $(\Omega, \mathcal{F}, \mathbb{F}, \mathbb{P})$ es una **Cadena de Markov a Tiempo Continuo (CTMC)** si para cualquier colección finita de instantes
@@ -111,6 +115,7 @@ para todo $0 \le s \le t$ y todo $j \in S$.
 :::
 
 ::: {#def-probabilidad-transicion-homogeneidad}
+
 ### Probabilidades de transición y homogeneidad temporal
 
 Para cualesquiera $0 \le s \le t$ e $i, j \in S$, definimos la **probabilidad de transición** del estado $i$ al estado $j$ en el intervalo $[s, t]$ como:
@@ -137,6 +142,7 @@ $$
 Para caracterizar la dinámica local de una CTMC homogénea en intervalos infinitesimalmente pequeños $h \to 0^+$, se introduce el concepto de matriz generadora [@norris1998]. Suponemos que la familia $\{P(t)\}_{t \ge 0}$ es *estándar*, es decir, $\lim_{t \to 0^+} P(t) = I$, donde $I$ denota la matriz identidad de orden $N$.
 
 ::: {#def-matriz-generadora}
+
 ### Matriz generadora infinitesimal ($Q$)
 
 Asumiendo que las funciones $t \mapsto p_{ij}(t)$ son diferenciables por la derecha en $t = 0$, definimos la **tasa instantánea de transición** $q_{ij}$ del estado $i$ al estado $j$ (para $i \neq j$) como:
@@ -161,19 +167,18 @@ $$
 A partir de la matriz $Q$ y de la propiedad de Markov, es posible derivar un sistema acoplado de ecuaciones diferenciales ordinarias que gobierna la evolución de $P(t)$ para todo $t \ge 0$.
 
 ::: {#imp-ecuaciones-kolmogorov}
+
 ### Ecuaciones diferenciales de Kolmogorov
 
 Bajo condiciones de regularidad (satisfechas automáticamente cuando el espacio de estados $S$ es finito), la familia de matrices de transición $\{P(t)\}_{t \ge 0}$ es diferenciable para todo $t > 0$ y constituye la solución única a los dos sistemas siguientes [@norris1998]:
 
-1. **Ecuaciones progresivas de Kolmogorov (*Forward*):**
-   $$
-   \frac{d}{dt} P(t) = P(t)Q, \qquad \text{o componente a componente,} \qquad p'_{ij}(t) = \sum_{k \in S} p_{ik}(t) q_{kj}.
-   $$ {#eq-kolmogorov-forward}
+1.  **Ecuaciones progresivas de Kolmogorov (*Forward*):** $$
+    \frac{d}{dt} P(t) = P(t)Q, \qquad \text{o componente a componente,} \qquad p'_{ij}(t) = \sum_{k \in S} p_{ik}(t) q_{kj}.
+    $$ {#eq-kolmogorov-forward}
 
-2. **Ecuaciones regresivas de Kolmogorov (*Backward*):**
-   $$
-   \frac{d}{dt} P(t) = Q P(t), \qquad \text{o componente a componente,} \qquad p'_{ij}(t) = \sum_{k \in S} q_{ik} p_{kj}(t).
-   $$ {#eq-kolmogorov-backward}
+2.  **Ecuaciones regresivas de Kolmogorov (*Backward*):** $$
+    \frac{d}{dt} P(t) = Q P(t), \qquad \text{o componente a componente,} \qquad p'_{ij}(t) = \sum_{k \in S} q_{ik} p_{kj}(t).
+    $$ {#eq-kolmogorov-backward}
 
 Ambas ecuaciones están sujetas a la condición inicial $P(0) = I$.
 :::
@@ -183,9 +188,10 @@ Ambas ecuaciones están sujetas a la condición inicial $P(0) = I$.
 La relación fundamental entre las probabilidades de transición en distintos horizontes temporales viene dada por las ecuaciones de Chapman-Kolmogorov.
 
 ::: {#imp-chapman-kolmogorov}
-### Ecuaciones de Chapman-Kolmogorov y propiedad de semigrupo
 
-Para cualesquiera tiempos $s, t \ge 0$ e índices $i, j \in S$, condicionando respecto al estado intermedio $X(s) = k$ y aplicando la propiedad de Markov (@eq-propiedad-markov), se obtiene:
+### Ecuaciones de Chapman-Kolmogorov y propiedad de semigrupo {.unnumbered .unlisted}
+
+Para cualesquiera tiempos $s, t \ge 0$ e índices $i, j \in S$, condicionando respecto al estado intermedio $X(t) = k$ y aplicando la propiedad de Markov (@eq-propiedad-markov), se obtiene:
 
 $$
 p_{ij}(t + s) = \sum_{k \in S} p_{ik}(t)\, p_{kj}(s).
@@ -226,9 +232,9 @@ En problemas reales de reconocimiento óptico de caracteres, el estado estructur
 
 La arquitectura de un Modelo Oculto de Markov (HMM) se fundamenta en un proceso estocástico bivariado $(X, Y)$ definido sobre $(\Omega, \mathcal{F}, \mathbb{P})$:
 
-1. **Proceso latente e inobservable:** Está constituido por la cadena de Markov $X = \{X(t)\}_{t \ge 0}$ (o su versión muestreada $\{X_k\}_{k=1}^T$) sobre el espacio finito de estados ocultos $S = \{1, \dots, N\}$, gobernada por una distribución inicial $\pi = (\pi_1, \dots, \pi_N)$ con $\pi_i = \mathbb{P}(X_1 = i)$ y por el generador $Q$ (o matriz discreta $A = e^{Q\Delta t}$). Cada variable $X_k$ representa la fase morfológica latente del glifo en la $k$-ésima ventana espacial.
+1.  **Proceso latente e inobservable:** Está constituido por la cadena de Markov $X = \{X(t)\}_{t \ge 0}$ (o su versión muestreada $\{X_k\}_{k=1}^T$) sobre el espacio finito de estados ocultos $S = \{1, \dots, N\}$, gobernada por una distribución inicial $\pi = (\pi_1, \dots, \pi_N)$ con $\pi_i = \mathbb{P}(X_1 = i)$ y por el generador $Q$ (o matriz discreta $A = e^{Q\Delta t}$). Cada variable $X_k$ representa la fase morfológica latente del glifo en la $k$-ésima ventana espacial.
 
-2. **Proceso de observación empírica:** Sea $O = \{v_1, v_2, \dots, v_M\}$ un alfabeto finito de $M$ símbolos categóricos observables (en nuestra metodología, $M = 256$ categorías resultantes de cuantificar y codificar en 8 bits los descriptores geométricos de cada ventana). Se postula un proceso acoplado $Y = \{Y_k\}_{k=1}^T$, donde cada variable aleatoria $Y_k : \Omega \to O$ representa el símbolo discreto registrado en la $k$-ésima ventana.
+2.  **Proceso de observación empírica:** Sea $O = \{v_1, v_2, \dots, v_M\}$ un alfabeto finito de $M$ símbolos categóricos observables (en nuestra metodología, $M = 256$ categorías resultantes de cuantificar y codificar en 8 bits los descriptores geométricos de cada ventana). Se postula un proceso acoplado $Y = \{Y_k\}_{k=1}^T$, donde cada variable aleatoria $Y_k : \Omega \to O$ representa el símbolo discreto registrado en la $k$-ésima ventana.
 
 ### Independencia condicional y Matriz de Emisión $E$
 
@@ -271,14 +277,14 @@ donde $\pi \in \mathbb{R}^N$ es el vector de probabilidades iniciales, $A \in \m
 
 Dado un modelo calibrado $\lambda_c$ asociado a la $c$-ésima clase de glifo del alfabeto náhuatl y una secuencia observada $Y = (y_1, y_2, \dots, y_T) \in O^T$ extraída de una imagen de prueba, surgen dos problemas fundamentales de inferencia estadística [@rabiner1989]:
 
-1. **Problema de evaluación (Filtrado y verosimilitud):** Calcular la verosimilitud marginal $\mathbb{P}(Y \mid \lambda_c)$ para clasificar el glifo mediante la regla de máxima verosimilitud $\hat{c} = \arg\max_{c} \mathbb{P}(Y \mid \lambda_c)$.
-2. **Problema de decodificación:** Encontrar la secuencia óptima de estados ocultos $\hat{X} = (\hat{x}_1, \dots, \hat{x}_T)$ que mejor explica las observaciones.
+1.  **Problema de evaluación (Filtrado y verosimilitud):** Calcular la verosimilitud marginal $\mathbb{P}(Y \mid \lambda_c)$ para clasificar el glifo mediante la regla de máxima verosimilitud $\hat{c} = \arg\max_{c} \mathbb{P}(Y \mid \lambda_c)$.
+2.  **Problema de decodificación:** Encontrar la secuencia óptima de estados ocultos $\hat{X} = (\hat{x}_1, \dots, \hat{x}_T)$ que mejor explica las observaciones.
 
 ### El Algoritmo Forward-Backward (Filtrado y Suavizado)
 
 El cálculo directo de $\mathbb{P}(Y \mid \lambda)$ sumando sobre todas las posibles trayectorias latentes $X \in S^T$ requiere $\mathcal{O}(2T N^T)$ operaciones, lo cual es computacionalmente intratable. El algoritmo **Forward-Backward** reduce esta complejidad a $\mathcal{O}(N^2 T)$ mediante programación dinámica [@rabiner1989].
 
-#### Procedimiento Forward (Filtrado)
+ **Procedimiento Forward (Filtrado)**
 
 Definimos la **variable de avance (*forward*)** $\alpha_k(i)$ como la probabilidad conjunta de haber observado la secuencia parcial $(y_1, \dots, y_k)$ y encontrarse en el estado latente $i \in S$ en el paso $k$:
 
@@ -288,21 +294,17 @@ $$
 
 Esta cantidad se calcula recursivamente en tres etapas:
 
-1. **Inicialización ($k = 1$):**
-   $$
-   \alpha_1(i) = \pi_i \, e_{i, y_1}, \qquad \forall\, i \in S.
-   $$
-2. **Inducción ($k = 2, \dots, T$):** Empleando la ecuación de Chapman-Kolmogorov (@eq-chapman) y la independencia de emisión (@eq-matrizemision):
-   $$
-   \alpha_k(j) = \left(\sum_{i=1}^{N} \alpha_{k-1}(i)\, p_{ij}(\Delta t_k)\right) e_{j, y_k}, \qquad \forall\, j \in S,
-   $$ {#eq-forward-recursion}
-   donde $p_{ij}(\Delta t_k) = [e^{Q\Delta t_k}]_{ij}$ (que se reduce a $a_{ij}$ en pasos unitarios).
-3. **Terminación:** La verosimilitud marginal total de la secuencia observada se obtiene marginalizando sobre el estado final:
-   $$
-   \mathbb{P}(Y \mid \lambda) = \sum_{i=1}^{N} \alpha_T(i).
-   $$ {#eq-verosimilitud-total}
+1.  **Inicialización (**$k = 1$): $$
+    \alpha_1(i) = \pi_i \, e_{i, y_1}, \qquad \forall\, i \in S.
+    $$
+2.  **Inducción (**$k = 2, \dots, T$): Empleando la ecuación de Chapman-Kolmogorov (@eq-chapman) y la independencia de emisión (@eq-matrizemision): $$
+    \alpha_k(j) = \left(\sum_{i=1}^{N} \alpha_{k-1}(i)\, p_{ij}(\Delta t_k)\right) e_{j, y_k}, \qquad \forall\, j \in S,
+    $$ {#eq-forward-recursion} donde $p_{ij}(\Delta t_k) = [e^{Q\Delta t_k}]_{ij}$ (que se reduce a $a_{ij}$ en pasos unitarios).
+3.  **Terminación:** La verosimilitud marginal total de la secuencia observada se obtiene marginalizando sobre el estado final: $$
+    \mathbb{P}(Y \mid \lambda) = \sum_{i=1}^{N} \alpha_T(i).
+    $$ {#eq-verosimilitud-total}
 
-#### Procedimiento Backward (Suavizado)
+ **Procedimiento Backward (Suavizado)**
 
 De manera simétrica, definimos la **variable de retroceso (*backward*)** $\beta_k(i)$ como la probabilidad condicional de observar la secuencia futura $(y_{k+1}, \dots, y_T)$ dado que el sistema se encuentra en el estado $i \in S$ en el paso $k$:
 
@@ -312,14 +314,12 @@ $$
 
 Su cálculo recursivo procede de derecha a izquierda:
 
-1. **Inicialización ($k = T$):**
-   $$
-   \beta_T(i) = 1, \qquad \forall\, i \in S.
-   $$
-2. **Inducción ($k = T-1, T-2, \dots, 1$):**
-   $$
-   \beta_k(i) = \sum_{j=1}^{N} p_{ij}(\Delta t_{k+1})\, e_{j, y_{k+1}}\, \beta_{k+1}(j), \qquad \forall\, i \in S.
-   $$ {#eq-backward-recursion}
+1.  **Inicialización (**$k = T$): $$
+    \beta_T(i) = 1, \qquad \forall\, i \in S.
+    $$
+2.  **Inducción (**$k = T-1, T-2, \dots, 1$): $$
+    \beta_k(i) = \sum_{j=1}^{N} p_{ij}(\Delta t_{k+1})\, e_{j, y_{k+1}}\, \beta_{k+1}(j), \qquad \forall\, i \in S.
+    $$ {#eq-backward-recursion}
 
 Combinando ambas variables mediante el teorema de Bayes, se obtiene la **probabilidad posterior suavizada** $\gamma_k(i)$ de ocupar el estado $i$ en el instante $k$ dada la secuencia completa $Y$:
 
@@ -345,28 +345,21 @@ $$
 
 con $e_{B, O_B} = \mathbb{P}(O_B \mid B) = 0.9$ y $e_{N, O_B} = \mathbb{P}(O_B \mid N) = 0.2$. Asumiendo una distribución inicial $\pi = (0.6, 0.4)$ y la secuencia observada $Y = (O_B, O_N)$:
 
-- **Cálculo Forward:** Para la primera observación $O_B$:
-  $$
-  \alpha_1(B) = 0.6(0.9) = 0.54, \qquad \alpha_1(N) = 0.4(0.2) = 0.08.
-  $$
-  Para la segunda observación $O_N$, aplicando (@eq-forward-recursion):
-  $$
-  \alpha_2(B) = \bigl[0.54(0.8) + 0.08(0.3)\bigr](0.1) = 0.456(0.1) = 0.0456,
-  $$
-  $$
-  \alpha_2(N) = \bigl[0.54(0.2) + 0.08(0.7)\bigr](0.8) = 0.164(0.8) = 0.1312.
-  $$
-  La verosimilitud total (@eq-verosimilitud-total) es $\mathbb{P}(Y) = 0.0456 + 0.1312 = 0.1768$.
+-   **Cálculo Forward:** Para la primera observación $O_B$: $$
+    \alpha_1(B) = 0.6(0.9) = 0.54, \qquad \alpha_1(N) = 0.4(0.2) = 0.08.
+    $$ Para la segunda observación $O_N$, aplicando (@eq-forward-recursion): $$
+    \alpha_2(B) = \bigl[0.54(0.8) + 0.08(0.3)\bigr](0.1) = 0.456(0.1) = 0.0456,
+    $$ $$
+    \alpha_2(N) = \bigl[0.54(0.2) + 0.08(0.7)\bigr](0.8) = 0.164(0.8) = 0.1312.
+    $$ La verosimilitud total (@eq-verosimilitud-total) es $\mathbb{P}(Y) = 0.0456 + 0.1312 = 0.1768$.
 
-- **Cálculo Backward:** Partiendo de $\beta_2(B) = \beta_2(N) = 1$ y aplicando (@eq-backward-recursion):
-  $$
-  \beta_1(B) = 0.8(0.1)(1) + 0.2(0.8)(1) = 0.24, \qquad \beta_1(N) = 0.3(0.1)(1) + 0.7(0.8)(1) = 0.59.
-  $$
+-   **Cálculo Backward:** Partiendo de $\beta_2(B) = \beta_2(N) = 1$ y aplicando (@eq-backward-recursion): $$
+    \beta_1(B) = 0.8(0.1)(1) + 0.2(0.8)(1) = 0.24, \qquad \beta_1(N) = 0.3(0.1)(1) + 0.7(0.8)(1) = 0.59.
+    $$
 
-- **Inferencia posterior:** Aplicando (@eq-gamma-posterior) en $k = 1$:
-  $$
-  \gamma_1(B) = \frac{0.54(0.24)}{0.1768} \approx 0.733, \qquad \gamma_1(N) = \frac{0.08(0.59)}{0.1768} \approx 0.267.
-  $$
+-   **Inferencia posterior:** Aplicando (@eq-gamma-posterior) en $k = 1$: $$
+    \gamma_1(B) = \frac{0.54(0.24)}{0.1768} \approx 0.733, \qquad \gamma_1(N) = \frac{0.08(0.59)}{0.1768} \approx 0.267.
+    $$
 
 A pesar de registrarse una transición ruidosa de blanco a negro, el modelo pondera la evidencia sensorial con la inercia de la matriz $P$ para inferir una probabilidad posterior de aproximadamente $73.3\%$ de que el color verdadero inicial haya sido blanco.
 
@@ -382,18 +375,15 @@ $$
 
 Dado que el denominador $\mathbb{P}(Y \mid \lambda)$ es constante respecto a $X$, esto equivale a maximizar la probabilidad conjunta $\mathbb{P}(X, Y \mid \lambda)$. El **Algoritmo de Viterbi** resuelve este problema mediante el principio de optimalidad de Bellman, sustituyendo la suma en (@eq-forward-recursion) por el operador máximo:
 
-1. **Inicialización ($k = 1$):** Para cada $i \in S$, definimos la probabilidad máxima parcial $\delta_1(i)$ y el puntero de retroceso $\psi_1(i)$:
-   $$
-   \delta_1(i) = \pi_i \, e_{i, y_1}, \qquad \psi_1(i) = 0.
-   $$
-2. **Recursión ($k = 2, \dots, T$):**
-   $$
-   \delta_k(j) = \left(\max_{1 \le i \le N} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr]\right) e_{j, y_k}, \qquad \psi_k(j) = \arg\max_{1 \le i \le N} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr].
-   $$ {#eq-viterbi-recursion}
-3. **Terminación y reconstrucción (*Backtracking*):**
-   $$
-   \hat{x}_T = \arg\max_{1 \le i \le N} \delta_T(i), \qquad \hat{x}_k = \psi_{k+1}(\hat{x}_{k+1}) \quad \text{para } k = T-1, T-2, \dots, 1.
-   $$
+1.  **Inicialización (**$k = 1$): Para cada $i \in S$, definimos la probabilidad máxima parcial $\delta_1(i)$ y el puntero de retroceso $\psi_1(i)$: $$
+    \delta_1(i) = \pi_i \, e_{i, y_1}, \qquad \psi_1(i) = 0.
+    $$
+2.  **Recursión (**$k = 2, \dots, T$): $$
+    \delta_k(j) = \left(\max_{1 \le i \le N} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr]\right) e_{j, y_k}, \qquad \psi_k(j) = \arg\max_{1 \le i \le N} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr].
+    $$ {#eq-viterbi-recursion}
+3.  **Terminación y reconstrucción (*Backtracking*):** $$
+    \hat{x}_T = \arg\max_{1 \le i \le N} \delta_T(i), \qquad \hat{x}_k = \psi_{k+1}(\hat{x}_{k+1}) \quad \text{para } k = T-1, T-2, \dots, 1.
+    $$
 
 En la práctica computacional, para evitar el subdesbordamiento numérico (*underflow*) causado por el producto de probabilidades pequeñas en secuencias largas, (@eq-viterbi-recursion) se implementa en el dominio logarítmico sustituyendo productos por sumas de log-verosimilitudes.
 
@@ -420,29 +410,23 @@ $$ {#eq-xi-transicion}
 
 Partiendo de una inicialización $\lambda^{(0)}$, cada iteración $m \to m+1$ alterna dos pasos:
 
-- **Paso $E$ (*Expectation*):** Utilizando los parámetros vigentes $\lambda^{(m)}$, se ejecutan los algoritmos Forward (@eq-forward-recursion) y Backward (@eq-backward-recursion) para calcular las estadísticas suficientes esperadas $\gamma_k(i)$ y $\xi_k(i, j)$, construyendo la función auxiliar de verosimilitud logarítmica esperada:
-  $$
-  \mathcal{Q}(\lambda, \lambda^{(m)}) = \sum_{X} \mathbb{P}(X \mid Y, \lambda^{(m)}) \log \mathbb{P}(X, Y \mid \lambda).
-  $$
+-   **Paso** $E$ (*Expectation*): Utilizando los parámetros vigentes $\lambda^{(m)}$, se ejecutan los algoritmos Forward (@eq-forward-recursion) y Backward (@eq-backward-recursion) para calcular las estadísticas suficientes esperadas $\gamma_k(i)$ y $\xi_k(i, j)$, construyendo la función auxiliar de verosimilitud logarítmica esperada: $$
+    \mathcal{Q}(\lambda, \lambda^{(m)}) = \sum_{X} \mathbb{P}(X \mid Y, \lambda^{(m)}) \log \mathbb{P}(X, Y \mid \lambda).
+    $$
 
-- **Paso $M$ (*Maximization*):** Se maximiza $\mathcal{Q}(\lambda, \lambda^{(m)})$ respecto a $\lambda$ sujeto a las restricciones de normalización estocástica mediante multiplicadores de Lagrange:
-  1. *Actualización de la distribución inicial:*
-     $$
-     \pi_i^{(m+1)} = \gamma_1(i).
-     $$
-  2. *Actualización de la dinámica de transición:* En la formulación continua, las tasas fuera de la diagonal de la matriz generadora $Q^{(m+1)}$ se actualizan como:
-     $$
-     q_{ij}^{(m+1)} = \frac{\sum_{k=1}^{T-1} \xi_k(i, j)}{\sum_{k=1}^{T-1} \gamma_k(i)\,\Delta t_k} \quad (i \neq j), \qquad q_{ii}^{(m+1)} = -\sum_{j \neq i} q_{ij}^{(m+1)},
-     $$
-     mientras que en la cadena embebida discretizada ($\Delta t = 1$) las probabilidades de transición resultan:
-     $$
-     a_{ij}^{(m+1)} = \frac{\sum_{k=1}^{T-1} \xi_k(i, j)}{\sum_{k=1}^{T-1} \gamma_k(i)}.
-     $$ {#eq-em-transicion}
-  3. *Actualización de la matriz de emisión categórica:* Para cada estado $i \in S$ y cada símbolo observable $v_m \in O$:
-     $$
-     e_{im}^{(m+1)} = \frac{\sum_{k=1}^{T} \gamma_k(i)\, \mathbb{I}(y_k = v_m)}{\sum_{k=1}^{T} \gamma_k(i)},
-     $$ {#eq-em-emision}
-     donde $\mathbb{I}(\cdot)$ es la función indicadora. Cuando se dispone de múltiples secuencias independientes $\{Y^{(r)}\}_{r=1}^R$, los numeradores y denominadores de (@eq-em-transicion) y (@eq-em-emision) se suman sobre todas las muestras $r = 1, \dots, R$.
+-   **Paso** $M$ (*Maximization*): Se maximiza $\mathcal{Q}(\lambda, \lambda^{(m)})$ respecto a $\lambda$ sujeto a las restricciones de normalización estocástica mediante multiplicadores de Lagrange:
+
+    1.  *Actualización de la distribución inicial:* $$
+        \pi_i^{(m+1)} = \gamma_1(i).
+        $$
+    2.  *Actualización de la dinámica de transición:* En la formulación continua, las tasas fuera de la diagonal de la matriz generadora $Q^{(m+1)}$ se actualizan como: $$
+        q_{ij}^{(m+1)} = \frac{\sum_{k=1}^{T-1} \xi_k(i, j)}{\sum_{k=1}^{T-1} \gamma_k(i)\,\Delta t_k} \quad (i \neq j), \qquad q_{ii}^{(m+1)} = -\sum_{j \neq i} q_{ij}^{(m+1)},
+        $$ mientras que en la cadena embebida discretizada ($\Delta t = 1$) las probabilidades de transición resultan: $$
+        a_{ij}^{(m+1)} = \frac{\sum_{k=1}^{T-1} \xi_k(i, j)}{\sum_{k=1}^{T-1} \gamma_k(i)}.
+        $$ {#eq-em-transicion}
+    3.  *Actualización de la matriz de emisión categórica:* Para cada estado $i \in S$ y cada símbolo observable $v_m \in O$: $$
+        e_{im}^{(m+1)} = \frac{\sum_{k=1}^{T} \gamma_k(i)\, \mathbb{I}(y_k = v_m)}{\sum_{k=1}^{T} \gamma_k(i)},
+        $$ {#eq-em-emision} donde $\mathbb{I}(\cdot)$ es la función indicadora. Cuando se dispone de múltiples secuencias independientes $\{Y^{(r)}\}_{r=1}^R$, los numeradores y denominadores de (@eq-em-transicion) y (@eq-em-emision) se suman sobre todas las muestras $r = 1, \dots, R$.
 
 ![Esquema general del algoritmo Expectation–Maximization (Baum–Welch) para un Modelo Oculto de Markov. En el Paso E se estiman las probabilidades posteriores de los estados ocultos y las transiciones esperadas mediante los algoritmos Forward–Backward. En el Paso M se actualizan iterativamente la matriz generadora y la matriz de emisión para maximizar la verosimilitud de las observaciones.](images/imagenesHMM/ME_HMM.png){#fig-ME fig-align="center" width="500"}
 
@@ -464,9 +448,9 @@ junto con la condición inicial determinista $\pi = (1, 0, \dots, 0)^\top$ y un 
 
 Con $\Delta = 2$ (configuración estándar de Bakis), desde cualquier estado $i$ el modelo únicamente puede:
 
-1. **Permanecer** en el mismo estado ($i \to i$, absorbendo variaciones en el ancho horizontal del trazo),
-2. **Avanzar** al estado inmediatamente contiguo ($i \to i+1$, progresión normal del carácter), o
-3. **Saltar** un estado ($i \to i+2$, tolerando omisiones o compresiones locales del glifo).
+1.  **Permanecer** en el mismo estado ($i \to i$, absorbendo variaciones en el ancho horizontal del trazo),
+2.  **Avanzar** al estado inmediatamente contiguo ($i \to i+1$, progresión normal del carácter), o
+3.  **Saltar** un estado ($i \to i+2$, tolerando omisiones o compresiones locales del glifo).
 
 Una propiedad algorítmica crucial del algoritmo de Baum-Welch (@eq-em-transicion) es que **preserva los ceros estructurales**: si se inicializan $a_{ij}^{(0)} = 0$ (o $q_{ij}^{(0)} = 0$) para los pares prohibidos en (@eq-bakis-restriccion), entonces $\xi_k(i, j) = 0$ en todas las iteraciones subsecuentes, garantizando que el modelo entrenado respete estrictamente la topología de Bakis y reduciendo drásticamente el riesgo de sobreajuste ante escasez de datos.
 

@@ -1,481 +1,1376 @@
 ---
-title: "Caso de estudio"
-execute:
-  freeze: false
+title: "Fundamentos matemáticos de las Redes Neuronales Convolucionales"
+format: html
+lang: es
+bibliography: Referencias.bib
+language:
+  crossref-nte-title: "Definición"
+  crossref-nte-prefix: "Definición"
+  crossref-imp-title: "Propiedad"
+  crossref-imp-prefix: "Propiedad"
 ---
 
-## CASO HMM
-
-En este capítulo se describe la metodología implementada para el reconocimiento automático de letras mayúsculas manuscritas del alfabeto latino mediante Modelos Ocultos de Markov (HMM). A diferencia del capítulo anterior, los bloques de código se muestran con fines documentales y no son ejecutados automáticamente dentro del documento debido al alto costo computacional del entrenamiento.
-
-### Configuración del entorno experimental
-
-El primer paso consistió en importar las bibliotecas necesarias para el procesamiento de imágenes, manipulación de datos, entrenamiento de los modelos HMM y evaluación de resultados, estableciendo una conexión con un sistema de almacenamiento externo:
-
-``` python
-from google.colab import drive 
-drive.mount('/content/drive') 
-import cv2 
-import numpy as np 
-import torchvision.datasets as datasets 
-import torchvision.transforms as transforms 
-import matplotlib.pyplot as plt 
-import seaborn as sns 
-import random 
-import os 
-import pickle 
-from tqdm import tqdm  
-try:     
-    from hmmlearn import hmm 
-except ImportError:     
-    import subprocess     
-    import sys     
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "hmmlearn"])     
-    from hmmlearn import hmm  
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report 
-import warnings 
-```
-
-Para asegurar la reproducibilidad de los resultados, se fijaron semillas aleatorias y se deshabilitaron advertencias no críticas:
-
-``` python
-np.random.seed(42) 
-random.seed(42) 
-warnings.filterwarnings("ignore") 
-```
-
-### Definición de parámetros del experimento
-
-A continuación, se definieron los parámetros principales utilizados durante el entrenamiento y la evaluación del sistema:
-
-``` python
-N_ESTADOS = 12
-TRAIN_POR_CLASE = 1500
-TEST_POR_CLASE = 400
-
-IMG_SIZE = 40
-UMBRAL = 0.30
-
-ARCHIVO_MODELOS_CAT = "/content/drive/MyDrive/modelos_categorical_v_avanzada_hmm.pkl"
-
-TARGETS_MAYUSCULAS = list(range(10,36))
-MAPEO_LETTERS = {i: chr(ord('A') + (i - 10)) for i in range(10,36)}
-LETRAS_OBJETIVO = [chr(ord('A') + i) for i in range(26)]
-```
-
-Se optó por utilizar 12 estados ocultos para equilibrar la capacidad descriptiva y el costo computacional, seleccionando 1500 muestras de entrenamiento y 400 de prueba por clase con un tamaño de imagen fijado en $40\times40$ píxeles.
-
-### Obtención del conjunto de datos
-
-Para el entrenamiento y evaluación del sistema se empleó el conjunto de datos EMNIST ByClass:
-
-``` python
-print("Descargando EMNIST ByClass...")
-emnist_train = datasets.EMNIST(root='./data', split='byclass', 
-                               train=True, download=True, 
-                               transform=transforms.ToTensor())
-emnist_test = datasets.EMNIST(root='./data', split='byclass',
-                               train=False, download=True, 
-                               transform=transforms.ToTensor())
-```
-
-De este conjunto se seleccionaron exclusivamente las letras mayúsculas con el propósito de acotar el problema de clasificación.
-
-### Arquitectura del HMM
-
-Se construyó una matriz de transición tipo Bakis flexible para modelar la evolución progresiva de los trazos:
-
-``` python
-def construir_matriz_bakis_flexible(n_states):
-    A = np.zeros((n_states, n_states))
-    for i in range(n_states):
-        if i == n_states - 1:
-            A[i, i] = 1.0
-        elif i == n_states - 2:
-            A[i, i] = 0.60
-            A[i, i+1] = 0.40
-        else:
-            A[i, i] = 0.60
-            A[i, i+1] = 0.30
-            A[i, i+2] = 0.10
-    return A
-```
-
-La estructura Bakis impone una restricción direccional que permite permanecer en el mismo estado o avanzar, evitando retrocesos, lo cual resulta adecuado para describir procesos secuenciales como la formación de trazos manuscritos.
-
-### Preprocesamiento de imágenes
-
-Antes de convertir las imágenes en secuencias observables, se aplicó un proceso de normalización y alineamiento:
+## Fundamentos de las Redes Neuronales Artificiales
 
-``` python
-def procesar_imagen(imagen_tensor):
-    imagen = imagen_tensor.squeeze().numpy()
-    imagen = np.fliplr(imagen)
-    imagen = np.rot90(imagen)
+Antes de abordar el estudio formal de las Redes Neuronales Convolucionales, resulta imprescindible establecer el marco matemático de las **Redes Neuronales Artificiales** (RNA) en su formulación general, particularmente el modelo de redes prealimentadas (*feedforward neural networks*) o perceptrones multicapa (*Multilayer Perceptrons*, MLP) [@goodfellow2016].
 
-    img_bin = (imagen > UMBRAL).astype(np.uint8)
-    filas = np.any(img_bin, axis=1)
-    columnas = np.any(img_bin, axis=0)
+En el enfoque del aprendizaje supervisado se dispone de un conjunto finito de observaciones $\mathcal{D} = \{(x_m, y_m)\}_{m=1}^{N}$, donde cada vector de entrada $x_m \in \mathcal{X} \subseteq \mathbb{R}^{d_0}$ tiene asociada una respuesta o etiqueta objetivo $y_m \in \mathcal{Y} \subseteq \mathbb{R}^{k}$. El objetivo fundamental consiste en aproximar la relación subyacente entre $\mathcal{X}$ y $\mathcal{Y}$ mediante una función parametrizada $f(\cdot; \theta): \mathbb{R}^{d_0} \to \mathbb{R}^{k}$, perteneciente a una clase de hipótesis estructurada y determinada por un vector de parámetros ajustables $\theta \in \Theta$.
 
-    if np.any(filas) and np.any(columnas):
-        ymin, ymax = np.where(filas)[0][[0,-1]]
-        xmin, xmax = np.where(columnas)[0][[0,-1]]
-        recorte = imagen[ymin:ymax+1, xmin:xmax+1]
+### La Neurona Artificial
 
-        h, w = recorte.shape
-        max_dim = max(h, w)
-        pad_h = max_dim - h
-        pad_w = max_dim - w
+La unidad computacional básica de una red neuronal es la **neurona artificial**, que generaliza al perceptrón clásico sustituyendo la función escalón discontinua por una función escalar no lineal diferenciable casi en todas partes.
 
-        pad_top = pad_h // 2
-        pad_bottom = pad_h - pad_top
-        pad_left = pad_w // 2
-        pad_right = pad_w - pad_left
+::: {#nte-neurona-artificial}
+### Neurona Artificial
+Sea $x \in \mathbb{R}^n$ un vector de características de entrada. Una neurona artificial parametrizada por un vector de pesos sinápticos $w \in \mathbb{R}^n$ y un sesgo escalar (*bias*) $b \in \mathbb{R}$ se define como la composición de una transformación afín con una función de activación $\sigma: \mathbb{R} \to \mathbb{R}$:
 
-        recorte_cuadrado = np.pad(recorte, ((pad_top, pad_bottom), 
-        (pad_left, pad_right)), 
-        mode='constant', constant_values=0)
-        imagen = cv2.resize(recorte_cuadrado.astype(np.float32), 
-        (IMG_SIZE, IMG_SIZE),
-        interpolation=cv2.INTER_LINEAR)
-    else:
-        imagen = cv2.resize(imagen.astype(np.float32), (IMG_SIZE, IMG_SIZE), 
-        interpolation=cv2.INTER_LINEAR)
+$$
+y = \sigma(z) = \sigma\!\left(\langle w, x \rangle + b\right) = \sigma\!\left(\sum_{j=1}^{n} w_j x_j + b\right)
+$$ {#eq-neurona-artificial}
 
-    imagen = (imagen > UMBRAL).astype(float)
-    return imagen
-```
+donde $z = w^\top x + b \in \mathbb{R}$ recibe el nombre de **preactivación** y $\sigma$ es la **función de activación**.
+:::
 
-Este procedimiento incluyó la corrección de orientación del conjunto EMNIST, la eliminación de espacios vacíos mediante recortes, relleno para conservar proporciones y redimensionamiento uniforme.
+Desde una perspectiva geométrica, el conjunto $H_{w,b} = \{x \in \mathbb{R}^n : w^\top x + b = 0\}$ define un hiperplano afín que particiona el espacio $\mathbb{R}^n$ en dos semiespacios. La preactivación $z$ es proporcional a la distancia con signo desde el punto $x$ hacia dicho hiperplano, mientras que $\sigma$ modula esta respuesta de forma no lineal. No obstante, una neurona aislada únicamente puede construir fronteras de decisión lineales, lo que impide modelar relaciones no linealmente separables.
 
-### Extracción de características
+### Redes Prealimentadas Multicapa (MLP)
 
-Cada imagen preprocesada fue transformada en una secuencia discreta de observaciones mediante ventanas deslizantes verticales:
+Para superar la restricción lineal de una unidad individual, se disponen múltiples neuronas en paralelo formando **capas** y se componen varias capas de manera secuencial.
 
-``` python
-def imagen_a_secuencia(img, w=5, stride=2):
-    secuencia = []
-    altura = IMG_SIZE
+::: {#nte-mlp}
+### Red Neuronal Prealimentada de $L$ Capas
+Sean $d_0, d_1, \dots, d_L \in \mathbb{N}$ las dimensiones (número de unidades) de cada capa, con $d_0$ igual a la dimensión de entrada y $d_L = k$ igual a la dimensión de salida. Una **red neuronal prealimentada** (MLP) se define como la composición de $L$ aplicaciones parametrizadas:
 
-    for t in range(0, img.shape[1] - w + 1, stride):
-        ventana = img[:, t:t+w]
-        columna = np.mean(ventana, axis=1)
-        col_bin = (columna > 0.35).astype(int)
-
-        suma_tinta = np.sum(col_bin)
+$$
+f(x; \theta) = \left(f^{(L)} \circ f^{(L-1)} \circ \cdots \circ f^{(1)}\right)(x)
+$$ {#eq-mlp-composicion}
 
-        if suma_tinta == 0:
-            simbolo = 0 
-            secuencia.append([simbolo])
-            continue
+donde, partiendo de $h^{(0)} = x$, cada $l$-ésima capa ($l \in \{1, \dots, L\}$) define una transformación $f^{(l)}: \mathbb{R}^{d_{l-1}} \to \mathbb{R}^{d_l}$ dada por:
 
-        if suma_tinta < 8: tinta_q = 0
-        elif suma_tinta < 16: tinta_q = 1
-        elif suma_tinta < 24: tinta_q = 2
-        else: tinta_q = 3
+$$
+h^{(l)} = f^{(l)}\!\left(h^{(l-1)}\right) = \sigma^{(l)}\!\left(W^{(l)} h^{(l-1)} + b^{(l)}\right)
+$$ {#eq-mlp-capa}
 
-        cg = np.sum(col_bin * np.arange(altura)) / suma_tinta
-        if cg < 12: cg_q = 0
-        elif cg < 20: cg_q = 1
-        elif cg < 28: cg_q = 2
-        else: cg_q = 3
+con matriz de pesos $W^{(l)} \in \mathbb{R}^{d_l \times d_{l-1}}$, vector de sesgos $b^{(l)} \in \mathbb{R}^{d_l}$ y función de activación $\sigma^{(l)}: \mathbb{R}^{d_l} \to \mathbb{R}^{d_l}$ aplicada componente a componente. El conjunto global de parámetros entrenables es $\theta = \{(W^{(l)}, b^{(l)})\}_{l=1}^{L}$.
+:::
 
-        transiciones = np.sum(np.abs(np.diff(col_bin)))
-        trans_q = min(int(transiciones), 3)
+Las capas intermedias $l \in \{1, \dots, L-1\}$ se denominan **capas ocultas**, pues sus salidas $h^{(l)}$ constituyen representaciones latentes aprendidas automáticamente durante el entrenamiento. Teóricamente, el poder expresivo de estas arquitecturas queda sustentado por los **teoremas de aproximación universal**, según los cuales una red prealimentada con al menos una capa oculta de anchura finita arbitraria y una función de activación no polinomial adecuada puede aproximar cualquier función continua definida sobre un subconjunto compacto de $\mathbb{R}^{d_0}$ con precisión arbitraria respecto a la norma uniforme [@goodfellow2016].
 
-        indices_tinta = np.where(col_bin > 0)[0]
-        perfil_sup = indices_tinta[0]
-        perfil_inf = indices_tinta[-1]
+### Limitaciones de las Redes Completamente Conectadas en Datos Visuales
 
-        up_q = 1 if perfil_sup > 10 else 0    
-        low_q = 1 if perfil_inf < 30 else 0   
+A pesar de su capacidad teórica de aproximación, el empleo directo de un MLP clásico sobre datos visuales (como imágenes digitales de glifos) exhibe tres deficiencias estructurales críticas:
 
-        simbolo = (tinta_q << 6) | (cg_q << 4) | (trans_q << 2) | (up_q << 1) | low_q
-        secuencia.append([simbolo])
+1. **Pérdida de estructura topológica:** al requerir un vector unidimensional $x \in \mathbb{R}^{d_0}$, una imagen de dimensiones $H \times W \times C$ debe colapsarse en un vector de $\mathbb{R}^{HWC}$, destruyendo la noción explícita de vecindad espacial bidimensional entre píxeles adyacentes.
+2. **Explosión paramétrica:** si la primera capa oculta posee $d_1$ neuronas, requiere $H \cdot W \cdot C \cdot d_1$ pesos sinápticos. Para imágenes de resolución moderada (por ejemplo, $128 \times 128 \times 3$), una sola capa con $d_1 = 512$ unidades introduce más de $2.5 \times 10^7$ parámetros, incrementando el costo computacional y la propensión al sobreajuste.
+3. **Ausencia de invarianza del operador por traslaciones:** si un trazo característico de un glifo aparece desplazado algunos píxeles respecto a los ejemplos de entrenamiento, un MLP debe aprender de forma independiente a detectarlo en cada posición espacial.
 
-    return np.array(secuencia)
-```
+Estas limitaciones motivan la formulación de las **Redes Neuronales Convolucionales (CNN)**, que preservan el esquema composicional de la @eq-mlp-composicion, pero reemplazan las multiplicaciones matriciales densas en las primeras capas por operadores lineales locales con compartición espacial de parámetros [@lecun1998].
 
-Se calcularon características geométricas (distribución de tinta, centro de gravedad, número de transiciones y perfiles superior e inferior), cuantificadas en un conjunto discreto de 256 símbolos observables.
+## Fundamentos de las Redes Neuronales Convolucionales
 
-### Construcción de los conjuntos de entrenamiento y prueba
+En la tarea de clasificación automática de imágenes y reconocimiento de glifos, cada instancia visual se codifica mediante una estructura matricial o tensorial que preserva la distribución bidimensional de su información visual.
 
-Las secuencias obtenidas fueron organizadas en conjuntos balanceados de entrenamiento y evaluación:
+Desde un punto de vista analítico, los glifos presentan amplias variaciones morfológicas en forma, grosor de trazo, curvatura, escala y estilo, lo cual dificulta su identificación mediante métodos tradicionales basados en descriptores diseñados manualmente. En este contexto, las Redes Neuronales Convolucionales (CNN) resultan particularmente adecuadas debido a su capacidad para aprender de manera jerárquica y directa a partir de los datos características espaciales relevantes (tales como bordes, curvas, intersecciones y patrones geométricos distintivos) explotando tres sesgos inductivos fundamentales: **conectividad local**, **compartición espacial de parámetros** y **composición jerárquica** [@lecun1998].
 
-``` python
-def construir_dataset(dataset, max_muestras):
-    X, y = [], []
-    conteos = {k:0 for k in TARGETS_MAYUSCULAS}
+## Formulación Matemática de una CNN
 
-    for tensor, target in dataset:
-        if target not in TARGETS_MAYUSCULAS: continue
-        if conteos[target] >= max_muestras: continue
+Desde la perspectiva del análisis funcional y la teoría del aprendizaje estadístico, una red neuronal convolucional se formaliza como una familia de aplicaciones parametrizadas entre un espacio tensorial de entrada y un espacio euclidiano de salida [@goodfellow2016].
 
-        img = procesar_imagen(tensor)
-        seq = imagen_a_secuencia(img)
+::: {#nte-cnn-formal}
+### Aplicación Convolucional Parametrizada
+Sea $\mathcal{X} \subseteq \mathbb{R}^{H \times W \times C}$ el dominio de entrada correspondiente al espacio de imágenes digitales y sea $\Theta \subseteq \mathbb{R}^{P}$ el espacio de parámetros entrenables, donde $P \in \mathbb{N}$ es el número total de parámetros escalares del modelo. Una red neuronal convolucional se modela como una aplicación parametrizada:
 
-        X.append(seq)
-        y.append(MAPEO_LETTERS[target])
-        conteos[target] += 1
+$$
+f(\cdot, \theta): \mathcal{X} \subseteq \mathbb{R}^{H \times W \times C} \longrightarrow \mathbb{R}^{k}, \qquad \theta \in \Theta
+$$ {#eq-cnn-formal}
 
-        if all(c >= max_muestras for c in conteos.values()): break
+donde:
 
-    return X, np.array(y)
+-   $\mathcal{X}$ es el espacio de entrada (por ejemplo, imágenes digitales de glifos),
+-   $H \in \mathbb{N}$ representa la altura (*height*) de la imagen, es decir, el número de filas de la retícula espacial,
+-   $W \in \mathbb{N}$ representa el ancho (*width*) de la imagen, es decir, el número de columnas,
+-   $C \in \mathbb{N}$ representa el número de canales (*channels*), correspondiente a la cantidad de valores escalares asociados a cada píxel,
+-   $k \in \mathbb{N}$ es la dimensión del espacio de salida (por ejemplo, el número de clases en clasificación supervisada),
+-   $\theta \in \Theta$ denota el conjunto total de parámetros entrenables del modelo.
+:::
 
-print("Construyendo entrenamiento...")
-X_train, y_train = construir_dataset(emnist_train, TRAIN_POR_CLASE)
+Al recorrer el conjunto $\Theta$, la arquitectura fija de la red induce la **clase de hipótesis** $\mathcal{H}_{\text{CNN}} = \{ f(\cdot, \theta) : \mathcal{X} \to \mathbb{R}^k \mid \theta \in \Theta \}$. En problemas de clasificación multiclase con $k$ categorías, la salida $f(X, \theta) \in \mathbb{R}^k$ representa un vector de puntuaciones (*logits*) o, tras su normalización en la capa terminal, una distribución de probabilidad perteneciente al $(k-1)$-símplex estándar:
 
-print("Construyendo prueba...")
-X_test, y_test = construir_dataset(emnist_test, TEST_POR_CLASE)
-```
+$$
+\Delta^{k-1} = \left\{ p \in \mathbb{R}^k \;\middle|\; p_j \geq 0 \;\;\forall j \in \{1,\dots,k\}, \quad \sum_{j=1}^{k} p_j = 1 \right\}
+$$ {#eq-simplex-probabilidad}
 
-### Entrenamiento de los modelos
+## Representación Tensorial de Imágenes
 
-Se entrenó un modelo HMM independiente para cada una de las letras del alfabeto:
+Para operar rigurosamente sobre imágenes digitales es necesario dotar a su representación de una estructura algebraica, métrica y geométrica bien definida.
 
-``` python
-modelos_hmm = {}
+::: {#nte-imagen-tensor}
+### Tensor de Imagen Digital
+Una imagen digital de resolución espacial $H \times W$ con $C$ canales se representa formalmente como un tensor real de orden tres:
 
-if os.path.exists(ARCHIVO_MODELOS_CAT):
-    print("\n[INFO] Modelos detectados en Drive. Cargando...")
-    with open(ARCHIVO_MODELOS_CAT, 'rb') as f:
-        modelos_hmm = pickle.load(f)
-else:
-    print("\nEntrenando CategoricalHMMs...\n")
-    barra = tqdm(LETRAS_OBJETIVO, desc="Entrenando", unit="letra")
-    for letra in barra:
-        barra.set_description(f"Entrenando '{letra}'")
-        idx = np.where(y_train == letra)[0]
-        secuencias = [X_train[i] for i in idx]
-        lengths = [len(s) for s in secuencias]
-        X_concat = np.vstack(secuencias)
+$$
+X \in \mathbb{R}^{H \times W \times C}
+$$ {#eq-imagen-tensor}
 
-        model = hmm.CategoricalHMM(
-            n_components=N_ESTADOS,
-            n_features=256, 
-            n_iter=250,
-            random_state=42,
-            init_params='e'
-        )
+Equivalentemente, definiendo la retícula espacial discreta $\Omega = \{1, \dots, H\} \times \{1, \dots, W\}$, el tensor $X$ se identifica con una aplicación $X: \Omega \times \{1, \dots, C\} \to \mathbb{R}$ que asigna a cada terna de índices $(i,j,c)$ un valor real $X(i,j,c)$.
+:::
 
-        model.startprob_ = np.zeros(N_ESTADOS)
-        model.startprob_[0] = 1.0
-        model.transmat_ = construir_matriz_bakis_flexible(N_ESTADOS)
+Esta representación admite dos descomposiciones fundamentales:
 
-        model.fit(X_concat, lengths)
-        modelos_hmm[letra] = model
+1. **Fibras de modo 3 (vectores de píxel):** fijada una posición espacial $(i,j) \in \Omega$, se obtiene el vector de características asociado a dicho píxel a través de todos los canales:
 
-    with open(ARCHIVO_MODELOS_CAT, 'wb') as f:
-        pickle.dump(modelos_hmm, f)
-```
+$$
+X(i,j) = \left(x_1, x_2, \dots, x_C\right)^\top = \left(X(i,j,1), X(i,j,2), \dots, X(i,j,C)\right)^\top \in \mathbb{R}^C
+$$ {#eq-pixel-vector}
 
-### Inferencia y clasificación
+2. **Rebanadas frontales (mapas por canal):** fijado un canal $c \in \{1, \dots, C\}$, se obtiene la matriz $X^{(c)} \in \mathbb{R}^{H \times W}$ cuyas entradas son $[X^{(c)}]_{i,j} = X(i,j,c)$.
 
-Cada muestra del conjunto de prueba fue evaluada frente a todos los HMM disponibles:
+Por tanto, cada píxel contiene un vector que describe simultáneamente la información espectral o de intensidad distribuida en distintos canales. En imágenes en escala de grises se tiene $C = 1$, mientras que en imágenes a color bajo el modelo RGB se tiene $C = 3$, como se muestra en la @fig-imagen_multicanal.
 
-``` python
-print("\nClasificando...\n")
-y_pred = []
+![En la imagen se observa que cada píxel está formado en realidad por la combinación de valores de los tres canales (RGB).](Imagenes_tesis/Imagen%20flor%201%20corregida.png){#fig-imagen_multicanal}
 
-for seq in tqdm(X_test, desc="Evaluando Inferencia"):
-    scores = {}
-    for letra, model in modelos_hmm.items():
-        try: scores[letra] = model.score(seq)
-        except: scores[letra] = -np.inf
+### Estructura Euclidiana del Espacio Tensorial
 
-    pred = max(scores, key=scores.get)
-    y_pred.append(pred)
-```
+El conjunto $\mathbb{R}^{H \times W \times C}$, provisto de la suma componente a componente y el producto por escalares reales definidos para $X, Y \in \mathbb{R}^{H \times W \times C}$ y $\alpha \in \mathbb{R}$ por $(X+Y)(i,j,c) = X(i,j,c) + Y(i,j,c)$ y $(\alpha X)(i,j,c) = \alpha X(i,j,c)$, constituye un espacio vectorial real de dimensión $HWC$, cuyo elemento neutro es el tensor nulo $0_{\mathcal{T}}$.
 
-La predicción final se obtuvo seleccionando la letra cuyo modelo produjo la mayor puntuación de verosimilitud (principio de máxima verosimilitud).
+Con el propósito de formalizar nociones como similitud local, proyección y error de aproximación, se introduce el producto interno de Frobenius sobre espacios tensoriales.
 
-### Evaluación del desempeño
+::: {#nte-producto-frobenius}
+### Producto Interno de Frobenius
+Se define la aplicación $\langle \cdot, \cdot \rangle_F : \mathbb{R}^{H \times W \times C} \times \mathbb{R}^{H \times W \times C} \to \mathbb{R}$ mediante:
 
-Finalmente, se calcularon métricas globales e individuales de rendimiento para evaluar la capacidad de generalización del sistema:
+$$
+\langle X, Y \rangle_F = \sum_{i=1}^{H} \sum_{j=1}^{W} \sum_{c=1}^{C} X(i,j,c)\, Y(i,j,c)
+$$ {#eq-producto-frobenius}
+:::
 
-``` python
-accuracy = accuracy_score(y_test, y_pred)
-cm = confusion_matrix(y_test, y_pred, labels=LETRAS_OBJETIVO)
+::: {#prp-producto-interno}
+### Verificación de Producto Interno
+La aplicación $\langle \cdot, \cdot \rangle_F$ dada en la @eq-producto-frobenius es un **producto interno** sobre el espacio vectorial real $\mathbb{R}^{H \times W \times C}$.
+:::
 
-precision_por_letra = cm.diagonal() / cm.sum(axis=1)
+::: {.proof}
+Denótese el conjunto de índices por $\mathcal{I} = \{1,\dots,H\} \times \{1,\dots,W\} \times \{1,\dots,C\}$ y cada terna por $\mathbf{p} = (i,j,c) \in \mathcal{I}$. Sean $X, Y, Z \in \mathbb{R}^{H \times W \times C}$ y $\alpha, \beta \in \mathbb{R}$ arbitrarios. Se verifican los tres axiomas de un producto interno real:
 
-print("\n" + "="*70)
-print("EXACTITUD (ACCURACY) INDIVIDUAL POR LETRA")
-print("="*70)
-for i, letra in enumerate(LETRAS_OBJETIVO):
-    acc = precision_por_letra[i] * 100
-    print(f"Precisión Letra {letra} : {acc:>6.2f} %")
+1. **Simetría:** por la conmutatividad del producto en $\mathbb{R}$,
+   $$
+   \langle X, Y \rangle_F = \sum_{\mathbf{p} \in \mathcal{I}} X(\mathbf{p}) Y(\mathbf{p}) = \sum_{\mathbf{p} \in \mathcal{I}} Y(\mathbf{p}) X(\mathbf{p}) = \langle Y, X \rangle_F.
+   $$
 
-print("\n" + "="*70)
-print(f"ACCURACY GLOBAL: {accuracy*100:.2f}%")
-print("="*70 + "\n")
+2. **Bilinealidad:** utilizando las operaciones de espacio vectorial y la distributividad en $\mathbb{R}$,
+   $$
+   \begin{aligned}
+   \langle \alpha X + \beta Y, Z \rangle_F
+   &= \sum_{\mathbf{p} \in \mathcal{I}} \big(\alpha X(\mathbf{p}) + \beta Y(\mathbf{p})\big) Z(\mathbf{p}) \\
+   &= \alpha \sum_{\mathbf{p} \in \mathcal{I}} X(\mathbf{p}) Z(\mathbf{p}) + \beta \sum_{\mathbf{p} \in \mathcal{I}} Y(\mathbf{p}) Z(\mathbf{p}) \\
+   &= \alpha \langle X, Z \rangle_F + \beta \langle Y, Z \rangle_F.
+   \end{aligned}
+   $$
+   Por la simetría ya probada, la linealidad también se satisface en la segunda componente.
 
-print(classification_report(y_test, y_pred, target_names=LETRAS_OBJETIVO))
-```
+3. **Positividad definida:** para todo $X \in \mathbb{R}^{H \times W \times C}$,
+   $$
+   \langle X, X \rangle_F = \sum_{\mathbf{p} \in \mathcal{I}} \big(X(\mathbf{p})\big)^2 \geq 0,
+   $$
+   al ser una suma finita de cuadrados reales. Claramente, si $X = 0_{\mathcal{T}}$, entonces $\langle 0_{\mathcal{T}}, 0_{\mathcal{T}} \rangle_F = 0$. Recíprocamente, si $\langle X, X \rangle_F = 0$, entonces $\sum_{\mathbf{p} \in \mathcal{I}} (X(\mathbf{p}))^2 = 0$; dado que cada término es no negativo, se deduce que $(X(\mathbf{p}))^2 = 0$ para todo $\mathbf{p} \in \mathcal{I}$, lo que implica $X(\mathbf{p}) = 0$ para todo $\mathbf{p} \in \mathcal{I}$, es decir, $X = 0_{\mathcal{T}}$.
 
-Asimismo, se construyó una matriz de confusión para identificar visualmente los patrones de error entre caracteres similares:
+En consecuencia, $\langle \cdot, \cdot \rangle_F$ es un producto interno sobre $\mathbb{R}^{H \times W \times C}$.
+:::
 
-``` python
-plt.figure(figsize=(16,14))
-sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', 
-xticklabels=LETRAS_OBJETIVO,
-yticklabels=LETRAS_OBJETIVO)
-plt.title(f'Matriz CategoricalHMM con Rasgos Estructurales (Precisión: {accuracy*100:.2f}%)', fontsize=16, fontweight='bold')
-plt.ylabel('Letra Real', fontsize=14)
-plt.xlabel('Letra Predicha', fontsize=14)
-plt.tight_layout()
-plt.show()
-```
+A partir del producto interno de Frobenius se define la **norma inducida de Frobenius**:
 
-## CASO CNN
+$$
+\|X\|_F = \sqrt{\langle X, X \rangle_F} = \left( \sum_{i=1}^{H} \sum_{j=1}^{W} \sum_{c=1}^{C} \big(X(i,j,c)\big)^2 \right)^{1/2}
+$$ {#eq-norma-frobenius}
 
-### Arquitectura de la red neuronal convolucional
+Para demostrar que $\|\cdot\|_F$ satisface los axiomas de una norma, se establece primero la desigualdad de Cauchy-Schwarz en el espacio tensorial.
 
-La arquitectura propuesta recibe imágenes de tamaño $28\times28\times1$ y está compuesta por tres bloques convolucionales seguidos de un clasificador denso.
+::: {#lem-cauchy-schwarz}
+### Desigualdad de Cauchy-Schwarz en $\mathbb{R}^{H \times W \times C}$
+Para cualesquiera tensores $X, Y \in \mathbb{R}^{H \times W \times C}$ se cumple:
 
-``` python
-model = tf.keras.Sequential([
-    tf.keras.layers.Input(shape=(28,28,1)),
+$$
+\left| \langle X, Y \rangle_F \right| \leq \|X\|_F \, \|Y\|_F
+$$ {#eq-cauchy-schwarz}
 
-    tf.keras.layers.Conv2D(32,3,activation='relu'),
-    tf.keras.layers.BatchNormalization(),
-    tf.keras.layers.MaxPooling2D(),
-    tf.keras.layers.SpatialDropout2D(0.25),
+verificándose la igualdad si y solo si $X$ e $Y$ son linealmente dependientes.
+:::
 
-    tf.keras.layers.Conv2D(64,3,activation='relu'),
-    tf.keras.layers.BatchNormalization(),
-    tf.keras.layers.MaxPooling2D(),
-    tf.keras.layers.SpatialDropout2D(0.25),
+::: {.proof}
+Si $Y = 0_{\mathcal{T}}$, ambos miembros de la @eq-cauchy-schwarz se anulan y $\{X, 0_{\mathcal{T}}\}$ es linealmente dependiente. Supóngase entonces que $Y \neq 0_{\mathcal{T}}$, por lo que $\|Y\|_F^2 = \langle Y, Y \rangle_F > 0$. Para todo $t \in \mathbb{R}$, la positividad definida y la bilinealidad de $\langle \cdot, \cdot \rangle_F$ implican:
 
-    tf.keras.layers.Conv2D(128,3,activation='relu'),
-    tf.keras.layers.MaxPooling2D(),
-    tf.keras.layers.SpatialDropout2D(0.25),
+$$
+0 \leq \langle X + tY, X + tY \rangle_F = \|X\|_F^2 + 2t\langle X, Y \rangle_F + t^2 \|Y\|_F^2.
+$$
 
-    tf.keras.layers.Flatten(),
-    tf.keras.layers.Dense(256, activation='relu'),
-    tf.keras.layers.Dropout(0.5),
-    tf.keras.layers.Dense(num_classes, activation='softmax')
-])
-```
+Evaluando esta desigualdad en el escalar $t^* = -\dfrac{\langle X, Y \rangle_F}{\|Y\|_F^2} \in \mathbb{R}$, se obtiene:
 
-### Primer bloque convolucional
+$$
+0 \leq \|X\|_F^2 - 2\frac{\langle X, Y \rangle_F^2}{\|Y\|_F^2} + \frac{\langle X, Y \rangle_F^2}{\|Y\|_F^2} = \|X\|_F^2 - \frac{\langle X, Y \rangle_F^2}{\|Y\|_F^2}.
+$$
 
-La primera capa convolucional emplea 32 filtros de tamaño $3\times3$:
+Multiplicando por $\|Y\|_F^2 > 0$ y reordenando resulta $\langle X, Y \rangle_F^2 \leq \|X\|_F^2 \|Y\|_F^2$; extrayendo la raíz cuadrada no negativa se concluye $|\langle X, Y \rangle_F| \leq \|X\|_F \|Y\|_F$. La igualdad se alcanza si y solo si $\langle X + t^* Y, X + t^* Y \rangle_F = 0$, lo cual equivale (por positividad definida) a $X = -t^* Y$, es decir, dependencia lineal.
+:::
 
-``` python
-tf.keras.layers.Conv2D(32,3,activation='relu')
-```
+::: {#prp-norma-frobenius}
+### Verificación de la Norma de Frobenius
+La función $\|\cdot\|_F : \mathbb{R}^{H \times W \times C} \to \mathbb{R}$ definida en la @eq-norma-frobenius constituye una **norma** sobre $\mathbb{R}^{H \times W \times C}$.
+:::
 
-Este bloque se encarga de detectar características de bajo nivel, tales como bordes, esquinas y pequeños segmentos de los trazos.
+::: {.proof}
+Sean $X, Y \in \mathbb{R}^{H \times W \times C}$ y $\alpha \in \mathbb{R}$ arbitrarios.
 
-La incorporación de una capa de normalización por lotes:
+1. **No negatividad y positividad definida:** por la @prp-producto-interno y la definición de raíz cuadrada principal, $\|X\|_F = \sqrt{\langle X, X \rangle_F} \geq 0$. Además, $\|X\|_F = 0 \iff \langle X, X \rangle_F = 0 \iff X = 0_{\mathcal{T}}$.
+2. **Homogeneidad absoluta:** por la bilinealidad del producto interno,
+   $$
+   \|\alpha X\|_F = \sqrt{\langle \alpha X, \alpha X \rangle_F} = \sqrt{\alpha^2 \langle X, X \rangle_F} = |\alpha|\,\|X\|_F.
+   $$
+3. **Desigualdad triangular:** desarrollando el cuadrado de la norma y aplicando el @lem-cauchy-schwarz,
+   $$
+   \begin{aligned}
+   \|X + Y\|_F^2
+   &= \langle X + Y, X + Y \rangle_F = \|X\|_F^2 + 2\langle X, Y \rangle_F + \|Y\|_F^2 \\
+   &\leq \|X\|_F^2 + 2\left|\langle X, Y \rangle_F\right| + \|Y\|_F^2 \\
+   &\leq \|X\|_F^2 + 2\|X\|_F \|Y\|_F + \|Y\|_F^2 = \left(\|X\|_F + \|Y\|_F\right)^2.
+   \end{aligned}
+   $$
+   Dado que ambos miembros son no negativos, al tomar raíz cuadrada se obtiene $\|X + Y\|_F \leq \|X\|_F + \|Y\|_F$.
 
-``` python
-tf.keras.layers.BatchNormalization()
-```
+Por tanto, $\|\cdot\|_F$ es una norma sobre $\mathbb{R}^{H \times W \times C}$.
+:::
 
-permite estabilizar la distribución de las activaciones internas, acelerando el proceso de convergencia.
+Asimismo, el operador lineal de vectorización $\mathrm{vec}: \mathbb{R}^{H \times W \times C} \to \mathbb{R}^{HWC}$ (que ordena las entradas del tensor en un vector columna bajo un ordenamiento fijo) es un **isomorfismo isométrico**, pues satisface:
 
-Posteriormente, la operación de *max pooling*
+$$
+\langle X, Y \rangle_F = \mathrm{vec}(X)^\top \mathrm{vec}(Y) = \langle \mathrm{vec}(X), \mathrm{vec}(Y) \rangle_2, \qquad \|X\|_F = \|\mathrm{vec}(X)\|_2
+$$ {#eq-isometria-vec}
 
-``` python
-tf.keras.layers.MaxPooling2D()
-```
+Al ser $\mathbb{R}^{HWC}$ completo con la norma euclidiana, el par $(\mathbb{R}^{H \times W \times C}, \langle \cdot, \cdot \rangle_F)$ forma un **espacio de Hilbert real de dimensión finita**. En lo sucesivo, cuando el contexto no dé lugar a ambigüedad, se escribirá simplemente $\langle \cdot, \cdot \rangle$ para denotar este producto interno tensorial.
 
-reduce la dimensionalidad espacial de las representaciones, disminuyendo el número de parámetros y haciendo al modelo menos sensible a pequeñas traslaciones.
+## Arquitectura Funcional y Parámetros de una CNN
 
-Finalmente, se incorpora un mecanismo de regularización:
+### Estructura Funcional de la Red
 
-``` python
-tf.keras.layers.SpatialDropout2D(0.25)
-```
+Una red neuronal convolucional se construye mediante la composición secuencial de $L \in \mathbb{N}$ transformaciones elementales o **capas** [@goodfellow2016]:
 
-que desactiva mapas de características completos de manera aleatoria, obligando a la red a aprender representaciones más robustas.
+$$
+f(X; \theta) = \left(f^{(L)} \circ f^{(L-1)} \circ \cdots \circ f^{(1)}\right)(X)
+$$ {#eq-composicion-cnn}
 
-### Segundo y tercer bloque convolucional
+Formalmente, considérese una sucesión de espacios vectoriales reales intermedios $\mathcal{V}_0, \mathcal{V}_1, \dots, \mathcal{V}_L$, donde $\mathcal{V}_0 = \mathbb{R}^{H \times W \times C}$ y $\mathcal{V}_L = \mathbb{R}^k$. Cada $l$-ésima capa ($l \in \{1,\dots,L\}$) está asociada a una transformación parametrizada $f^{(l)}(\cdot; \theta^{(l)}): \mathcal{V}_{l-1} \to \mathcal{V}_l$, de modo que las representaciones ocultas $\{Z^{(l)}\}_{l=0}^{L}$ satisfacen la recurrencia:
 
-Los bloques posteriores incrementan progresivamente el número de filtros hasta 64 y 128, respectivamente. El aumento en la profundidad de la red permite capturar patrones cada vez más complejos, tales como combinaciones de curvas, intersecciones y configuraciones geométricas características de cada glifo.
+$$
+Z^{(0)} = X, \qquad Z^{(l)} = f^{(l)}\!\left(Z^{(l-1)}; \theta^{(l)}\right), \quad l = 1, \dots, L
+$$ {#eq-recurrencia-cnn}
 
-### Clasificador
+En correspondencia con la @eq-composicion-cnn, el conjunto global de parámetros entrenables se particiona por capas como:
 
-Las características extraídas se transforman en un vector unidimensional:
+$$
+\theta = \left\{ \theta^{(1)}, \theta^{(2)}, \dots, \theta^{(L)} \right\}
+$$ {#eq-parametros-globales}
 
-``` python
-tf.keras.layers.Flatten()
-```
+### Parámetros del Modelo
 
-y posteriormente se procesan mediante una capa densa:
+En una CNN es necesario distinguir entre los **hiperparámetros** (que fijan la arquitectura de la red, tales como la profundidad $L$, el tamaño de los filtros, el *stride*, el *padding* y la elección de funciones de activación) y los **parámetros entrenables** $\theta$, que se ajustan mediante optimización basada en gradiente. Dependiendo de la naturaleza de cada capa $l$, el subconjunto $\theta^{(l)}$ está constituido por:
 
-``` python
-tf.keras.layers.Dense(256, activation='relu')
-```
+-   **Capas convolucionales:** **kernels** (filtros convolucionales) agrupados en un tensor de orden cuatro $\mathcal{K}^{(l)} \in \mathbb{R}^{k_h^{(l)} \times k_w^{(l)} \times C_{l-1} \times C_l}$ y sus **sesgos** asociados $b^{(l)} \in \mathbb{R}^{C_l}$, aportando $C_l(k_h^{(l)} k_w^{(l)} C_{l-1} + 1)$ parámetros libres.
+-   **Capas completamente conectadas:** una matriz de pesos $W^{(l)} \in \mathbb{R}^{d_l \times d_{l-1}}$ y un vector de sesgos $b^{(l)} \in \mathbb{R}^{d_l}$, aportando $d_l(d_{l-1} + 1)$ parámetros libres.
+-   **Capas no paramétricas:** operadores fijos como *pooling*, vectorización o activaciones sin parámetros ajustables, para los cuales $\theta^{(l)} = \emptyset$.
 
-La capa de salida utiliza la función Softmax:
+Estos parámetros determinan completamente la función $f(X; \theta)$ y su cardinalidad total define la dimensión $P = \sum_{l=1}^{L} |\theta^{(l)}|$ del espacio de búsqueda $\Theta \subseteq \mathbb{R}^P$.
 
-``` python
-tf.keras.layers.Dense(num_classes, activation='softmax')
-```
+## Kernels Convolucionales
 
-la cual produce una distribución de probabilidad sobre todas las clases del alfabeto.
+El componente central de una capa convolucional es el **kernel** (o filtro), el cual define un operador lineal local aplicado uniformemente a lo largo del dominio espacial de entrada.
 
-## Entrenamiento
+::: {#nte-kernel}
+### Kernel Convolucional
+Un **kernel convolucional** es un tensor de parámetros entrenables que define una ponderación local sobre una vecindad de tamaño espacial $k_h \times k_w$:
 
-El modelo se compiló utilizando el optimizador Adam:
+-   **Caso unicanal ($C = 1$):** el kernel es una matriz
+    $$
+    K \in \mathbb{R}^{k_h \times k_w}
+    $$ {#eq-kernel-unicanal}
+    cuyos elementos se indexan como $K(u,v)$, con $u \in \{0, \dots, k_h - 1\}$ y $v \in \{0, \dots, k_w - 1\}$.
 
-``` python
-model.compile(
-    optimizer='adam',
-    loss='sparse_categorical_crossentropy',
-    metrics=['accuracy']
-)
-```
+-   **Caso multicanal ($C \geq 1$):** el kernel es un tensor de orden tres cuya profundidad coincide con el número de canales de la entrada,
+    $$
+    K \in \mathbb{R}^{k_h \times k_w \times C}
+    $$ {#eq-kernel-multicanal}
+    con entradas $K(u,v,c)$, donde $u \in \{0, \dots, k_h - 1\}$, $v \in \{0, \dots, k_w - 1\}$ y $c \in \{1, \dots, C\}$.
+:::
 
-La función de pérdida de entropía cruzada dispersa se seleccionó debido a que las etiquetas de las imágenes se encuentran codificadas como enteros y no mediante vectores *one-hot*.
+### Interpretación Geométrica
 
-Para evitar el sobreajuste se implementó un mecanismo de detención temprana:
+Sea $X_{(i,j)} \in \mathbb{R}^{k_h \times k_w \times C}$ la subregión (o parche local) de la imagen extraída en la posición espacial $(i,j)$, cuyos elementos están dados por:
 
-``` python
-early_stop = EarlyStopping(
-    monitor='val_loss',
-    patience=7,
-    restore_best_weights=True
-)
-```
+$$
+X_{(i,j)}(u,v,c) = X(i+u, j+v, c)
+$$
 
-La elección de siete épocas de paciencia permite al modelo continuar el aprendizaje ante pequeñas oscilaciones de la pérdida de validación, evitando finalizar el entrenamiento de forma prematura.
+para los mismos rangos de índices $(u,v,c)$ definidos en la @nte-kernel. En virtud de la estructura euclidiana demostrada en la @prp-producto-interno, el producto interno de Frobenius entre el kernel y la subregión local:
 
-Asimismo, el mejor modelo obtenido se almacenó automáticamente:
+$$
+\langle K, X_{(i,j)} \rangle
+$$ {#eq-producto-interno}
 
-``` python
-checkpoint = ModelCheckpoint(
-    ruta_modelo,
-    monitor='val_loss',
-    save_best_only=True
-)
-```
+mide el grado de similitud direccional entre el patrón codificado en el kernel y la vecindad local de la imagen, pues por el @lem-cauchy-schwarz satisface $\langle K, X_{(i,j)} \rangle = \|K\|_F \|X_{(i,j)}\|_F \cos\varphi$, donde $\varphi$ es el ángulo entre ambos tensores en $\mathbb{R}^{k_h \times k_w \times C}$. En la @fig-kernel_unicanal se ilustra el funcionamiento de un kernel detector de bordes aplicado a una subregión de la imagen.
 
-## Sistema de inferencia interactivo
+![Se observa un ejemplo de cómo funciona un kernel especial para detectar bordes al aplicarlo a una subregión.](images/paste-1.png){#fig-kernel_unicanal}
 
-Finalmente, se desarrolló una interfaz interactiva en Google Colab que permite dibujar caracteres del alfabeto Náhuatl y obtener predicciones en tiempo real.
+### Compartición de Parámetros y Reducción de Complejidad
 
-La imagen generada por el usuario se redimensiona a $28\times28$ píxeles:
+::: {#imp-comparticion}
+### Compartición Espacial de Parámetros
+Una propiedad fundamental de las redes neuronales convolucionales es la **compartición de parámetros** [@lecun1998], la cual establece que los coeficientes del kernel son invariantes respecto a la posición espacial $(i,j)$ en la cual se evalúa el operador:
 
-``` python
-img_resized = cv2.resize(img, (28,28))
-img_normalized = img_resized / 255.0
-img_input = np.expand_dims(img_normalized, axis=(0,-1))
-```
+$$
+K(u,v,c) \quad \text{es independiente de la posición espacial } (i,j).
+$$
+:::
 
-Posteriormente, el modelo produce un vector de probabilidades:
+Esta propiedad implica que el mismo conjunto de pesos procesa todas las regiones locales de la entrada, produciendo una reducción drástica en la complejidad paramétrica del modelo. En efecto, si se eliminara la compartición de parámetros (una capa localmente conectada sin pesos compartidos), cada una de las $H' \cdot W'$ posiciones de salida (del orden de $H \cdot W$) requeriría su propio kernel independiente de tamaño $k_h \times k_w \times C$, lo que conduciría a un número total de parámetros del orden de:
 
-``` python
-predicciones = model.predict(img_input)
-```
+$$
+H \cdot W \cdot k_h \cdot k_w \cdot C.
+$$
 
-y se determina la clase más probable mediante:
+Al imponer un único kernel compartido en toda la retícula espacial, el número de parámetros (sin contar el sesgo escalar) se reduce exactamente a:
 
-``` python
-idx_ganador = np.argmax(predicciones)
-```
+$$
+k_h \cdot k_w \cdot C,
+$$
 
-Además de la predicción principal, la interfaz presenta las tres clases con mayor probabilidad, proporcionando información adicional sobre la confianza y las posibles ambigüedades del modelo.
+independizando el número de pesos de la resolución espacial $(H, W)$ de la imagen y mejorando significativamente la eficiencia estadística y computacional.
+
+### Operador invariante ante desplazamientos
+
+Una consecuencia analítica directa de la compartición espacial de parámetros es la **equivarianza por traslación** (invariante por traslación, en sentido de sistemas LTI) [@goodfellow2016]. Para formularla rigurosamente sin efectos de frontera, considérese la extensión por cero del tensor de entrada $X$ al retículo discreto infinito $\mathbb{Z}^2$, denotada como una función $\tilde{X}: \mathbb{Z}^2 \times \{1,\dots,C\} \to \mathbb{R}$ de soporte finito, y defínase para cualquier desplazamiento entero $(a,b) \in \mathbb{Z}^2$ el **operador de traslación** $\tau_{a,b}$ mediante:
+
+$$
+(\tau_{a,b} \tilde{X})(i,j,c) = \tilde{X}(i-a, j-b, c), \qquad \forall (i,j) \in \mathbb{Z}^2, \; c \in \{1,\dots,C\}.
+$$
+
+De igual modo, sobre mapas escalares $Y: \mathbb{Z}^2 \to \mathbb{R}$ se define $(\tau_{a,b} Y)(i,j) = Y(i-a, j-b)$.
+
+::: {#prp-equivarianza}
+### Equivarianza por Traslación del Operador Convolucional
+Sea $\mathcal{T}_K$ el operador de correlación cruzada asociado a un kernel fijo $K \in \mathbb{R}^{k_h \times k_w \times C}$, definido sobre señales discretas extendidas por cero mediante:
+
+$$
+(\mathcal{T}_K \tilde{X})(i,j) = \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, \tilde{X}(i+u, j+v, c).
+$$
+
+Entonces $\mathcal{T}_K$ conmuta con todo operador de traslación $\tau_{a,b}$ ($(a,b) \in \mathbb{Z}^2$), es decir:
+
+$$
+\mathcal{T}_K(\tau_{a,b} \tilde{X}) = \tau_{a,b}(\mathcal{T}_K \tilde{X})
+$$ {#eq-equivarianza}
+:::
+
+::: {.proof}
+Sea $(i,j) \in \mathbb{Z}^2$ una posición arbitraria. Evaluando el miembro izquierdo de la @eq-equivarianza y aplicando sucesivamente las definiciones de $\mathcal{T}_K$ y $\tau_{a,b}$, se tiene:
+
+$$
+\begin{aligned}
+\big(\mathcal{T}_K(\tau_{a,b} \tilde{X})\big)(i,j)
+&= \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, (\tau_{a,b} \tilde{X})(i+u, j+v, c) \\
+&= \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, \tilde{X}\big((i+u) - a,\, (j+v) - b,\, c\big) \\
+&= \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, \tilde{X}\big((i - a) + u,\, (j - b) + v,\, c\big) \\
+&= (\mathcal{T}_K \tilde{X})(i - a, j - b) \\
+&= \big(\tau_{a,b}(\mathcal{T}_K \tilde{X})\big)(i,j).
+\end{aligned}
+$$
+
+Al cumplirse la igualdad para toda posición $(i,j) \in \mathbb{Z}^2$, se concluye que $\mathcal{T}_K(\tau_{a,b} \tilde{X}) = \tau_{a,b}(\mathcal{T}_K \tilde{X})$.
+:::
+
+En dominios finitos, la @eq-equivarianza se mantiene de forma exacta en el interior del mapa de salida siempre que la subregión desplazada permanezca contenida en la retícula original (o mediante relleno por ceros). Conviene notar la distinción conceptual entre **equivarianza** e **invarianza**: la convolución es *equivariante* (si un patrón se desplaza en la entrada, su activación correspondiente se desplaza exactamente en la misma magnitud en la salida), lo que garantiza que la red detecte características de manera consistente con independencia de su posición absoluta; la *invarianza* aproximada ante traslaciones se logra posteriormente al combinar esta propiedad con capas de *pooling*.
+
+## Operación de Convolución
+
+La operación fundamental de una red neuronal convolucional es la denominada **convolución discreta**. Sin embargo, es importante precisar que en el contexto del aprendizaje profundo la operación implementada corresponde estrictamente a la **correlación cruzada** (*cross-correlation*), dado que no se realiza la inversión espacial del kernel [@goodfellow2016]. A pesar de esta diferencia técnica, la literatura conserva el término "convolución" por convención, ya que ambas formulaciones poseen idéntica capacidad representacional cuando los parámetros del kernel se aprenden a partir de los datos.
+
+### Caso Unicanal
+
+::: {#nte-convolucion-unicanal}
+### Operación de Convolución (Correlación Cruzada) Unicanal
+Sea una imagen unicanal $X \in \mathbb{R}^{H \times W}$ y un kernel $K \in \mathbb{R}^{k_h \times k_w}$ con $k_h \leq H$ y $k_w \leq W$. La operación de correlación cruzada discreta (sin relleno y con paso unitario), denotada por $Y = X \star K = \mathcal{T}_K(X)$, produce una matriz de salida $Y \in \mathbb{R}^{H' \times W'}$ con $H' = H - k_h + 1$ y $W' = W - k_w + 1$, definida en cada posición $(i,j) \in \{1,\dots,H'\} \times \{1,\dots,W'\}$ por:
+
+$$
+Y(i,j) = \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v)\, X(i+u, j+v)
+$$ {#eq-convolucion-unicanal}
+
+donde:
+
+-   $(i,j)$ denota la posición espacial de referencia de la ventana deslizante,
+-   $(u,v)$ recorre las coordenadas internas del kernel,
+-   $X(i+u, j+v)$ representa el elemento correspondiente de la región local de la imagen.
+:::
+
+En la @fig-operacion_kernel se ilustra paso a paso el desplazamiento del kernel sobre una matriz binaria y la construcción del mapa de salidas resultante.
+
+![En la imagen se observa cómo opera un kernel. Se visualizan los valores correspondientes a la imagen original compuesta de ceros y unos, se selecciona una subregión o parche y, usando el filtro dado, se realizan las operaciones correspondientes de multiplicación y suma, de modo que el resultado es registrado en el mapa de salidas, que constituye una nueva imagen más pequeña que la original.](Imagenes_tesis/img_kernel_1.png){#fig-operacion_kernel}
+
+#### Interpretación como Ventana Deslizante y Dependencia Local
+
+La @eq-convolucion-unicanal describe un mecanismo de ventana deslizante en el que el kernel recorre sistemáticamente la retícula espacial de $X$. Para cada posición $(i,j)$, se extrae la submatriz local $X_{(i,j)} \in \mathbb{R}^{k_h \times k_w}$ definida por $X_{(i,j)}(u,v) = X(i+u, j+v)$. En consecuencia, el valor de salida $Y(i,j)$ depende exclusivamente de $X_{(i,j)}$ (propiedad de **conectividad local**), lo cual reduce la complejidad computacional y favorece la generalización al restringir el campo receptivo de cada neurona a una vecindad acotada.
+
+#### Interpretación como Producto Interno y Proyección Geométrica
+
+Utilizando el producto interno de Frobenius en $\mathbb{R}^{k_h \times k_w}$ (caso $C=1$ de la @nte-producto-frobenius), la @eq-convolucion-unicanal se reescribe de forma compacta como:
+
+$$
+Y(i,j) = \langle K, X_{(i,j)} \rangle = \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v)\, X_{(i,j)}(u,v)
+$$ {#eq-producto-interno-conv}
+
+Desde un punto de vista geométrico, si $K \neq 0$, el valor $Y(i,j) = \|K\|_F \, \mathrm{comp}_K(X_{(i,j)})$ es proporcional a la proyección escalar del vector $\mathrm{vec}(X_{(i,j)})$ sobre la dirección definida por $\mathrm{vec}(K)$ en $\mathbb{R}^{k_h k_w}$. En consecuencia:
+
+-   si $X_{(i,j)}$ presenta una estructura alineada con $K$, entonces $Y(i,j)$ adopta valores positivos grandes;
+-   si ambos tensores son ortogonales ($\langle K, X_{(i,j)} \rangle = 0$), la respuesta se anula;
+-   si presentan estructuras opuestas, el resultado es negativo.
+
+De este modo, el kernel actúa geométricamente como un **detector de patrones locales**.
+
+#### Equivalencia Representacional entre Correlación Cruzada y Convolución Discreta
+
+En análisis de señales clásico, la convolución discreta bidimensional (denotada por $\ast$) entre $X$ y un kernel $K \in \mathbb{R}^{k_h \times k_w}$ incorpora una inversión espacial en ambos ejes:
+
+$$
+(X \ast K)(i,j) = \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v)\, X(i + k_h - 1 - u,\, j + k_w - 1 - v)
+$$ {#eq-convolucion-clasica}
+
+(equivalente a $\sum_{u,v} K(u,v)\, X(i-u, j-v)$ cuando el dominio se indexa sobre $\mathbb{Z}^2$).
+
+::: {#prp-equivalencia-correlacion}
+### Equivalencia Representacional con la Convolución Clásica
+Sea $\mathcal{R}: \mathbb{R}^{k_h \times k_w} \to \mathbb{R}^{k_h \times k_w}$ el operador de reflexión espacial definido por $(\mathcal{R}K)(u,v) = K(k_h - 1 - u, k_w - 1 - v)$. Entonces, para toda matriz $X \in \mathbb{R}^{H \times W}$ y todo kernel $K \in \mathbb{R}^{k_h \times k_w}$, se verifica:
+
+$$
+X \ast K = X \star (\mathcal{R}K)
+$$ {#eq-equiv-conv-corr}
+
+Además, la familia de operadores inducidos al variar $K \in \mathbb{R}^{k_h \times k_w}$ bajo convolución clásica y bajo correlación cruzada es idéntica.
+:::
+
+::: {.proof}
+Efectuando el cambio de variables $u' = k_h - 1 - u$ y $v' = k_w - 1 - v$ en la @eq-convolucion-clasica (lo cual permuta biyectivamente los índices dentro de $\{0,\dots,k_h-1\}$ y $\{0,\dots,k_w-1\}$), se tiene $u = k_h - 1 - u'$ y $v = k_w - 1 - v'$. Sustituyendo en la sumatoria:
+
+$$
+\begin{aligned}
+(X \ast K)(i,j)
+&= \sum_{u'=0}^{k_h-1} \sum_{v'=0}^{k_w-1} K(k_h - 1 - u',\, k_w - 1 - v')\, X(i + u',\, j + v') \\
+&= \sum_{u'=0}^{k_h-1} \sum_{v'=0}^{k_w-1} (\mathcal{R}K)(u', v')\, X(i + u',\, j + v') \\
+&= \big(X \star (\mathcal{R}K)\big)(i,j).
+\end{aligned}
+$$
+
+Dado que $\mathcal{R}$ es una involución ($\mathcal{R}^2 = \mathrm{Id}$) y por ende una biyección de $\mathbb{R}^{k_h \times k_w}$ sobre sí mismo, el conjunto de operadores $\{X \mapsto X \ast K : K \in \mathbb{R}^{k_h \times k_w}\}$ coincide exactamente con $\{X \mapsto X \star \tilde{K} : \tilde{K} \in \mathbb{R}^{k_h \times k_w}\}$. Así, al optimizar $K$ durante el entrenamiento, ambas formulaciones poseen idéntica capacidad representacional.
+:::
+
+### Convolución Multicanal
+
+En el caso general, tanto las imágenes de entrada (por ejemplo, RGB) como las representaciones internas de capas intermedias poseen múltiples canales $C \geq 1$. La operación debe extenderse entonces para procesar e integrar simultáneamente la información espacial y espectral de todos los canales.
+
+::: {#nte-convolucion-multicanal}
+### Convolución Multicanal
+Sea un tensor de entrada $X \in \mathbb{R}^{H \times W \times C}$ y un kernel multicanal $K \in \mathbb{R}^{k_h \times k_w \times C}$. La salida escalar en la posición espacial $(i,j) \in \{1,\dots,H'\} \times \{1,\dots,W'\}$ del operador $\mathcal{T}_K(X) = X \star K \in \mathbb{R}^{H' \times W'}$ se define mediante:
+
+$$
+Y(i,j) = \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, X(i+u, j+v, c)
+$$ {#eq-convolucion-multicanal}
+:::
+
+La @eq-convolucion-multicanal muestra que la convolución multicanal equivale a la superposición de $C$ convoluciones unicanal independientes, una por cada canal de entrada:
+
+$$
+Y(i,j) = \sum_{c=1}^{C} Y^{(c)}(i,j), \qquad Y^{(c)}(i,j) = \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, X(i+u, j+v, c)
+$$ {#eq-suma-canales}
+
+donde cada término $Y^{(c)}(i,j)$ representa la contribución específica del canal $c$ al mapa resultante. La diferencia operativa entre el caso unicanal y el multicanal se ilustra en la @fig-convolucion_ejemplo.
+
+![Se representa la manera en la que opera un kernel dependiendo de si se trata de una imagen a blanco y negro (unicanal) o una a color en RGB (multicanal), ambas tomando la misma subregión correspondiente.](images/paste-2.png){#fig-convolucion_ejemplo}
+
+#### Forma Vectorizada e Interpretación Geométrica y Estructural
+
+Denotando por $X_{(i,j)} \in \mathbb{R}^{k_h \times k_w \times C}$ la subregión local extraída en $(i,j)$ y aplicando el isomorfismo isométrico de la @eq-isometria-vec, se tiene $\mathrm{vec}(X_{(i,j)}), \mathrm{vec}(K) \in \mathbb{R}^{k_h k_w C}$, por lo que la @eq-convolucion-multicanal se expresa como un producto interno euclidiano estándar:
+
+$$
+Y(i,j) = \langle K, X_{(i,j)} \rangle_F = \mathrm{vec}(K)^\top \mathrm{vec}(X_{(i,j)})
+$$ {#eq-vectorizacion}
+
+(escrita de manera abreviada como $Y(i,j) = K^\top X_{(i,j)}$ cuando ambos tensores se identifican directamente con sus representaciones vectorizadas). Geométricamente, cada subregión local corresponde a un punto en $\mathbb{R}^{k_h k_w C}$ y el kernel especifica una dirección en dicho espacio: valores positivos grandes indican alta alineación estructural, valores cercanos a cero reflejan baja correlación u ortogonalidad, y valores negativos evidencian oposición respecto al patrón del filtro. Desde el punto de vista estructural, a diferencia del caso unicanal, el kernel multicanal no solo detecta patrones espaciales, sino también **correlaciones entre canales** (por ejemplo, combinaciones específicas de intensidades en los canales rojo, verde y azul, o co-ocurrencias entre mapas de características en capas profundas).
+
+#### Linealidad del Operador Convolucional
+
+::: {#prp-linealidad-convolucion}
+### Linealidad del Operador de Convolución
+Para todo kernel fijo $K \in \mathbb{R}^{k_h \times k_w \times C}$, el operador $\mathcal{T}_K: \mathbb{R}^{H \times W \times C} \to \mathbb{R}^{H' \times W'}$ definido por la @eq-convolucion-multicanal es un **operador lineal**; es decir, para cualesquiera tensores $X_1, X_2 \in \mathbb{R}^{H \times W \times C}$ y escalares $\alpha, \beta \in \mathbb{R}$ se cumple:
+
+$$
+\mathcal{T}_K(\alpha X_1 + \beta X_2) = \alpha \mathcal{T}_K(X_1) + \beta \mathcal{T}_K(X_2)
+$$ {#eq-linealidad}
+:::
+
+::: {.proof}
+Sea $(i,j) \in \{1,\dots,H'\} \times \{1,\dots,W'\}$ arbitraria. Aplicando la @eq-convolucion-multicanal y la linealidad de las sumas finitas en $\mathbb{R}$:
+
+$$
+\begin{aligned}
+\mathcal{T}_K(\alpha X_1 + \beta X_2)(i,j)
+&= \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, \big(\alpha X_1(i+u, j+v, c) + \beta X_2(i+u, j+v, c)\big) \\
+&= \alpha \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, X_1(i+u, j+v, c) \\
+&\quad + \beta \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K(u,v,c)\, X_2(i+u, j+v, c) \\
+&= \alpha \mathcal{T}_K(X_1)(i,j) + \beta \mathcal{T}_K(X_2)(i,j).
+\end{aligned}
+$$
+
+Al verificarse esta identidad en cada componente $(i,j)$, se concluye que $\mathcal{T}_K$ es lineal. En particular, haciendo $C = 1$ se obtiene la linealidad para el caso unicanal.
+:::
+
+### Múltiples Filtros y Mapas de Características
+
+En una capa convolucional práctica no se aplica un único kernel, sino una familia finita de $F \in \mathbb{N}$ filtros independientes encargados de extraer simultáneamente múltiples características de la entrada:
+
+$$
+\left\{ K^{(f)} \right\}_{f=1}^{F}, \qquad K^{(f)} \in \mathbb{R}^{k_h \times k_w \times C}
+$$ {#eq-conjunto-filtros}
+
+Cada filtro $K^{(f)}$ actúa sobre el tensor $X$ generando un mapa escalar $Y_f: \{1,\dots,H'\} \times \{1,\dots,W'\} \to \mathbb{R}$ dado por:
+
+$$
+Y_f(i,j) = \langle K^{(f)}, X_{(i,j)} \rangle_F = \left(\mathcal{T}_{K^{(f)}}(X)\right)(i,j)
+$$ {#eq-salida-filtro}
+
+Al apilar las respuestas de los $F$ filtros a lo largo del tercer modo, la salida completa de la capa conforma un nuevo tensor de orden tres:
+
+$$
+Y \in \mathbb{R}^{H' \times W' \times F}
+$$ {#eq-salida-tensor}
+
+donde $H'$ y $W'$ son las dimensiones espaciales resultantes y cada rebanada frontal $Y(:,:,f) = Y_f \in \mathbb{R}^{H' \times W'}$ recibe el nombre de **mapa de características** (*feature map*) o mapa de activación asociado al filtro $K^{(f)}$.
+
+Esta construcción admite tres interpretaciones complementarias:
+
+-   **Interpretación funcional:** la colección de filtros induce una familia de operadores lineales locales $\{\mathcal{T}_{K^{(f)}}\}_{f=1}^{F}$, cada uno especializado en un patrón distinto, cuya aplicación conjunta construye una representación multicanal enriquecida de la entrada.
+-   **Interpretación como vector de características local:** al fijar una posición espacial $(i,j)$, la fibra modal correspondiente conforma un vector en $\mathbb{R}^F$:
+    $$
+    Y(i,j) = \left( Y_1(i,j), Y_2(i,j), \dots, Y_F(i,j) \right)^\top \in \mathbb{R}^{F}
+    $$ {#eq-vector-local}
+    de modo que la capa aplica uniformemente la misma transformación lineal local $\mathbb{R}^{k_h \times k_w \times C} \to \mathbb{R}^F$ sobre cada vecindad espacial de la imagen.
+-   **Interpretación geométrica:** cada filtro $K^{(f)}$ define una dirección en el espacio $\mathbb{R}^{k_h k_w C}$; en consecuencia, el vector $Y(i,j)$ reúne las proyecciones de la vecindad local $X_{(i,j)}$ sobre la familia (no necesariamente ortogonal) generada por los $F$ filtros aprendidos.
+
+### Ejemplos de Filtros y Observación Estructural
+
+En la práctica, cada filtro aprende a responder selectivamente a un patrón visual específico de la entrada, tales como bordes horizontales, bordes verticales, diagonales, esquinas o cambios locales de contraste. En la @fig-Ejemplos_kernels se muestran ejemplos clásicos de núcleos convolucionales y el efecto que producen al aplicarse sobre una imagen bidimensional.
+
+![Los distintos filtros convolucionales permiten detectar características específicas en la imagen de entrada. En la imagen se muestran ejemplos representativos del efecto de diferentes kernels sobre una misma imagen.](images/paste-4.png){#fig-Ejemplos_kernels}
+
+Desde un punto de vista estructural, el hiperparámetro $F$ gobierna la capacidad representacional de la capa: un mayor número de filtros permite capturar una mayor diversidad de patrones, aunque incrementa linealmente tanto el número de parámetros como el costo computacional. En redes profundas, los filtros de las primeras capas tienden a especializarse en primitivas locales simples (bordes y texturas), mientras que los filtros de capas más profundas combinan dichas activaciones para codificar estructuras de mayor nivel semántico.
+
+## Stride y Padding
+
+La geometría espacial del tensor de salida en una capa convolucional se controla explícitamente mediante dos hiperparámetros estructurales: el **desplazamiento** (*stride*) y el **relleno** (*padding*).
+
+### Padding (Relleno)
+
+El *padding* consiste en extender espacialmente el tensor de entrada añadiendo un margen de $p \in \mathbb{Z}_{\geq 0}$ filas y columnas alrededor de sus bordes antes de aplicar el operador convolucional, con el objetivo de controlar las dimensiones de salida y evitar la pérdida prematura de información en la frontera de la imagen.
+
+::: {#nte-padding}
+### Operador de Relleno por Ceros (*Zero-Padding*)
+Sea $X \in \mathbb{R}^{H \times W \times C}$ y sea $p \in \mathbb{Z}_{\geq 0}$. El operador lineal $\mathrm{pad}_p: \mathbb{R}^{H \times W \times C} \to \mathbb{R}^{(H+2p) \times (W+2p) \times C}$ construye el tensor extendido $X_{\text{pad}} = \mathrm{pad}_p(X)$ definido para $(i,j) \in \{1,\dots,H+2p\} \times \{1,\dots,W+2p\}$ y $c \in \{1,\dots,C\}$ mediante:
+
+$$
+X_{\text{pad}}(i,j,c) =
+\begin{cases}
+X(i - p,\, j - p,\, c), & \text{si } p + 1 \leq i \leq H + p \text{ y } p + 1 \leq j \leq W + p, \\
+0, & \text{en otro caso.}
+\end{cases}
+$$ {#eq-padding-def}
+:::
+
+Analíticamente, $\mathrm{pad}_p(X)$ corresponde a la extensión por cero de la función discreta $X$ fuera de su dominio original $\Omega$. Al incluir el relleno, los sesgos y una función de activación puntual $\sigma$, la operación completa de una capa convolucional se expresa de forma compacta como:
+
+$$
+Y = \sigma\!\left(\mathrm{pad}_p(X) \star \mathcal{K} + b\right)
+$$ {#eq-capa-conv-padding}
+
+donde $\star$ denota la correlación cruzada aplicada con los $F$ filtros de $\mathcal{K}$, $b \in \mathbb{R}^F$ es el vector de sesgos sumado por canal y $\sigma$ actúa elemento a elemento. En la @fig-padding se compara visualmente una convolución sin relleno frente a una con relleno.
+
+![Ejemplo de convolución con y sin padding. La incorporación de padding permite controlar el tamaño de la salida. En particular, cuando se utiliza padding adecuado, es posible preservar las dimensiones espaciales de la imagen original tras la aplicación de la convolución. El color rosa identifica la imagen de entrada y la salida de la convolución, mientras que el verde representa el filtro empleado. En el caso del ejemplo con padding, las celdas correspondientes al relleno se distinguen al estar por fuera del cuadro rojo, para resaltar que no forman parte de la imagen original.](Imagenes_tesis/img_kernel_mapa.png){#fig-padding fig-align="center" width="80%"}
+
+### Stride (Desplazamiento) y Dimensiones de Salida
+
+El *stride* $s \in \mathbb{N}$ especifica el incremento espacial (número de posiciones) con el que se desplaza el kernel entre evaluaciones consecutivas. Incorporando tanto el relleno $p$ como el paso $s$, la salida del filtro $f$-ésimo en la posición $(i,j)$ (con indexación desde $1$) queda dada por:
+
+$$
+Y_f(i,j) = \sum_{c=1}^{C} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K^{(f)}(u,v,c)\, X_{\text{pad}}\big((i-1)s + 1 + u,\, (j-1)s + 1 + v,\, c\big)
+$$ {#eq-conv-stride-padding}
+
+Un valor $s > 1$ produce un submuestreo espacial directo que reduce la resolución del tensor resultante. Las dimensiones exactas del mapa de salida quedan determinadas por la siguiente proposición [@goodfellow2016].
+
+::: {#prp-dimensiones-salida}
+### Dimensiones Espaciales de la Salida Convolucional
+Sea $X \in \mathbb{R}^{H \times W \times C}$ un tensor de entrada al que se aplica un relleno simétrico $p \in \mathbb{Z}_{\geq 0}$, un kernel de dimensiones espaciales $k_h \times k_w$ y un *stride* $s \in \mathbb{N}$, con $H + 2p \geq k_h$ y $W + 2p \geq k_w$. Entonces las dimensiones espaciales $(H', W')$ del tensor de salida están dadas por:
+
+$$
+H' = \left\lfloor \frac{H - k_h + 2p}{s} \right\rfloor + 1, \qquad W' = \left\lfloor \frac{W - k_w + 2p}{s} \right\rfloor + 1
+$$ {#eq-output-dims}
+:::
+
+::: {.proof}
+Considérese la dimensión vertical (la demostración para la dimensión horizontal es análoga). Tras aplicar el relleno simétrico $p$, el tensor extendido $X_{\text{pad}}$ posee altura $\tilde{H} = H + 2p$, con filas indexadas en $\{1, \dots, \tilde{H}\}$. Para una posición de salida $i \in \{1, \dots, H'\}$, la ventana vertical cubierta por el kernel según la @eq-conv-stride-padding abarca las filas desde $r_{\text{ini}}(i) = (i-1)s + 1$ hasta $r_{\text{fin}}(i) = (i-1)s + k_h$.
+
+Para que el kernel permanezca íntegramente dentro del dominio del tensor extendido, el índice $i \geq 1$ es válido si y solo si la última fila accedida satisface:
+
+$$
+(i - 1)s + k_h \leq H + 2p \iff i - 1 \leq \frac{H - k_h + 2p}{s}.
+$$
+
+Dado que $i - 1$ es un entero no negativo (puesto que $H + 2p - k_h \geq 0$), el máximo valor entero admisible para $i - 1$ es $\left\lfloor \frac{H - k_h + 2p}{s} \right\rfloor$. Sumando $1$ para contar desde $i = 1$ hasta dicho máximo se obtiene:
+
+$$
+H' = \left\lfloor \frac{H - k_h + 2p}{s} \right\rfloor + 1.
+$$
+
+Repitiendo exactamente el mismo argumento sobre el eje de columnas con $W$ y $k_w$ se deduce la fórmula correspondiente para $W'$.
+:::
+
+En particular, cuando $s = 1$ y $k_h, k_w$ son impares, elegir $p_h = (k_h - 1)/2$ y $p_w = (k_w - 1)/2$ (denominado relleno *same*) garantiza $H' = H$ y $W' = W$, preservando exactamente la resolución espacial original.
+
+
+![Efecto del desplazamiento (stride) al aplicar un kernel de $2 \times 2$ mediante el producto interno de Frobenius sobre una matriz de entrada de $4 \times 4$ (sin relleno, $P=0$). En la parte superior, un desplazamiento $S=1$ produce regiones receptivas solapadas y un mapa de características de salida de $3 \times 3$. En la parte inferior, un desplazamiento $S=2$ omite posiciones intermedias, eliminando el solapamiento y reduciendo la dimensión espacial de salida a $2 \times 2$.](Imagenes_tesis/Imagen_ejemplo_stride.jpg){#fig-padding fig-align="center" width="80%"}
+
+
+## Funciones de Activación
+
+Una **función de activación** es una aplicación no lineal introducida después de cada transformación afín (convolucional o completamente conectada) con el fin de dotar a la red de la capacidad de aproximar relaciones no lineales complejas.
+
+::: {#nte-activacion}
+### Preactivación y Activación Neuronal
+Sea $x \in \mathbb{R}^n$ un vector de entrada, $w \in \mathbb{R}^n$ un vector de pesos y $b \in \mathbb{R}$ un sesgo. Se define la **preactivación** como la transformación afín:
+
+$$
+z = w^\top x + b
+$$ {#eq-preactivacion}
+
+y la salida activada de la neurona como:
+
+$$
+y = \sigma(z)
+$$ {#eq-activacion}
+
+donde $\sigma : \mathbb{R} \to \mathbb{R}$ es una función de activación no lineal. En el contexto de una capa convolucional, la activación se extiende puntualmente (*element-wise*) sobre todo el tensor de preactivación:
+
+$$
+Y = \sigma\!\left( X \star \mathcal{K} + b \right)
+$$ {#eq-cnn-activacion}
+
+donde $Y(i,j,f) = \sigma\!\big((X \star K^{(f)})(i,j) + b_f\big)$ para toda posición $(i,j)$ y canal de salida $f$.
+:::
+
+### Necesidad Matemática de la No Linealidad
+
+El papel indispensable de las funciones de activación no lineales en arquitecturas profundas queda establecido en el siguiente resultado.
+
+::: {#prp-colapso-lineal}
+### Colapso de Redes Puramente Afines
+Considérese una red de profundidad $L \in \mathbb{N}$ formada exclusivamente por la composición de transformaciones afines $T_l(x) = W_l x + b_l$ (con $W_l \in \mathbb{R}^{d_l \times d_{l-1}}$ y $b_l \in \mathbb{R}^{d_l}$ para $l = 1,\dots,L$), sin funciones de activación no lineales intermedias. Entonces la aplicación compuesta $f = T_L \circ T_{L-1} \circ \cdots \circ T_1$ es equivalente a una única transformación afín:
+
+$$
+f(x) = \widetilde{W} x + \tilde{b}
+$$ {#eq-colapso-afin}
+
+donde $\widetilde{W} = W_L W_{L-1} \cdots W_1 \in \mathbb{R}^{d_L \times d_0}$ y $\tilde{b} \in \mathbb{R}^{d_L}$.
+:::
+
+::: {.proof}
+Se procede por inducción matemática sobre el número de capas $L \geq 1$.
+
+-   **Caso base ($L = 1$):** $f(x) = T_1(x) = W_1 x + b_1$, que es trivialmente afín con $\widetilde{W} = W_1$ y $\tilde{b} = b_1$.
+-   **Hipótesis inductiva:** supóngase que para algún $m \geq 1$ la composición de $m$ transformaciones afines satisface $(T_m \circ \cdots \circ T_1)(x) = \widetilde{W}_m x + \tilde{b}_m$, con $\widetilde{W}_m = W_m \cdots W_1$ y $\tilde{b}_m \in \mathbb{R}^{d_m}$.
+-   **Paso inductivo ($L = m + 1$):** componiendo con $T_{m+1}(u) = W_{m+1} u + b_{m+1}$ y aplicando la linealidad del producto matricial:
+    $$
+    \begin{aligned}
+    (T_{m+1} \circ T_m \circ \cdots \circ T_1)(x)
+    &= W_{m+1}\!\left(\widetilde{W}_m x + \tilde{b}_m\right) + b_{m+1} \\
+    &= \left(W_{m+1} W_m \cdots W_1\right) x + \left(W_{m+1} \tilde{b}_m + b_{m+1}\right) \\
+    &= \widetilde{W}_{m+1} x + \tilde{b}_{m+1}.
+    \end{aligned}
+    $$
+
+Por inducción, la propiedad es válida para todo $L \in \mathbb{N}$. Dado que toda convolución discreta es también un operador lineal (véase la @prp-linealidad-convolucion), el resultado se extiende de manera inmediata a redes convolucionales sin activaciones no lineales.
+:::
+
+En consecuencia, sin funciones de activación no lineales, incrementar la profundidad de una red neuronal no aumenta en absoluto su expresividad respecto a un modelo lineal de una sola capa. Desde una perspectiva funcional, una red neuronal profunda se expresa entonces como la alternancia de transformaciones afines $T_l(x) = W_l x + b_l$ (o sus equivalentes convolucionales) y operadores de activación no lineales $\sigma_l$:
+
+$$
+f_\theta = \sigma_L \circ T_L \circ \cdots \circ \sigma_1 \circ T_1
+$$ {#eq-deep-functional}
+
+### Familias Principales de Funciones de Activación y sus Derivadas
+
+Algunas de las funciones de activación más empleadas en arquitecturas profundas se ilustran en la @fig-activaciones y se formalizan a continuación junto con sus propiedades analíticas.
+
+![Gráficas y formulaciones de funciones de activación comunes (ReLU, Sigmoide, Tanh, Leaky ReLU).](Imagenes_tesis/img_funciones_activacion.png){#fig-activaciones fig-align="center" width="80%"}
+
+1. **ReLU (*Rectified Linear Unit*):** es computacionalmente eficiente, induce representaciones dispersas (*sparse*) y mitiga la saturación del gradiente en la región positiva, siendo el estándar en capas ocultas de CNN profundas [@goodfellow2016]:
+   $$
+   \sigma(x) = \max(0, x) = \begin{cases} x, & x > 0, \\ 0, & x \leq 0. \end{cases}
+   $$ {#eq-relu}
+   Es continua en todo $\mathbb{R}$ y diferenciable en $\mathbb{R} \setminus \{0\}$, con derivada $\sigma'(x) = \mathbf{1}_{(0,\infty)}(x)$; en el punto de no diferenciabilidad $x = 0$ suele seleccionarse un subgradiente perteneciente a $[0,1]$ (habitualmente $0$).
+
+2. **Leaky ReLU:** variante diseñada para evitar el fenómeno de neuronas inactivas (*dying ReLU*) permitiendo un gradiente pequeño no nulo para valores negativos, controlada por una pendiente $\alpha \in (0, 1)$:
+   $$
+   \sigma(x) = \max(\alpha x, x) = \begin{cases} x, & x > 0, \\ \alpha x, & x \leq 0, \end{cases}
+   $$ {#eq-leaky-relu}
+   cuya derivada para $x \neq 0$ es $\sigma'(x) = 1$ si $x > 0$ y $\sigma'(x) = \alpha$ si $x < 0$.
+
+3. **Función Sigmoide (Logística):** mapea $\mathbb{R}$ biyectivamente en el intervalo abierto $(0,1)$, lo que la hace especialmente útil en capas de salida para clasificación binaria:
+   $$
+   \sigma(x) = \frac{1}{1 + e^{-x}}
+   $$ {#eq-sigmoide}
+
+4. **Tangente Hiperbólica:** proyecta $\mathbb{R}$ en $(-1, 1)$ y produce salidas centradas en el origen:
+   $$
+   \sigma(x) = \tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}
+   $$ {#eq-tanh}
+
+::: {#prp-derivadas-activaciones}
+### Derivadas Analíticas de Sigmoide y Tangente Hiperbólica
+Las funciones sigmoide y tangente hiperbólica son de clase $C^\infty(\mathbb{R})$ y satisfacen las identidades diferenciales:
+
+$$
+\frac{d}{dx}\sigma_{\text{sig}}(x) = \sigma_{\text{sig}}(x)\big(1 - \sigma_{\text{sig}}(x)\big), \qquad \frac{d}{dx}\tanh(x) = 1 - \tanh^2(x).
+$$ {#eq-derivadas-sig-tanh}
+:::
+
+::: {.proof}
+Para la función sigmoide $\sigma_{\text{sig}}(x) = (1 + e^{-x})^{-1}$, aplicando la regla de la cadena:
+
+$$
+\sigma_{\text{sig}}'(x) = -(1 + e^{-x})^{-2}(-e^{-x}) = \frac{1}{1 + e^{-x}} \cdot \frac{e^{-x}}{1 + e^{-x}} = \frac{1}{1 + e^{-x}} \left(\frac{1 + e^{-x} - 1}{1 + e^{-x}}\right) = \sigma_{\text{sig}}(x)\big(1 - \sigma_{\text{sig}}(x)\big).
+$$
+
+Para $\tanh(x) = \dfrac{\sinh(x)}{\cosh(x)}$, aplicando la regla del cociente y la identidad hiperbólica fundamental $\cosh^2(x) - \sinh^2(x) = 1$:
+
+$$
+\frac{d}{dx}\tanh(x) = \frac{\cosh^2(x) - \sinh^2(x)}{\cosh^2(x)} = 1 - \frac{\sinh^2(x)}{\cosh^2(x)} = 1 - \tanh^2(x).
+$$
+:::
+
+De la @eq-derivadas-sig-tanh se deduce de inmediato que $0 < \sigma_{\text{sig}}'(x) \leq \frac{1}{4}$ para todo $x \in \mathbb{R}$ y que $\sigma_{\text{sig}}'(x) \to 0$ cuando $|x| \to \infty$, explicando formalmente por qué las activaciones sigmoideas favorecen el problema del **desvanecimiento del gradiente** en redes muy profundas.
+
+::: {#imp-propiedades-activacion}
+### Propiedades Fundamentales de las Funciones de Activación
+Las funciones de activación empleadas en CNN satisfacen tres requisitos clave:
+
+-   **No linealidad:** indispensable para evitar el colapso afín (@prp-colapso-lineal) e incrementar la capacidad de aproximación.
+-   **Aplicación puntual (*element-wise*):** actúa de forma idéntica e independiente en cada coordenada, preservando la estructura espacial y la equivariancia por traslación de los mapas convolucionales.
+-   **Diferenciabilidad (al menos casi en todas partes):** condición necesaria para propagar derivadas y aplicar optimización basada en gradiente.
+:::
+
+## Pooling
+
+El **pooling** (o submuestreo espacial) es un operador no paramétrico que reduce las dimensiones espaciales de un tensor de características conservando la información más relevante en cada vecindad local [@lecun1998; @goodfellow2016]. A diferencia de la convolución multicanal, el *pooling* opera de manera estrictamente independiente en cada canal de profundidad del tensor.
+
+Dado un tensor de entrada $X \in \mathbb{R}^{H \times W \times C}$, una capa de *pooling* con ventana espacial $\mathcal{R} = \{0, \dots, k_h - 1\} \times \{0, \dots, k_w - 1\}$ de cardinalidad $|\mathcal{R}| = k_h k_w$ y desplazamiento $s \in \mathbb{N}$ produce un tensor $Y \in \mathbb{R}^{H' \times W' \times C}$ cuyas dimensiones espaciales $(H', W')$ cumplen la @eq-output-dims (típicamente con $p = 0$ y $H' < H$, $W' < W$).
+
+::: {#nte-pooling}
+### Operadores de Max Pooling y Average Pooling
+Para cada posición de salida $(i,j) \in \{1,\dots,H'\} \times \{1,\dots,W'\}$ y cada canal $c \in \{1,\dots,C\}$, denotando por $(i_0, j_0) = ((i-1)s + 1, (j-1)s + 1)$ el origen de la ventana local:
+
+-   **Max Pooling:** selecciona la activación de mayor magnitud dentro de la ventana $\mathcal{R}$:
+    $$
+    Y(i,j,c) = \max_{(u,v) \in \mathcal{R}} X(i_0 + u,\, j_0 + v,\, c)
+    $$ {#eq-maxpool}
+
+-   **Average Pooling:** calcula la media aritmética de las activaciones contenidas en la ventana $\mathcal{R}$:
+    $$
+    Y(i,j,c) = \frac{1}{|\mathcal{R}|} \sum_{(u,v) \in \mathcal{R}} X(i_0 + u,\, j_0 + v,\, c)
+    $$ {#eq-avgpool}
+:::
+
+En la @fig-pooloing se ilustra numéricamente la aplicación de ambos operadores con una ventana de tamaño $2 \times 2$ y desplazamiento $s = 2$.
+
+![En la parte superior de la figura se ilustra el funcionamiento del Max Pooling utilizando una ventana de tamaño 2×2 y un stride de 2. La imagen de entrada se divide en cuatro regiones no superpuestas, identificadas mediante diferentes colores. Para cada región, el operador selecciona únicamente el valor máximo: en la región superior izquierda se obtiene 6, en la superior derecha 4, en la inferior izquierda 8 y en la inferior derecha 3. Estos valores conforman el mapa de salida de tamaño 2×2, preservando las características más destacadas de cada zona mientras se reduce la dimensionalidad espacial. De manera similar, en la parte inferior de la figura se muestra el proceso de Average Pooling con la misma ventana 2×2 y el mismo stride. En lugar de conservar el valor máximo, se calcula el promedio de los elementos contenidos en cada región. Así, las cuatro ventanas generan los valores 3.75, 2.25, 4.50 y 1, que constituyen la salida reducida. Este método produce una representación más suavizada de la información, manteniendo la tendencia general de los datos presentes en cada región de la imagen.](images/paste-3.png){#fig-pooloing}
+
+::: {#imp-propiedades-pooling}
+### Propiedades e Interpretación del Pooling
+La incorporación de capas de *pooling* aporta beneficios analíticos y computacionales determinantes:
+
+-   **Reducción de dimensionalidad espacial:** disminuye el tamaño de los mapas de características intermedios (por ejemplo, en un factor de $4$ con ventana $2 \times 2$ y $s = 2$), reduciendo el costo computacional y el número de parámetros en las capas completamente conectadas posteriores, lo que ayuda a mitigar el sobreajuste.
+-   **Invarianza local aproximada a pequeñas traslaciones:** si una característica prominente se desplaza ligeramente dentro de la misma ventana $\mathcal{R}$, el operador *max pooling* produce exactamente el mismo valor de salida, convirtiendo la equivariancia convolucional en invarianza local aproximada.
+-   **Independencia por canal:** la profundidad $C$ permanece inalterada al aplicarse el resumen espacial de forma separada en cada mapa $X^{(c)}$.
+-   **Naturaleza algebraica diferenciada:** el *average pooling* es un operador lineal (equivale a una convolución por canal con kernel constante igual a $1/|\mathcal{R}|$), mientras que el *max pooling* es un operador no lineal, convexo y positivamente homogéneo ($\max(\alpha X) = \alpha \max(X)$ para $\alpha \geq 0$).
+:::
+
+Interpretativamente, el *pooling* actúa como un resumen local de la información: mientras el *max pooling* retiene la presencia de la característica más prominente en cada región (privilegiando respuestas intensas de bordes o trazos), el *average pooling* suaviza la representación preservando la intensidad promedio regional. En arquitecturas profundas, la alternancia de convoluciones y *pooling* expande progresivamente el campo receptivo efectivo y construye representaciones crecientemente abstractas.
+
+## Capas Completamente Conectadas y Clasificación
+
+Las capas completamente conectadas (*Fully Connected*, FC) conforman usualmente la etapa terminal de una red neuronal convolucional. Su función consiste en integrar globalmente las características espaciales extraídas por el bloque convolucional para emitir la predicción final de clasificación o regresión.
+
+### Vectorización y Transformación Afín
+
+Sea $X \in \mathbb{R}^{H \times W \times C}$ el tensor producido por la última capa convolucional o de *pooling*. En primer lugar, se proyecta dicho tensor a un espacio euclidiano unidimensional mediante el operador de vectorización (*flattening*):
+
+$$
+x = \mathrm{vec}(X) \in \mathbb{R}^{HWC}
+$$ {#eq-vectorizacion-fc}
+
+A continuación, la capa completamente conectada con $k$ neuronas aplica una transformación afín:
+
+$$
+z = Wx + b
+$$ {#eq-fc-lineal}
+
+donde $W \in \mathbb{R}^{k \times HWC}$ es la matriz de pesos sinápticos, $b \in \mathbb{R}^k$ es el vector de sesgos y $z \in \mathbb{R}^k$ es el vector de preactivaciones.
+
+### Aplicación de la Función de Activación y Softmax
+
+La salida de una capa completamente conectada oculta se obtiene aplicando una función de activación no lineal componente a componente:
+
+$$
+y = \sigma(z)
+$$ {#eq-fc-activacion}
+
+En contraste con las capas convolucionales (cuya conectividad es local y cuyos pesos son compartidos), cada neurona de una capa FC posee **conectividad global**, combinando simultáneamente todas las entradas de la representación vectorizada $x$. Esto le confiere una alta capacidad de representación para actuar como clasificador sobre el espacio de características aprendido, pero a costa de concentrar una fracción elevada de los parámetros totales del modelo (lo cual incrementa el riesgo de sobreajuste). Por esta razón, en arquitecturas modernas suele limitarse el tamaño de las capas FC o sustituirse la vectorización completa por técnicas como *Global Average Pooling* (que promedia cada mapa espacial $Y(:,:,f)$ en un único escalar antes de la clasificación lineal).
+
+En problemas de clasificación multiclase con $k$ categorías mutuamente excluyentes, la capa de salida aplica la función **softmax** sobre el vector de *logits* $z = (z_1, \dots, z_k)^\top \in \mathbb{R}^k$:
+
+::: {#nte-softmax}
+### Función Softmax
+La aplicación $\mathrm{softmax}: \mathbb{R}^k \to \mathbb{R}^k$ se define componente a componente para $i \in \{1, \dots, k\}$ mediante:
+
+$$
+p_i = \mathrm{softmax}(z)_i = \frac{e^{z_i}}{\sum_{j=1}^{k} e^{z_j}}
+$$ {#eq-softmax}
+:::
+
+::: {#prp-propiedades-softmax}
+### Propiedades Probabilística y de Invarianza a Traslación de Softmax
+Para todo vector $z \in \mathbb{R}^k$ y todo escalar $c \in \mathbb{R}$ se verifican las siguientes propiedades:
+
+1. $\mathrm{softmax}(z)$ define una distribución de probabilidad estrictamente positiva sobre las $k$ clases, es decir, $\mathrm{softmax}(z) \in \mathrm{int}(\Delta^{k-1})$.
+2. La función es invariante bajo traslaciones constantes de todas sus componentes:
+   $$
+   \mathrm{softmax}(z + c\mathbf{1}) = \mathrm{softmax}(z),
+   $$
+   donde $\mathbf{1} = (1, \dots, 1)^\top \in \mathbb{R}^k$.
+:::
+
+::: {.proof}
+1. Como la función exponencial satisface $e^{z_i} > 0$ para todo $z_i \in \mathbb{R}$, el denominador $Z = \sum_{j=1}^{k} e^{z_j}$ es estrictamente positivo y, por tanto, $p_i = e^{z_i}/Z > 0$ para todo $i \in \{1,\dots,k\}$. Además:
+   $$
+   \sum_{i=1}^{k} p_i = \sum_{i=1}^{k} \frac{e^{z_i}}{\sum_{j=1}^{k} e^{z_j}} = \frac{\sum_{i=1}^{k} e^{z_i}}{\sum_{j=1}^{k} e^{z_j}} = 1.
+   $$
+   En consecuencia, $p_i \in (0,1)$ y $\sum_{i=1}^k p_i = 1$, luego $\mathrm{softmax}(z) \in \mathrm{int}(\Delta^{k-1})$.
+
+2. Para cualquier $c \in \mathbb{R}$ y cada componente $i \in \{1,\dots,k\}$:
+   $$
+   \mathrm{softmax}(z + c\mathbf{1})_i
+   = \frac{e^{z_i + c}}{\sum_{j=1}^{k} e^{z_j + c}}
+   = \frac{e^{c}\, e^{z_i}}{e^{c} \sum_{j=1}^{k} e^{z_j}}
+   = \frac{e^{z_i}}{\sum_{j=1}^{k} e^{z_j}}
+   = \mathrm{softmax}(z)_i.
+   $$
+:::
+
+En la práctica computacional, la segunda propiedad de la @prp-propiedades-softmax es crucial para garantizar estabilidad numérica: eligiendo $c = -\max_j z_j$, todos los exponentes resultan no positivos y se evitan desbordamientos (*overflow*) al evaluar $e^{z_i}$.
+
+## Función de Pérdida y Riesgo Empírico
+
+La **función de pérdida** (*loss function*) cuantifica formalmente la discrepancia entre las predicciones del modelo y las etiquetas reales, proporcionando el criterio objetivo que dirige el proceso de entrenamiento.
+
+::: {#nte-funcion-perdida}
+### Función de Pérdida y Riesgo Empírico
+Sea $f_\theta(x) \in \mathbb{R}^k$ la predicción del modelo para una entrada $x \in \mathcal{X}$ y sea $y \in \mathcal{Y} \subseteq \mathbb{R}^k$ su objetivo asociado. Una función de pérdida es una aplicación $\mathcal{L}: \mathbb{R}^k \times \mathbb{R}^k \to \mathbb{R}_{\geq 0}$ que mide el error puntual entre $f_\theta(x)$ e $y$. Dado un conjunto de entrenamiento $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{N}$, la **función de costo global** (o riesgo empírico) se define como el promedio de las pérdidas sobre la muestra:
+
+$$
+J(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}\big(f_\theta(x_i), y_i\big)
+$$ {#eq-risk}
+:::
+
+### Clasificación Multiclase: Entropía Cruzada
+
+En tareas de clasificación multiclase, la función de pérdida canónica es la **entropía cruzada** (*cross-entropy*) [@goodfellow2016]. Sea $p = f_\theta(x) = \mathrm{softmax}(z) \in \mathrm{int}(\Delta^{k-1})$ la distribución predicha por la red y sea $y \in \{0,1\}^k$ el vector *one-hot* que codifica la clase verdadera $c^* \in \{1,\dots,k\}$ (es decir, $y_{c^*} = 1$ y $y_j = 0$ para todo $j \neq c^*$). La pérdida de entropía cruzada se define como:
+
+$$
+\mathcal{L}(p, y) = -\sum_{j=1}^{k} y_j \log(p_j)
+$$ {#eq-cross-entropy}
+
+Al ser $y$ un vector *one-hot*, esta suma colapsa en un único término:
+
+$$
+\mathcal{L}(p, y) = -\log(p_{c^*})
+$$ {#eq-cross-entropy-onehot}
+
+donde $p_{c^*}$ es la probabilidad asignada por el modelo a la clase verdadera.
+
+::: {#prp-mle-kl-entropia}
+### Interpretación Probabilística: Divergencia KL y Máxima Verosimilitud
+Bajo el modelo probabilístico categórico $P_\theta(Y = j \mid x) = [f_\theta(x)]_j = p_j$:
+
+1. Para cualquier distribución verdadera discreta $q \in \Delta^{k-1}$, la entropía cruzada satisface $\mathcal{L}(p, q) = H(q) + D_{\mathrm{KL}}(q \,\|\, p)$, donde $H(q) = -\sum_{j=1}^{k} q_j \log q_j$ es la entropía de Shannon y $D_{\mathrm{KL}}(q \,\|\, p) = \sum_{j=1}^{k} q_j \log(q_j / p_j)$ es la divergencia de Kullback-Leibler. Cuando $q = y$ es *one-hot*, $H(y) = 0$ y $\mathcal{L}(p, y) = D_{\mathrm{KL}}(y \,\|\, p) \geq 0$.
+2. Suponiendo muestras independientes e idénticamente distribuidas $\{(x_i, y_i)\}_{i=1}^{N}$, minimizar el riesgo empírico de entropía cruzada $J(\theta)$ equivale exactamente a maximizar la función de verosimilitud del conjunto de datos (**estimación de máxima verosimilitud**, MLE).
+:::
+
+::: {.proof}
+1. Por propiedades del logaritmo (con la convención $0 \log 0 = 0$):
+   $$
+   \begin{aligned}
+   \mathcal{L}(p, q)
+   &= -\sum_{j=1}^{k} q_j \log(p_j)
+   = -\sum_{j=1}^{k} q_j \log(q_j) + \sum_{j=1}^{k} q_j \log(q_j) - \sum_{j=1}^{k} q_j \log(p_j) \\
+   &= H(q) + \sum_{j=1}^{k} q_j \log\!\left(\frac{q_j}{p_j}\right)
+   = H(q) + D_{\mathrm{KL}}(q \,\|\, p).
+   \end{aligned}
+   $$
+   Si $q = y$ es *one-hot*, entonces $H(y) = -1\log(1) = 0$, por lo que $\mathcal{L}(p, y) = D_{\mathrm{KL}}(y \,\|\, p)$. Como $D_{\mathrm{KL}}(y \,\|\, p) \geq 0$ (por la desigualdad de Gibbs/Jensen), se tiene $\mathcal{L}(p, y) \geq 0$, anulándose solo en el límite $p_{c^*} \to 1$.
+
+2. Bajo independencia condicional de las observaciones, la verosimilitud de los parámetros $\theta$ es:
+   $$
+   L(\theta) = \prod_{i=1}^{N} P_\theta(Y_i = c_i^* \mid x_i) = \prod_{i=1}^{N} \prod_{j=1}^{k} p_{i,j}^{y_{i,j}}.
+   $$
+   Como la función $u \mapsto -\frac{1}{N}\log(u)$ es estrictamente decreciente en $(0, \infty)$, maximizar $L(\theta)$ equivale a minimizar el logaritmo negativo promedio de la verosimilitud:
+   $$
+   -\frac{1}{N}\log L(\theta) = -\frac{1}{N}\sum_{i=1}^{N} \sum_{j=1}^{k} y_{i,j} \log(p_{i,j}) = \frac{1}{N}\sum_{i=1}^{N} \mathcal{L}(p_i, y_i) = J(\theta).
+   $$
+:::
+
+Una ventaja analítica adicional de combinar la activación *softmax* con la pérdida de entropía cruzada es la simplicidad de su gradiente respecto a los *logits* $z$.
+
+::: {#prp-gradiente-softmax-ce}
+### Gradiente de Entropía Cruzada con Softmax
+Sea $p = \mathrm{softmax}(z)$ y $\mathcal{L}(z, y) = -\sum_{j=1}^{k} y_j \log(p_j)$, donde $y \in \Delta^{k-1}$ satisface $\sum_{j=1}^{k} y_j = 1$. Entonces:
+
+$$
+\nabla_z \mathcal{L}(z, y) = p - y.
+$$ {#eq-grad-softmax-ce}
+:::
+
+::: {.proof}
+Sustituyendo la @eq-softmax en la pérdida:
+$$
+\mathcal{L}(z, y) = -\sum_{j=1}^{k} y_j \left(z_j - \log\!\sum_{r=1}^{k} e^{z_r}\right) = -\sum_{j=1}^{k} y_j z_j + \left(\sum_{j=1}^{k} y_j\right)\log\!\sum_{r=1}^{k} e^{z_r} = -\sum_{j=1}^{k} y_j z_j + \log\!\sum_{r=1}^{k} e^{z_r}.
+$$
+Derivando parcialmente respecto a una componente arbitraria $z_m$ ($m \in \{1,\dots,k\}$):
+$$
+\frac{\partial \mathcal{L}}{\partial z_m} = -y_m + \frac{e^{z_m}}{\sum_{r=1}^{k} e^{z_r}} = p_m - y_m.
+$$
+Agrupando todas las componentes se obtiene $\nabla_z \mathcal{L}(z, y) = p - y$.
+:::
+
+### Caso de Regresión: Error Cuadrático Medio
+
+En problemas de regresión continua, una función de pérdida habitual es el **error cuadrático medio** (*Mean Squared Error*, MSE), definido para cada observación mediante la norma euclidiana al cuadrado:
+
+$$
+\mathcal{L}\big(f_\theta(x), y\big) = \| f_\theta(x) - y \|_2^2
+$$ {#eq-mse}
+
+Al elevar las discrepancias al cuadrado, esta función penaliza con mayor severidad los errores de gran magnitud, es estrictamente convexa respecto a la predicción $f_\theta(x)$ y coincide con la estimación de máxima verosimilitud bajo un modelo de ruido aditivo gaussiano isotrópico.
+
+### Formulación del Problema de Entrenamiento
+
+El entrenamiento de una red neuronal convolucional consiste en determinar los parámetros $\theta^*$ que minimizan la función de costo global sobre el conjunto de entrenamiento $\{(x_i, y_i)\}_{i=1}^{N}$:
+
+$$
+\theta^* = \arg\min_{\theta \in \Theta} J(\theta)
+$$ {#eq-opt}
+
+es decir, resolver el problema de optimización irrestricta en alta dimensión:
+
+$$
+\min_{\theta} J(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}\big(f_\theta(x_i), y_i\big)
+$$ {#eq-entrenamiento}
+
+Dado que $J(\theta)$ es generalmente no convexa y de dimensión muy elevada, la solución no admite forma cerrada y se aproxima mediante algoritmos iterativos basados en gradiente.
+
+## Método del Descenso del Gradiente y Optimización
+
+### Formulación General del Método del Descenso del Gradiente
+
+Considérese el problema de optimización irrestricta
+
+$$
+\min_{x \in \mathbb{R}^n} f(x),
+$$ {#eq-opt-irrestricta}
+
+donde $f: \mathbb{R}^n \to \mathbb{R}$ es una función continuamente diferenciable ($f \in C^1(\mathbb{R}^n)$). El objetivo consiste en construir un procedimiento iterativo que genere una sucesión aproximante hacia un punto minimizante (o estacionario) de $f$. Entre los métodos fundamentales para abordar este problema se encuentra el **método del descenso del gradiente** (*gradient descent* o método del máximo descenso).
+
+La idea central proviene de la interpretación geométrica del vector gradiente:
+
+$$
+\nabla f(x) =
+\begin{pmatrix}
+\dfrac{\partial f}{\partial x_1}(x) \\[6pt]
+\dfrac{\partial f}{\partial x_2}(x) \\[4pt]
+\vdots \\[4pt]
+\dfrac{\partial f}{\partial x_n}(x)
+\end{pmatrix} \in \mathbb{R}^n.
+$$
+
+::: {#prp-maximo-descenso}
+### Propiedad de Dirección de Máximo Crecimiento y Decrecimiento
+Sea $f: \mathbb{R}^n \to \mathbb{R}$ diferenciable en $x \in \mathbb{R}^n$ con $\nabla f(x) \neq 0$. Entre todas las direcciones unitarias $u \in \mathbb{R}^n$ ($\|u\|_2 = 1$), la derivada direccional $D_u f(x) = \langle \nabla f(x), u \rangle$ alcanza su valor máximo únicamente en la dirección $u^+ = \dfrac{\nabla f(x)}{\|\nabla f(x)\|_2}$ y su valor mínimo únicamente en la dirección opuesta $u^- = -\dfrac{\nabla f(x)}{\|\nabla f(x)\|_2}$.
+:::
+
+::: {.proof}
+Por la diferenciabilidad de $f$ y la desigualdad de Cauchy-Schwarz en $\mathbb{R}^n$, para todo vector unitario $u$ ($\|u\|_2 = 1$) se tiene:
+
+$$
+-\|\nabla f(x)\|_2 = -\|\nabla f(x)\|_2 \|u\|_2 \leq \langle \nabla f(x), u \rangle \leq \|\nabla f(x)\|_2 \|u\|_2 = \|\nabla f(x)\|_2.
+$$
+
+Por la condición de igualdad de Cauchy-Schwarz, la cota superior se alcanza exclusivamente cuando $u = \lambda \nabla f(x)$ con $\lambda > 0$; imponiendo $\|u\|_2 = 1$ resulta $u^+ = \nabla f(x)/\|\nabla f(x)\|_2$. Análogamente, la cota inferior $-\|\nabla f(x)\|_2 < 0$ se alcanza únicamente cuando $u^- = -\nabla f(x)/\|\nabla f(x)\|_2$.
+:::
+
+En consecuencia, el vector $-\nabla f(x)$ indica la **dirección de máximo decrecimiento local** de la función en $x$. Partiendo de un punto inicial $x_0 \in \mathbb{R}^n$, el método del descenso del gradiente genera una sucesión $\{x_k\}_{k \geq 0}$ definida por la iteración:
+
+$$
+x_{k+1} = x_k - \alpha_k \nabla f(x_k),
+$$ {#eq-iteracion-gd}
+
+donde $\alpha_k > 0$ representa el tamaño de paso (*step size* o tasa de aprendizaje) en la $k$-ésima iteración. La elección de $\alpha_k$ resulta crítica, pues determina la magnitud del desplazamiento efectuado a lo largo de la dirección de descenso.
+
+::: {#prp-descenso-estricto}
+### Justificación Local de Descenso Estricto
+Sea $f: \mathbb{R}^n \to \mathbb{R}$ diferenciable en $x_k$ con $\nabla f(x_k) \neq 0$, y defínase $d_k = -\nabla f(x_k)$. Entonces $d_k$ es una **dirección estricta de descenso**; es decir, existe $\bar{\alpha} > 0$ tal que para todo $\alpha \in (0, \bar{\alpha})$ se cumple:
+
+$$
+f(x_k + \alpha d_k) < f(x_k).
+$$
+:::
+
+::: {.proof}
+En primer lugar, evaluando el producto interno del gradiente con $d_k$:
+$$
+\nabla f(x_k)^\top d_k = \nabla f(x_k)^\top \big(-\nabla f(x_k)\big) = -\|\nabla f(x_k)\|_2^2 < 0,
+$$
+pues $\nabla f(x_k) \neq 0$. Por el desarrollo de Taylor de primer orden alrededor de $x_k$, para $\alpha > 0$ se tiene:
+$$
+f(x_k + \alpha d_k) = f(x_k) + \alpha \nabla f(x_k)^\top d_k + o(\alpha) = f(x_k) - \alpha \|\nabla f(x_k)\|_2^2 + o(\alpha),
+$$
+donde $\lim_{\alpha \to 0^+} \frac{o(\alpha)}{\alpha} = 0$. Reordenando:
+$$
+\frac{f(x_k + \alpha d_k) - f(x_k)}{\alpha} = -\|\nabla f(x_k)\|_2^2 + \frac{o(\alpha)}{\alpha}.
+$$
+Tomando $\varepsilon = \frac{1}{2}\|\nabla f(x_k)\|_2^2 > 0$, existe $\bar{\alpha} > 0$ tal que $\left|\frac{o(\alpha)}{\alpha}\right| < \varepsilon$ para todo $\alpha \in (0, \bar{\alpha})$. Luego, para todo $\alpha \in (0, \bar{\alpha})$:
+$$
+f(x_k + \alpha d_k) - f(x_k) < -\frac{\alpha}{2}\|\nabla f(x_k)\|_2^2 < 0,
+$$
+lo cual garantiza $f(x_k - \alpha \nabla f(x_k)) < f(x_k)$.
+:::
+
+### Selección del Tamaño de Paso, Criterios de Parada y Convergencia
+
+La determinación del parámetro $\alpha_k$ admite diversas estrategias:
+
+-   **Paso constante ($\alpha_k = \alpha$):** simplifica la implementación, aunque un valor excesivamente grande puede provocar oscilaciones o divergencia, mientras que un valor demasiado pequeño ralentiza severamente la convergencia.
+-   **Búsqueda lineal exacta:** selecciona en cada iteración el mínimo global sobre la semirrecta de descenso,
+    $$
+    \alpha_k = \arg\min_{\alpha > 0} f\big(x_k - \alpha \nabla f(x_k)\big).
+    $$
+    Pese a su solidez teórica, resolver este subproblema unidimensional en cada paso resulta computacionalmente costoso en problemas de gran escala.
+-   **Búsqueda lineal inexacta:** emplea condiciones de decrecimiento suficiente y curvatura (como las **condiciones de Armijo** o de **Wolfe**) para garantizar progreso efectivo a bajo costo.
+
+Respecto al criterio de terminación, dado que todo minimizador local diferenciable $x^*$ debe satisfacer la condición necesaria de primer orden $\nabla f(x^*) = 0$, el algoritmo suele detenerse cuando $\|\nabla f(x_k)\|_2 < \epsilon$ para una tolerancia prescrita $\epsilon > 0$.
+
+Las garantías globales de convergencia dependen de la regularidad y convexidad de $f$. Se dice que $f$ posee **gradiente $L$-Lipschitz continuo** (o que $f$ es $L$-lisa) si existe $L > 0$ tal que $\|\nabla f(y) - \nabla f(x)\|_2 \leq L\|y - x\|_2$ para todo $x, y \in \mathbb{R}^n$.
+
+::: {#lem-descenso-liso}
+### Lema de Descenso para Funciones $L$-Lisas
+Si $f \in C^1(\mathbb{R}^n)$ tiene gradiente $L$-Lipschitz continuo, entonces para cualesquiera $x, y \in \mathbb{R}^n$:
+
+$$
+f(y) \leq f(x) + \nabla f(x)^\top (y - x) + \frac{L}{2}\|y - x\|_2^2.
+$$ {#eq-lema-descenso}
+
+En consecuencia, la iteración $x_{k+1} = x_k - \alpha \nabla f(x_k)$ con paso constante $\alpha \in \left(0, \frac{2}{L}\right)$ satisface la cota de decrecimiento monótono:
+
+$$
+f(x_{k+1}) \leq f(x_k) - \alpha\!\left(1 - \frac{\alpha L}{2}\right)\|\nabla f(x_k)\|_2^2.
+$$ {#eq-decrecimiento-monotono}
+:::
+
+::: {.proof}
+Sea $\phi(t) = f(x + t(y - x))$ para $t \in [0,1]$. Por el teorema fundamental del cálculo y la regla de la cadena:
+$$
+f(y) - f(x) = \int_0^1 \nabla f\big(x + t(y - x)\big)^\top (y - x)\, dt.
+$$
+Restando y sumando $\nabla f(x)^\top (y - x) = \int_0^1 \nabla f(x)^\top (y - x)\, dt$, y aplicando Cauchy-Schwarz junto con la condición $L$-Lipschitz:
+$$
+\begin{aligned}
+f(y) - f(x) - \nabla f(x)^\top (y - x)
+&= \int_0^1 \Big(\nabla f\big(x + t(y - x)\big) - \nabla f(x)\Big)^\top (y - x)\, dt \\
+&\leq \int_0^1 \left\|\nabla f\big(x + t(y - x)\big) - \nabla f(x)\right\|_2 \|y - x\|_2\, dt \\
+&\leq \int_0^1 L t \|y - x\|_2^2\, dt = \frac{L}{2}\|y - x\|_2^2.
+\end{aligned}
+$$
+Sustituyendo ahora $x = x_k$ e $y = x_{k+1} = x_k - \alpha \nabla f(x_k)$ en la @eq-lema-descenso se obtiene:
+$$
+f(x_{k+1}) \leq f(x_k) - \alpha \|\nabla f(x_k)\|_2^2 + \frac{\alpha^2 L}{2}\|\nabla f(x_k)\|_2^2 = f(x_k) - \alpha\!\left(1 - \frac{\alpha L}{2}\right)\|\nabla f(x_k)\|_2^2,
+$$
+donde $\alpha\left(1 - \frac{\alpha L}{2}\right) > 0$ siempre que $0 < \alpha < \frac{2}{L}$.
+:::
+
+Si además $f$ es convexa, la sucesión converge a un mínimo global con tasa $\mathcal{O}(1/k)$. Más aún, si $f$ es **$\mu$-fuertemente convexa**, es decir, si existe $\mu > 0$ tal que:
+
+$$
+f(y) \geq f(x) + \nabla f(x)^\top (y - x) + \frac{\mu}{2}\|y - x\|_2^2, \qquad \forall x, y \in \mathbb{R}^n,
+$$ {#eq-fuerte-convexidad}
+
+entonces para $\alpha = 1/L$ se alcanza **convergencia lineal** hacia el único minimizador global $x^*$: en efecto, minimizando respecto a $y$ el miembro derecho de la @eq-fuerte-convexidad se obtiene la desigualdad de Polyak-Łojasiewicz $\|\nabla f(x)\|_2^2 \geq 2\mu(f(x) - f(x^*))$, que combinada con la @eq-decrecimiento-monotono produce:
+
+$$
+f(x_{k+1}) - f(x^*) \leq \left(1 - \frac{\mu}{L}\right)\big(f(x_k) - f(x^*)\big) \leq \left(1 - \frac{\mu}{L}\right)^{k+1}\big(f(x_0) - f(x^*)\big).
+$$ {#eq-convergencia-lineal}
+
+#### Ejemplo Ilustrativo y Dinámica Continua
+
+Para ilustrar el comportamiento del algoritmo, considérese la función cuadrática $f(x,y) = x^2 + y^2$, cuyo gradiente es $\nabla f(x,y) = (2x, 2y)^\top$ (con $L = \mu = 2$). La iteración del descenso del gradiente toma la forma:
+
+$$
+\begin{pmatrix} x_{k+1} \\ y_{k+1} \end{pmatrix}
+=
+\begin{pmatrix} x_k \\ y_k \end{pmatrix}
+- \alpha
+\begin{pmatrix} 2x_k \\ 2y_k \end{pmatrix}
+\iff
+x_{k+1} = (1 - 2\alpha)x_k, \quad y_{k+1} = (1 - 2\alpha)y_k.
+$$
+
+Dado que $x_k = (1 - 2\alpha)^k x_0$ e $y_k = (1 - 2\alpha)^k y_0$, la convergencia hacia el origen $(0,0)$ ocurre si y solo si $|1 - 2\alpha| < 1$, esto es, $0 < \alpha < 1 = 2/L$, en exacta concordancia con el @lem-descenso-liso.
+
+A pesar de su relevancia teórica, el método del descenso del gradiente presenta limitaciones conocidas: en problemas mal condicionados (cuando el número de condición $\kappa = L/\mu$ es elevado), las trayectorias oscilan pronunciadamente en regiones alargadas y la convergencia se degrada; en problemas no convexos como los asociados a redes profundas, el método puede converger a mínimos locales o estancarse cerca de puntos silla.
+
+Finalmente, el algoritmo admite una interpretación continua elegante: la iteración discreta en la @eq-iteracion-gd corresponde al método de Euler explícito aplicado a la ecuación diferencial ordinaria:
+
+$$
+\frac{dx(t)}{dt} = -\nabla f\big(x(t)\big),
+$$ {#eq-gradient-flow}
+
+conocida como **flujo de gradiente** (*gradient flow*), la cual describe la evolución continua de un sistema que desciende en todo instante a lo largo de la dirección de máximo decrecimiento de la función energía $f$ (pues $\frac{d}{dt}f(x(t)) = -\|\nabla f(x(t))\|_2^2 \leq 0$).
+
+### Regla de la Cadena y Retropropagación
+
+El cálculo eficiente de los gradientes en redes neuronales profundas se lleva a cabo mediante el algoritmo de **retropropagación** (*backpropagation*), basado en la aplicación recursiva de la regla de la cadena del cálculo diferencial multivariable [@rumelhart1986].
+
+Considérese una red formulada como la composición $f_\theta = f^{(L)} \circ \cdots \circ f^{(1)}$, donde cada capa paramétrica $l$ evalúa una preactivación $z^{(l)} = T_l(a^{(l-1)}; \theta^{(l)})$ y una activación $a^{(l)} = \sigma^{(l)}(z^{(l)})$ (con $a^{(0)} = x$). Para una muestra dada y pérdida $\mathcal{L}$, se define la **sensibilidad** (o señal de error) de la capa $l$ como el gradiente respecto a su preactivación:
+
+$$
+\delta^{(l)} = \nabla_{z^{(l)}} \mathcal{L}.
+$$ {#eq-sensibilidad}
+
+En virtud de la regla de la cadena, $\delta^{(l)}$ satisface la recurrencia hacia atrás desde la salida $l = L$ hasta $l = 1$:
+
+$$
+\delta^{(l)} = \left(\frac{\partial z^{(l+1)}}{\partial a^{(l)}}\right)^\top \delta^{(l+1)} \odot \big(\sigma^{(l)}\big)'\!\left(z^{(l)}\right),
+$$ {#eq-backprop-recurrencia}
+
+donde $\odot$ denota el producto de Hadamard (componente a componente) y $\frac{\partial z^{(l+1)}}{\partial a^{(l)}}$ es la matriz jacobiana de la transformación lineal de la capa $l+1$ (que corresponde a $W^{(l+1)}$ en capas FC y al operador de convolución transpuesta en capas convolucionales). A partir de $\delta^{(l)}$, el gradiente respecto a los parámetros $\theta^{(l)}$ se obtiene directamente mediante:
+
+$$
+\nabla_{\theta^{(l)}} \mathcal{L} = \left(\frac{\partial z^{(l)}}{\partial \theta^{(l)}}\right)^\top \delta^{(l)},
+$$ {#eq-backprop-params}
+
+y el gradiente del riesgo empírico global $\nabla_{\theta^{(l)}} J(\theta)$ se calcula promediando la @eq-backprop-params sobre las muestras consideradas, evitando evaluaciones redundantes de derivadas intermedias.
+
+### Optimización Estocástica y Métodos Adaptativos
+
+En el entrenamiento práctico de redes profundas sobre conjuntos de datos de gran tamaño ($N \gg 1$), calcular el gradiente exacto $\nabla J(\theta) = \frac{1}{N}\sum_{i=1}^{N} \nabla_\theta \mathcal{L}(f_\theta(x_i), y_i)$ en cada iteración resulta computacionalmente prohibitivo. Por ello, se recurre a variantes estocásticas y adaptativas del descenso del gradiente [@goodfellow2016].
+
+#### Descenso por Gradiente Estocástico (SGD) y Mini-Batch
+
+En el **Descenso por Gradiente Estocástico** (*Stochastic Gradient Descent*, SGD) puro, cada actualización emplea una única muestra seleccionada aleatoriamente $(x_i, y_i)$:
+
+$$
+\theta_{t+1} = \theta_t - \eta_t \nabla_\theta \mathcal{L}\big(f_{\theta_t}(x_i), y_i\big).
+$$ {#eq-sgd-puro}
+
+Su generalización más utilizada en la práctica es el **Mini-Batch Gradient Descent**, que evalúa el gradiente promedio sobre un subconjunto aleatorio (*mini-batch*) $\mathcal{B}_t \subset \{1, \dots, N\}$ de tamaño $B = |\mathcal{B}_t|$:
+
+$$
+\theta_{t+1} = \theta_t - \eta_t g_{\mathcal{B}_t}(\theta_t), \qquad g_{\mathcal{B}_t}(\theta_t) = \frac{1}{B} \sum_{i \in \mathcal{B}_t} \nabla_\theta \mathcal{L}\big(f_{\theta_t}(x_i), y_i\big)
+$$ {#eq-minibatch}
+
+Este esquema combina eficiencia computacional (aprovechando paralelización matricial en GPU) con actualizaciones frecuentes y menor varianza que el SGD puro.
+
+::: {#prp-insesgamiento-minibatch}
+### Insesgamiento del Estimador Estocástico de Mini-Batch
+Si el lote $\mathcal{B}$ de tamaño $B$ se muestrea uniformemente al azar (con o sin reemplazo) sobre $\{1, \dots, N\}$, entonces $g_{\mathcal{B}}(\theta)$ es un **estimador insesgado** del gradiente exacto $\nabla J(\theta)$, es decir:
+
+$$
+\mathbb{E}_{\mathcal{B}}\!\left[g_{\mathcal{B}}(\theta)\right] = \nabla J(\theta).
+$$
+:::
+
+::: {.proof}
+Sea $\mathbf{1}_{\{i \in \mathcal{B}\}}$ la variable indicadora de inclusión de la $i$-ésima muestra en el lote (en muestreo sin reemplazo, $\mathbb{P}(i \in \mathcal{B}) = B/N$). Por linealidad de la esperanza:
+
+$$
+\mathbb{E}_{\mathcal{B}}\!\left[g_{\mathcal{B}}(\theta)\right]
+= \mathbb{E}_{\mathcal{B}}\!\left[\frac{1}{B} \sum_{i=1}^{N} \mathbf{1}_{\{i \in \mathcal{B}\}} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big)\right]
+= \frac{1}{B} \sum_{i=1}^{N} \frac{B}{N} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big)
+= \frac{1}{N} \sum_{i=1}^{N} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big)
+= \nabla J(\theta).
+$$
+
+El mismo resultado sigue de manera inmediata en muestreo con reemplazo por identidad de distribución de cada índice $i_r \sim \mathrm{Unif}\{1,\dots,N\}$.
+:::
+
+#### Métodos Adaptativos: Algoritmo Adam
+
+Para mitigar las oscilaciones en superficies mal condicionadas y adaptar automáticamente la escala de actualización de cada parámetro, se han desarrollado métodos basados en momento y tasas adaptativas (como Momentum, Nesterov, AdaGrad, RMSProp y **Adam**) [@kingma2015]. El algoritmo **Adam** (*Adaptive Moment Estimation*) mantiene estimaciones móviles exponenciales del primer momento (media) y del segundo momento no centrado (varianza sin centrar) del gradiente estocástico $g_t = g_{\mathcal{B}_t}(\theta_t)$:
+
+$$
+m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2) (g_t \odot g_t),
+$$ {#eq-adam-momentos}
+
+con $m_0 = 0$, $v_0 = 0$ y tasas de decaimiento $\beta_1, \beta_2 \in [0,1)$ (usualmente $\beta_1 = 0.9$, $\beta_2 = 0.999$). Debido a la inicialización nula, ambos estimadores presentan un sesgo hacia cero en las primeras iteraciones, el cual se corrige analíticamente mediante:
+
+$$
+\hat{m}_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^t},
+$$ {#eq-adam-sesgo}
+
+realizando finalmente la actualización por coordenadas:
+
+$$
+\theta_{t+1} = \theta_t - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}
+$$ {#eq-adam-update}
+
+donde la raíz cuadrada y la división se aplican componente a componente y $\epsilon > 0$ (por ejemplo, $\epsilon = 10^{-8}$) es una constante de estabilidad numérica que evita divisiones por cero.
+
+#### Tasa de Aprendizaje
+
+La tasa de aprendizaje $\eta$ constituye uno de los hiperparámetros más sensibles del entrenamiento: valores excesivamente pequeños ralentizan la convergencia o favorecen el estancamiento en mesetas, mientras que valores excesivamente grandes inducen oscilaciones divergentes. Por ello, en la práctica suelen emplearse **esquemas de decaimiento** (*learning rate schedules*) que reducen progresivamente $\eta_t$ conforme avanzan las épocas (por ejemplo, decaimiento escalonado, exponencial o cosenoidal), permitiendo exploración rápida inicial y ajuste fino cerca de un mínimo.
+
+## Regularización
+
+Durante el entrenamiento de redes neuronales profundas es frecuente que el modelo alcance un error muy bajo sobre el conjunto de entrenamiento pero exhiba un desempeño deficiente sobre observaciones no vistas, fenómeno conocido como **sobreajuste** (*overfitting*). El sobreajuste ocurre cuando la elevada capacidad representacional del modelo respecto al tamaño de la muestra le permite memorizar particularidades espurias y ruido de los datos de entrenamiento en lugar de capturar las invariantes estructurales del problema. La **regularización** comprende el conjunto de modificaciones al problema de optimización o a la arquitectura diseñadas para reducir el error de generalización [@goodfellow2016].
+
+### Penalización de Parámetros (*Weight Decay* o Regularización $L_2$)
+
+Una estrategia clásica consiste en añadir un término de penalización proporcional a la norma euclidiana al cuadrado de los parámetros entrenables a la función de costo global:
+
+$$
+J_{\text{reg}}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}\big(f_\theta(x_i), y_i\big) + \lambda \|\theta\|_2^2
+$$ {#eq-weight-decay}
+
+donde $\lambda > 0$ es el hiperparámetro de regularización y $\|\theta\|_2^2 = \sum_{j=1}^{P} \theta_j^2$ (en la práctica, la penalización suele restringirse a los pesos y kernels, excluyendo los sesgos). Este término restringe la norma de los parámetros hacia el origen, favoreciendo funciones más suaves y modelos de menor complejidad efectiva.
+
+::: {#prp-efecto-weight-decay}
+### Efecto Multiplicativo de Decaimiento y Equivalencia Bayesiana
+Bajo el descenso del gradiente aplicado a la función regularizada en la @eq-weight-decay:
+
+1. Cada actualización con paso $\eta > 0$ satisface:
+   $$
+   \theta_{t+1} = (1 - 2\eta\lambda)\theta_t - \eta \nabla J(\theta_t),
+   $$
+   reduciendo multiplicativamente los pesos por el factor $(1 - 2\eta\lambda)$ antes de aplicar el paso del gradiente empírico (de ahí la denominación *weight decay*).
+2. Desde la estadística bayesiana, minimizar $J_{\text{reg}}(\theta)$ equivale a obtener el estimador **Máximo a Posteriori (MAP)** bajo una distribución *a priori* gaussiana isotrópica $\theta \sim \mathcal{N}(0, \sigma_\theta^2 I_P)$ con $\lambda = \frac{1}{2N\sigma_\theta^2}$.
+:::
+
+::: {.proof}
+1. Como $\nabla_\theta \|\theta\|_2^2 = \nabla_\theta (\theta^\top \theta) = 2\theta$, el gradiente de $J_{\text{reg}}(\theta) = J(\theta) + \lambda\|\theta\|_2^2$ es $\nabla J_{\text{reg}}(\theta) = \nabla J(\theta) + 2\lambda\theta$. Sustituyendo en la iteración del descenso del gradiente:
+   $$
+   \theta_{t+1} = \theta_t - \eta\big(\nabla J(\theta_t) + 2\lambda\theta_t\big) = (1 - 2\eta\lambda)\theta_t - \eta \nabla J(\theta_t).
+   $$
+
+2. Por el teorema de Bayes, maximizar la densidad posterior $p(\theta \mid \mathcal{D}) \propto p(\mathcal{D} \mid \theta)\, p(\theta)$ equivale a minimizar $-\frac{1}{N}\log p(\mathcal{D} \mid \theta) - \frac{1}{N}\log p(\theta)$. Para una *a priori* $\theta \sim \mathcal{N}(0, \sigma_\theta^2 I_P)$ se tiene $-\log p(\theta) = \frac{1}{2\sigma_\theta^2}\|\theta\|_2^2 + C$, donde $C$ es independiente de $\theta$. Identificando el término de log-verosimilitud negativa promedio con $J(\theta)$ y tomando $\lambda = \frac{1}{2N\sigma_\theta^2}$, la minimización del criterio MAP coincide exactamente con la @eq-weight-decay.
+:::
+
+### Dropout
+
+El **dropout** es una técnica de regularización estocástica para redes neuronales profundas orientada a reducir el sobreajuste y mejorar la generalización mediante la desactivación aleatoria y temporal de neuronas durante el entrenamiento, entrenando de manera efectiva una subred distinta en cada iteración [@srivastava2014].
+
+Considérese una capa neuronal con entrada $x \in \mathbb{R}^d$, matriz de pesos $W \in \mathbb{R}^{m \times d}$, vector de sesgos $b \in \mathbb{R}^m$ y vector de activación estándar:
+
+$$
+h = \sigma(Wx + b) \in \mathbb{R}^m.
+$$
+
+El mecanismo de *dropout* introduce un vector aleatorio de máscara $r = (r_1, \dots, r_m)^\top \in \{0,1\}^m$, cuyas componentes son variables aleatorias independientes con distribución $r_i \sim \mathrm{Bernoulli}(p)$, donde $p \in (0, 1]$ es la probabilidad de conservar activa cada neurona (y $1 - p$ la probabilidad de anularla). En su formulación básica, la activación perturbada se define mediante el producto de Hadamard $\tilde{h} = r \odot h$, de manera que si $r_i = 0$ la $i$-ésima unidad se anula en dicha iteración y si $r_i = 1$ permanece activa.
+
+En implementaciones modernas se emplea la variante denominada **inverted dropout**, que reescala las activaciones durante el entrenamiento:
+
+$$
+\tilde{h} = \frac{r}{p} \odot h.
+$$ {#eq-inverted-dropout}
+
+::: {#prp-insesgamiento-dropout}
+### Invarianza del Valor Esperado bajo Inverted Dropout
+Bajo el esquema de *inverted dropout* definido en la @eq-inverted-dropout, para un vector de activaciones fijo $h \in \mathbb{R}^m$ y $r_i \stackrel{\text{i.i.d.}}{\sim} \mathrm{Bernoulli}(p)$ con $p \in (0,1]$, se cumple:
+
+$$
+\mathbb{E}_r[\tilde{h}] = h.
+$$ {#eq-esperanza-dropout}
+:::
+
+::: {.proof}
+Dado que $r_i \sim \mathrm{Bernoulli}(p)$, su valor esperado es $\mathbb{E}[r_i] = 1 \cdot p + 0 \cdot (1 - p) = p$. Por linealidad de la esperanza, para cada componente $i \in \{1, \dots, m\}$:
+
+$$
+\mathbb{E}_r[\tilde{h}_i] = \mathbb{E}_r\!\left[\frac{r_i}{p} h_i\right] = \frac{h_i}{p}\, \mathbb{E}_r[r_i] = \frac{h_i}{p} \cdot p = h_i.
+$$
+
+Al cumplirse la igualdad componente a componente, se concluye que $\mathbb{E}_r[\tilde{h}] = h$.
+:::
+
+Gracias a la @prp-insesgamiento-dropout, la escala esperada de las activaciones permanece invariante entre entrenamiento e inferencia, por lo que durante la evaluación del modelo se utiliza directamente la red completa sin reescalamientos adicionales.
+
+#### Interpretación Probabilística, Optimización Estocástica y Relación con Regularización $L_2$
+
+Desde una perspectiva probabilística, el *dropout* puede interpretarse como un método aproximado de **ensamble de modelos** [@srivastava2014]: una red con $n$ unidades susceptibles de ser desactivadas define hasta $2^n$ subredes distintas con pesos compartidos, y aunque su entrenamiento explícito es computacionalmente intratable, el *dropout* realiza un promedio implícito eficiente sobre dicha familia exponencial. Al poder desaparecer cualquier neurona aleatoriamente en cada paso, se rompen las dependencias rígidas entre unidades (fenómeno de **co-adaptación**), forzando a cada neurona a aprender representaciones distribuidas, redundantes y más robustas frente a perturbaciones.
+
+Formalmente, el entrenamiento con *dropout* sustituye la minimización determinista por la minimización de la pérdida esperada sobre la distribución de las máscaras aleatorias $m$:
+
+$$
+\min_{\theta} \mathbb{E}_m\!\left[\mathcal{L}\big(f(x; m, \theta), y\big)\right],
+$$ {#eq-dropout-objetivo}
+
+donde $f(x; m, \theta)$ denota la subred inducida por la realización $m$. En consecuencia, mientras el descenso del gradiente estándar actualiza mediante $\theta_{t+1} = \theta_t - \eta \nabla_\theta \mathcal{L}(\theta_t)$, bajo *dropout* la regla toma la forma estocástica:
+
+$$
+\theta_{t+1} = \theta_t - \eta \nabla_\theta \mathcal{L}\big(f(x; m_t, \theta_t), y\big),
+$$ {#eq-dropout-update}
+
+muestreando una máscara independiente $m_t$ en cada iteración.
+
+En modelos lineales puede establecerse rigurosamente la conexión entre esta perturbación multiplicativa aleatoria y una penalización cuadrática adaptativa tipo $L_2$.
+
+::: {#prp-dropout-l2-lineal}
+### Equivalencia del Dropout con Regularización $L_2$ en Regresión Lineal
+Considérese un modelo lineal $f_w(x) = w^\top x$ ($x, w \in \mathbb{R}^d$) entrenado con pérdida cuadrática bajo *inverted dropout* aplicado a la entrada, $\tilde{x} = \frac{1}{p}(r \odot x)$ con $r_j \stackrel{\text{i.i.d.}}{\sim} \mathrm{Bernoulli}(p)$ ($p \in (0,1]$). Entonces la pérdida cuadrática esperada respecto a la máscara $r$ satisface:
+
+$$
+\mathbb{E}_r\!\left[\big(y - w^\top \tilde{x}\big)^2\right] = \big(y - w^\top x\big)^2 + \frac{1 - p}{p} \sum_{j=1}^{d} x_j^2 w_j^2.
+$$ {#eq-dropout-l2}
+:::
+
+::: {.proof}
+Sea $Z = w^\top \tilde{x} = \sum_{j=1}^{d} w_j x_j \frac{r_j}{p}$. Por la @prp-insesgamiento-dropout, $\mathbb{E}_r[Z] = w^\top x$. Usando la descomposición estándar del error cuadrático medio en sesgo al cuadrado más varianza, $\mathbb{E}[(y - Z)^2] = (y - \mathbb{E}[Z])^2 + \mathrm{Var}(Z)$, se obtiene:
+
+$$
+\mathbb{E}_r\!\left[(y - w^\top \tilde{x})^2\right] = (y - w^\top x)^2 + \mathrm{Var}_r\!\left(\sum_{j=1}^{d} w_j x_j \frac{r_j}{p}\right).
+$$
+
+Como las variables $r_1, \dots, r_d$ son mutuamente independientes y $\mathrm{Var}(r_j) = p(1-p)$, la varianza de la suma es la suma de las varianzas:
+
+$$
+\mathrm{Var}_r\!\left(\sum_{j=1}^{d} w_j x_j \frac{r_j}{p}\right)
+= \sum_{j=1}^{d} \frac{w_j^2 x_j^2}{p^2}\,\mathrm{Var}(r_j)
+= \sum_{j=1}^{d} \frac{w_j^2 x_j^2}{p^2}\, p(1-p)
+= \frac{1 - p}{p} \sum_{j=1}^{d} x_j^2 w_j^2.
+$$
+
+Sustituyendo esta expresión en la igualdad previa se obtiene la @eq-dropout-l2.
+:::
+
+Al promediar sobre un conjunto de entrenamiento de entradas estandarizadas ($\frac{1}{N}\sum_{i=1}^N x_{i,j}^2 = 1$), el término adicional de la @eq-dropout-l2 coincide exactamente con una regularización $L_2$ con coeficiente $\lambda = (1-p)/p$, evidenciando formalmente su naturaleza regularizadora.
+
+#### Extensión a Capas Convolucionales (*SpatialDropout2D*) y Otros Mecanismos
+
+En las capas convolucionales, las activaciones de píxeles espacialmente adyacentes dentro de un mismo mapa de características $Y(:,:,f)$ exhiben una fuerte correlación espacial; por ello, el *dropout* independiente por elemento resulta menos eficaz, ya que la información anulada puede reconstruirse a partir de píxeles vecinos. Para subsanar este problema se emplea la extensión **SpatialDropout2D**, que muestrea una única variable $r_f \sim \mathrm{Bernoulli}(p)$ por cada mapa de características y anula (o conserva reescalado) el mapa completo $Y(:,:,f)$, promoviendo independencia entre filtros sobre tensores tridimensionales. Finalmente, aunque las arquitecturas convolucionales contemporáneas complementan este mecanismo con técnicas adicionales como *Batch Normalization* y conexiones residuales, el *dropout* mantiene su relevancia central, especialmente en bloques densos y escenarios con conjuntos de datos limitados.

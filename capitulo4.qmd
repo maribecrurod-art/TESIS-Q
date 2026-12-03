@@ -12,6 +12,8 @@ language:
   crossref-imp-prefix: "Propiedad"
 ---
 
+bibliography: Referencias.bib execute: freeze: false language: crossref-nte-title: "Definición" crossref-nte-prefix: "Definición" crossref-imp-title: "Propiedad" crossref-imp-prefix: "Propiedad" ---
+
 ## Generación y Caracterización del Conjunto de Datos
 
 ### Inexistencia de datasets públicos y justificación
@@ -57,7 +59,7 @@ plt.show()
 
 Para emular las condiciones de documentos históricos y variaciones caligráficas, se aplicaron transformaciones estocásticas a las plantillas base. A cada una de las 25 muestras iniciales se le generaron 90 variantes, conformando un conjunto diverso y balanceado.
 
-![Proceso de aumentación de datos aplicado a cada una de las 25 plantillas por clase para generar 90 variantes mediante rotación, traslación, distorsión elástica, cambio de escala y ruido aditivo.](images/dataset%20aumentado.png){#fig-dataset-augmentation fig-align="center" width="520"}
+![Proceso de aumentación de datos aplicado a cada una de las 25 plantillas por clase para generar 90 variantes mediante rotación, traslación, distorsión elástica, cambio de escala y ruido aditivo.](Imagenes_tesis\Imagen_corregida_data_augmentation.jpg){#fig-dataset-augmentation fig-align="center" width="520"}
 
 ### Aplicación de grupos de Lie en transformaciones afines
 
@@ -65,7 +67,7 @@ Las transformaciones geométricas aplicadas (rotación, traslación y escalamien
 
 $$\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} s_x \cos\theta & -s_y \sin\theta \\ s_x \sin\theta & s_y \cos\theta \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} t_x \\ t_y \end{pmatrix},$$ {#eq-transformacion-afin}
 
-donde $\theta$ representa el ángulo de rotación, $(t_x, t_y)$ el vector de traslación y $(s_x, s_y)$ los factores de escalamiento. En la implementación práctica se emplearon parámetros aleatorios acotados —por ejemplo, $\theta \sim \mathcal{U}(-0.05\pi, 0.05\pi)$— para preservar la identidad topológica y semántica de cada glifo.
+donde $\theta$ representa el ángulo de rotación, $(t_x, t_y)$ el vector de traslación y $(s_x, s_y)$ los factores de escalamiento. En la implementación práctica se emplearon parámetros aleatorios acotados —por ejemplo, $\theta \sim \mathcal{U}(-\pi/12, \pi/12)$— para preservar la identidad topológica y semántica de cada glifo.
 
 ### Modelado de ruido y degradación
 
@@ -76,62 +78,21 @@ Para simular la naturaleza física del papel histórico y la tinta, se inyectaro
 
 ### Análisis estadístico del dataset resultante
 
-El proceso generó un conjunto de datos final balanceado de $18 \times 25 \times 90 = 40{,}500$ imágenes monocromáticas de $28 \times 28$ píxeles, con exactamente $2{,}250$ muestras por clase. Este balance perfecto elimina sesgos hacia clases mayoritarias, mientras que la varianza intra-clase inducida controlada obliga a ambos modelos (HMM y CNN) a capturar las invariantes morfológicas del carácter en lugar de memorizar las plantillas base.
+El conjunto de datos final (`dataset_hibrido_final`) se conformó integrando dos fuentes sintéticas complementarias para cada una de las 18 clases:
+
+- **Perturbaciones morfológicas sobre plantillas ideales (250 imágenes por clase):** generadas a partir de 18 imágenes base limpias de los glifos mediante combinaciones aleatorias de degradación, dilatación y ruido gaussiano.
+- **Aumentación sobre dibujos manuales (2,250 imágenes por clase):** obtenidas al generar 90 variantes afines y estocásticas a partir de las 25 plantillas trazadas a mano ($25 \times 90 = 2{,}250$).
+
+La integración de ambos subconjuntos produce un total de $18 \times 2{,}500 = 45{,}000$ imágenes monocromáticas normalizadas a $28 \times 28$ píxeles ($36{,}000$ para entrenamiento y $9{,}000$ para validación bajo la partición $80\% - 20\%$). Este balance exacto entre clases evita sesgos hacia categorías mayoritarias y obliga tanto al HMM como a la CNN a aprender las invariantes morfológicas de cada glifo. Los *scripts* completos de generación y preprocesamiento se encuentran disponibles en el repositorio de GitHub del proyecto.
+
 
 ## Carga y Organización de los Datos (Pipeline CNN)
 
-Para garantizar una comparación experimental equitativa, tanto la CNN como el HMM operan sobre la misma resolución base ($28 \times 28$ píxeles en escala de grises) y bajo la misma proporción de partición entrenamiento-validación ($80\% - 20\%$).
+Para garantizar una comparación experimental estrictamente equitativa, tanto la CNN como el HMM operan exactamente sobre las mismas rutas de archivos, a una resolución unificada de $28 \times 28$ píxeles en escala de grises y con inversión de polaridad (fondo negro, tinta blanca normalizada en $[0, 1]$).
 
-En el flujo de la CNN, las imágenes se cargaron desde directorios jerárquicos mediante TensorFlow:
-
-``` python
-train_ds = tf.keras.utils.image_dataset_from_directory(
-    data_dir,
-    validation_split=0.2,
-    subset="training",
-    seed=123,
-    image_size=(28, 28),
-    batch_size=32,
-    color_mode="grayscale"
-)
-
-val_ds = tf.keras.utils.image_dataset_from_directory(
-    data_dir,
-    validation_split=0.2,
-    subset="validation",
-    seed=123,
-    image_size=(28, 28),
-    batch_size=32,
-    color_mode="grayscale"
-)
-```
+La partición entrenamiento-validación ($80\% - 20\%$, equivalente a $36{,}000$ y $9{,}000$ imágenes) se realiza de forma estratificada y reproducible sobre la lista ordenada de rutas mediante `train_test_split` (`random_state=123`). Posteriormente, el flujo de la CNN construye los conjuntos mediante `tf.data.Dataset.from_tensor_slices`, aplicando almacenamiento en caché (`cache`) y precarga (`prefetch`) para acelerar el entrenamiento en GPU, además de aumentación *en línea* (rotación, escala y traslación ligeras) exclusivamente sobre el conjunto de entrenamiento. La implementación completa se detalla en la Sección 7.2.
 
 Dado que los glifos del alfabeto náhuatl se distinguen por su geometría estructural y no por información cromática, el uso de un único canal ($C = 1$) reduce la dimensionalidad de entrada sin pérdida de información discriminativa.
-
-## Normalización y Aumentación en Línea
-
-Antes de ingresar a las capas convolucionales, las intensidades de píxel se normalizan al intervalo $[0, 1]$:
-
-``` python
-normalization_layer = tf.keras.layers.Rescaling(1./255)
-```
-
-Adicionalmente, sobre el conjunto de entrenamiento se aplica aumentación estocástica en línea para reforzar la invarianza local y mitigar el sobreajuste:
-
-``` python
-data_augmentation = tf.keras.Sequential([
-    tf.keras.layers.RandomRotation(0.05),
-    tf.keras.layers.RandomZoom(0.1),
-    tf.keras.layers.RandomTranslation(0.05, 0.05)
-])
-```
-
-Finalmente, el flujo de datos se optimiza en memoria mediante almacenamiento en caché y precarga asíncrona:
-
-``` python
-train_ds = train_ds.cache().shuffle(5000).prefetch(AUTOTUNE)
-val_ds = val_ds.cache().prefetch(AUTOTUNE)
-```
 
 ## Mapeo Dimensional: De $\mathbb{R}^{28 \times 28}$ a $O^T$ (Pipeline HMM)
 
@@ -169,7 +130,12 @@ donde $\epsilon > 0$ es un umbral numérico para ventanas vacías (fondo sin tra
 
 ### Transiciones de estado y cruces por cero
 
-Se proyecta horizontalmente la ventana $S_t$ sumando sus intensidades por fila para obtener el perfil vertical $h_t(i) = \sum_{j=0}^{w-1} S_t(i,j)$, y se binariza mediante un umbral $\tau$. El número de transiciones fondo-tinta $z(t)$ se calcula contando los cambios de estado entre filas adyacentes:
+Se proyecta horizontalmente la ventana $S_t$ sumando sus intensidades por fila para obtener el perfil vertical 
+$$
+h_t(i) = \frac{1}{w} \sum_{j=0}^{w-1} S_t(i, j), \qquad i = 0, \dots, H-1,
+$$
+
+y se binariza mediante un umbral $\tau$. El número de transiciones fondo-tinta $z(t)$ se calcula contando los cambios de estado entre filas adyacentes:
 
 $$
 z(t) = \sum_{i=0}^{H-2} \left| \mathbb{I}(h_t(i+1) > \tau) - \mathbb{I}(h_t(i) > \tau) \right|.
@@ -188,7 +154,7 @@ $$
 Dado que el índice de fila crece de arriba hacia abajo ($0 \le P_{\text{sup}}(t) \le P_{\text{inf}}(t) \le H - 1$), el **espesor local de la envoltura** del carácter en el paso $t$ queda definido de forma no negativa como:
 
 $$
-\Delta P(t) = \frac{P_{\text{inf}}(t) - P_{\text{sup}}(t) + 1}{H} \in (0, 1].
+\Delta P(t) = \frac{P_{\text{inf}}(t) - P_{\text{sup}}(t) + 1}{H} \in (0, 1]. 
 $$ {#eq-espesor-envoltura}
 
 ## Cuantificación y Discretización del Espacio de Observaciones
@@ -207,17 +173,21 @@ $$ {#eq-binning}
 
 Para cada ventana $S_t$, los rasgos estructurales se cuantifican asignando una resolución de bits específica a cada descriptor:
 
--   Centroide vertical $\mu_y(t)$: cuantificado en $N_b = 8$ niveles ($3$ bits).
--   Espesor de la envoltura $\Delta P(t)$: cuantificado en $N_b = 8$ niveles ($3$ bits).
--   Número de transiciones $z(t)$: acotado en $N_b = 4$ niveles ($2$ bits).
+- **Centroide vertical $\mu_y(t)$:** cuantificado uniformemente en $N_b = 8$ niveles ($3$ bits) mediante la ecuación de *binning* sobre $[0, 1]$.
+- **Espesor de la envoltura $\Delta P(t)$:** cuantificado uniformemente en $N_b = 8$ niveles ($3$ bits) sobre $[0, 1]$.
+- **Número de transiciones $z(t)$:** al tratarse de un conteo entero, se acota directamente a $N_b = 4$ niveles ($2$ bits) mediante:
+
+$$
+q(z(t)) = \min\bigl(z(t),\, 3\bigr) \in \{0, 1, 2, 3\}.
+$$
 
 Concatenando estas tres representaciones binarias ($3 + 3 + 2 = 8$ bits), se obtiene un entero único $y_t \in \{0, 1, \dots, 255\}$ mediante:
 
 $$
-y_t = 32 \cdot q(\mu_y(t)) + 4 \cdot q(\Delta P(t)) + q(z(t)).
+y_t = 32 \cdot q\bigl(\mu_y(t)\bigr) + 4 \cdot q\bigl(\Delta P(t)\bigr) + q\bigl(z(t)\bigr).
 $$ {#eq-codificacion-8bits}
 
-De este modo, se construye un **alfabeto discreto de exactamente** $M = 2^8 = 256$ símbolos observables, donde cada símbolo codifica una configuración morfológica local de la ventana deslizante.
+De este modo, se construye un alfabeto discreto de exactamente $M = 2^8 = 256$ símbolos observables, donde cada símbolo codifica una configuración morfológica local de la ventana deslizante.
 
 ### Análisis de la entropía de Shannon de las secuencias generadas
 
