@@ -469,7 +469,7 @@ window.Quarto = {
   <li><a href="#interpretación-geométrica" id="toc-interpretación-geométrica" class="nav-link" data-scroll-target="#interpretación-geométrica"><span class="header-section-number">5.6.2</span> Interpretación Geométrica</a></li>
   <li><a href="#compartición-de-parámetros-y-reducción-de-complejidad" id="toc-compartición-de-parámetros-y-reducción-de-complejidad" class="nav-link" data-scroll-target="#compartición-de-parámetros-y-reducción-de-complejidad"><span class="header-section-number">5.6.3</span> Compartición de Parámetros y Reducción de Complejidad</a></li>
   <li><a href="#compartición-espacial-de-parámetros" id="toc-compartición-espacial-de-parámetros" class="nav-link" data-scroll-target="#compartición-espacial-de-parámetros"><span class="header-section-number">5.6.4</span> Compartición Espacial de Parámetros</a></li>
-  <li><a href="#equivarianza-por-traslación" id="toc-equivarianza-por-traslación" class="nav-link" data-scroll-target="#equivarianza-por-traslación"><span class="header-section-number">5.6.5</span> Equivarianza por Traslación</a></li>
+  <li><a href="#operador-invariante-ante-desplazamientos" id="toc-operador-invariante-ante-desplazamientos" class="nav-link" data-scroll-target="#operador-invariante-ante-desplazamientos"><span class="header-section-number">5.6.5</span> Operador invariante ante desplazamientos</a></li>
   </ul></li>
   <li><a href="#operación-de-convolución" id="toc-operación-de-convolución" class="nav-link" data-scroll-target="#operación-de-convolución"><span class="header-section-number">5.7</span> Operación de Convolución</a>
   <ul class="collapse">
@@ -721,7 +721,7 @@ Figura&nbsp;5.1: En la imagen se observa que cada píxel está formado en realid
 <p><span class="math display">\[
 0 \leq \|X\|_F^2 - 2\frac{\langle X, Y \rangle_F^2}{\|Y\|_F^2} + \frac{\langle X, Y \rangle_F^2}{\|Y\|_F^2} = \|X\|_F^2 - \frac{\langle X, Y \rangle_F^2}{\|Y\|_F^2}.
 \]</span></p>
-<p>Multiplicando por <span class="math inline">\(\|Y\|_F^2 &gt; 0\)</span> y reordenando resulta <span class="math inline">\(\langle X, Y \rangle_F^2 \leq \|X\|_F^2 \|Y\|_F^2\)</span>; extrayendo la raíz cuadrada no negativa se concluye <span class="math inline">\(|\langle X, Y \rangle_F| \leq \|X\|_F \|Y\|_F\)</span>. La igualdad se alcanza si y solo si <span class="math inline">\(\langle X + t^* Y, X + t^* Y \rangle_F = 0\)</span>, lo cual equivale —por positividad definida— a <span class="math inline">\(X = -t^* Y\)</span>, es decir, dependencia lineal.</p>
+<p>Multiplicando por <span class="math inline">\(\|Y\|_F^2 &gt; 0\)</span> y reordenando resulta <span class="math inline">\(\langle X, Y \rangle_F^2 \leq \|X\|_F^2 \|Y\|_F^2\)</span>; extrayendo la raíz cuadrada no negativa se concluye <span class="math inline">\(|\langle X, Y \rangle_F| \leq \|X\|_F \|Y\|_F\)</span>. La igualdad se alcanza si y solo si <span class="math inline">\(\langle X + t^* Y, X + t^* Y \rangle_F = 0\)</span>, lo cual equivale (por positividad definida) a <span class="math inline">\(X = -t^* Y\)</span>, es decir, dependencia lineal.</p>
 </div>
 <div id="prp-norma-frobenius" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposición 5.2 (Verificación de la Norma de Frobenius)</strong></span> La función <span class="math inline">\(\|\cdot\|_F : \mathbb{R}^{H \times W \times C} \to \mathbb{R}\)</span> definida en la <a href="#eq-norma-frobenius" class="quarto-xref">Ecuación&nbsp;<span>5.9</span></a> constituye una <strong>norma</strong> sobre <span class="math inline">\(\mathbb{R}^{H \times W \times C}\)</span>.</p>
@@ -838,9 +838,9 @@ H \cdot W \cdot k_h \cdot k_w \cdot C.
 k_h \cdot k_w \cdot C,
 \]</span></p>
 <p>independizando el número de pesos de la resolución espacial <span class="math inline">\((H, W)\)</span> de la imagen y mejorando significativamente la eficiencia estadística y computacional.</p>
-<section id="equivarianza-por-traslación" class="level3" data-number="5.6.5">
-<h3 data-number="5.6.5" class="anchored" data-anchor-id="equivarianza-por-traslación"><span class="header-section-number">5.6.5</span> Equivarianza por Traslación</h3>
-<p>Una consecuencia analítica directa de la compartición espacial de parámetros es la <strong>equivarianza por traslación</strong> <span class="citation" data-cites="goodfellow2016">(<a href="referencias.html#ref-goodfellow2016" role="doc-biblioref">Goodfellow, Bengio, y Courville 2016</a>)</span>. Para formularla rigurosamente sin efectos de frontera, considérese la extensión por cero del tensor de entrada <span class="math inline">\(X\)</span> al retículo discreto infinito <span class="math inline">\(\mathbb{Z}^2\)</span>, denotada como una función <span class="math inline">\(\tilde{X}: \mathbb{Z}^2 \times \{1,\dots,C\} \to \mathbb{R}\)</span> de soporte finito, y defínase para cualquier desplazamiento entero <span class="math inline">\((a,b) \in \mathbb{Z}^2\)</span> el <strong>operador de traslación</strong> <span class="math inline">\(\tau_{a,b}\)</span> mediante:</p>
+<section id="operador-invariante-ante-desplazamientos" class="level3" data-number="5.6.5">
+<h3 data-number="5.6.5" class="anchored" data-anchor-id="operador-invariante-ante-desplazamientos"><span class="header-section-number">5.6.5</span> Operador invariante ante desplazamientos</h3>
+<p>Una consecuencia analítica directa de la compartición espacial de parámetros es la <strong>equivarianza por traslación</strong> (invariante por traslación, en sentido de sistemas LTI) <span class="citation" data-cites="goodfellow2016">(<a href="referencias.html#ref-goodfellow2016" role="doc-biblioref">Goodfellow, Bengio, y Courville 2016</a>)</span>. Para formularla rigurosamente sin efectos de frontera, considérese la extensión por cero del tensor de entrada <span class="math inline">\(X\)</span> al retículo discreto infinito <span class="math inline">\(\mathbb{Z}^2\)</span>, denotada como una función <span class="math inline">\(\tilde{X}: \mathbb{Z}^2 \times \{1,\dots,C\} \to \mathbb{R}\)</span> de soporte finito, y defínase para cualquier desplazamiento entero <span class="math inline">\((a,b) \in \mathbb{Z}^2\)</span> el <strong>operador de traslación</strong> <span class="math inline">\(\tau_{a,b}\)</span> mediante:</p>
 <p><span class="math display">\[
 (\tau_{a,b} \tilde{X})(i,j,c) = \tilde{X}(i-a, j-b, c), \qquad \forall (i,j) \in \mathbb{Z}^2, \; c \in \{1,\dots,C\}.
 \]</span></p>
@@ -937,7 +937,7 @@ X \ast K = X \star (\mathcal{R}K)
 <p>Además, la familia de operadores inducidos al variar <span class="math inline">\(K \in \mathbb{R}^{k_h \times k_w}\)</span> bajo convolución clásica y bajo correlación cruzada es idéntica.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Demostración</em>. </span>Efectuando el cambio de variables <span class="math inline">\(u' = k_h - 1 - u\)</span> y <span class="math inline">\(v' = k_w - 1 - v\)</span> en la <a href="#eq-convolucion-clasica" class="quarto-xref">Ecuación&nbsp;<span>5.21</span></a> —lo cual permuta biyectivamente los índices dentro de <span class="math inline">\(\{0,\dots,k_h-1\}\)</span> y <span class="math inline">\(\{0,\dots,k_w-1\}\)</span>—, se tiene <span class="math inline">\(u = k_h - 1 - u'\)</span> y <span class="math inline">\(v = k_w - 1 - v'\)</span>. Sustituyendo en la sumatoria:</p>
+<p><span class="proof-title"><em>Demostración</em>. </span>Efectuando el cambio de variables <span class="math inline">\(u' = k_h - 1 - u\)</span> y <span class="math inline">\(v' = k_w - 1 - v\)</span> en la <a href="#eq-convolucion-clasica" class="quarto-xref">Ecuación&nbsp;<span>5.21</span></a> (lo cual permuta biyectivamente los índices dentro de <span class="math inline">\(\{0,\dots,k_h-1\}\)</span> y <span class="math inline">\(\{0,\dots,k_w-1\}\)</span>), se tiene <span class="math inline">\(u = k_h - 1 - u'\)</span> y <span class="math inline">\(v = k_w - 1 - v'\)</span>. Sustituyendo en la sumatoria:</p>
 <p><span class="math display">\[
 \begin{aligned}
 (X \ast K)(i,j)
@@ -1071,7 +1071,7 @@ X(i - p,\, j - p,\, c), &amp; \text{si } p + 1 \leq i \leq H + p \text{ y } p + 
 <p><span id="eq-capa-conv-padding"><span class="math display">\[
 Y = \sigma\!\left(\mathrm{pad}_p(X) \star \mathcal{K} + b\right)
 \tag{5.32}\]</span></span></p>
-<p>donde <span class="math inline">\(\star\)</span> denota la correlación cruzada aplicada con los <span class="math inline">\(F\)</span> filtros de <span class="math inline">\(\mathcal{K}\)</span>, <span class="math inline">\(b \in \mathbb{R}^F\)</span> es el vector de sesgos sumado por canal y <span class="math inline">\(\sigma\)</span> actúa elemento a elemento. En la <a href="#fig-padding" class="quarto-xref">Figura&nbsp;<span>5.6</span></a> se compara visualmente una convolución sin relleno frente a una con relleno.</p>
+<p>donde <span class="math inline">\(\star\)</span> denota la correlación cruzada aplicada con los <span class="math inline">\(F\)</span> filtros de <span class="math inline">\(\mathcal{K}\)</span>, <span class="math inline">\(b \in \mathbb{R}^F\)</span> es el vector de sesgos sumado por canal y <span class="math inline">\(\sigma\)</span> actúa elemento a elemento. En la <a href="#fig-padding" class="quarto-xref">Figura&nbsp;<span>5.7</span></a> se compara visualmente una convolución sin relleno frente a una con relleno.</p>
 <div id="fig-padding" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-padding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1108,6 +1108,16 @@ H' = \left\lfloor \frac{H - k_h + 2p}{s} \right\rfloor + 1.
 <p>Repitiendo exactamente el mismo argumento sobre el eje de columnas con <span class="math inline">\(W\)</span> y <span class="math inline">\(k_w\)</span> se deduce la fórmula correspondiente para <span class="math inline">\(W'\)</span>.</p>
 </div>
 <p>En particular, cuando <span class="math inline">\(s = 1\)</span> y <span class="math inline">\(k_h, k_w\)</span> son impares, elegir <span class="math inline">\(p_h = (k_h - 1)/2\)</span> y <span class="math inline">\(p_w = (k_w - 1)/2\)</span> (denominado relleno <em>same</em>) garantiza <span class="math inline">\(H' = H\)</span> y <span class="math inline">\(W' = W\)</span>, preservando exactamente la resolución espacial original.</p>
+<div id="fig-padding" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-padding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Imagenes_tesis/Imagen_ejemplo_stride.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-padding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.7: Efecto del desplazamiento (stride) al aplicar un kernel de <span class="math inline">\(2 \times 2\)</span> mediante el producto interno de Frobenius sobre una matriz de entrada de <span class="math inline">\(4 \times 4\)</span> (sin relleno, <span class="math inline">\(P=0\)</span>). En la parte superior, un desplazamiento <span class="math inline">\(S=1\)</span> produce regiones receptivas solapadas y un mapa de características de salida de <span class="math inline">\(3 \times 3\)</span>. En la parte inferior, un desplazamiento <span class="math inline">\(S=2\)</span> omite posiciones intermedias, eliminando el solapamiento y reduciendo la dimensión espacial de salida a <span class="math inline">\(2 \times 2\)</span>.
+</figcaption>
+</figure>
+</div>
 </section>
 </section>
 <section id="funciones-de-activación" class="level2" data-number="5.9">
@@ -1164,14 +1174,14 @@ f_\theta = \sigma_L \circ T_L \circ \cdots \circ \sigma_1 \circ T_1
 </section>
 <section id="familias-principales-de-funciones-de-activación-y-sus-derivadas" class="level3" data-number="5.9.3">
 <h3 data-number="5.9.3" class="anchored" data-anchor-id="familias-principales-de-funciones-de-activación-y-sus-derivadas"><span class="header-section-number">5.9.3</span> Familias Principales de Funciones de Activación y sus Derivadas</h3>
-<p>Algunas de las funciones de activación más empleadas en arquitecturas profundas se ilustran en la <a href="#fig-activaciones" class="quarto-xref">Figura&nbsp;<span>5.7</span></a> y se formalizan a continuación junto con sus propiedades analíticas.</p>
+<p>Algunas de las funciones de activación más empleadas en arquitecturas profundas se ilustran en la <a href="#fig-activaciones" class="quarto-xref">Figura&nbsp;<span>5.8</span></a> y se formalizan a continuación junto con sus propiedades analíticas.</p>
 <div id="fig-activaciones" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-activaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="Imagenes_tesis/img_funciones_activacion.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-activaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.7: Gráficas y formulaciones de funciones de activación comunes (ReLU, Sigmoide, Tanh, Leaky ReLU).
+Figura&nbsp;5.8: Gráficas y formulaciones de funciones de activación comunes (ReLU, Sigmoide, Tanh, Leaky ReLU).
 </figcaption>
 </figure>
 </div>
@@ -1237,14 +1247,14 @@ Y(i,j,c) = \frac{1}{|\mathcal{R}|} \sum_{(u,v) \in \mathcal{R}} X(i_0 + u,\, j_0
 </ul>
 </section>
 </div>
-<p>En la <a href="#fig-pooloing" class="quarto-xref">Figura&nbsp;<span>5.8</span></a> se ilustra numéricamente la aplicación de ambos operadores con una ventana de tamaño <span class="math inline">\(2 \times 2\)</span> y desplazamiento <span class="math inline">\(s = 2\)</span>.</p>
+<p>En la <a href="#fig-pooloing" class="quarto-xref">Figura&nbsp;<span>5.9</span></a> se ilustra numéricamente la aplicación de ambos operadores con una ventana de tamaño <span class="math inline">\(2 \times 2\)</span> y desplazamiento <span class="math inline">\(s = 2\)</span>.</p>
 <div id="fig-pooloing" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pooloing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/paste-3.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pooloing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.8: En la parte superior de la figura se ilustra el funcionamiento del Max Pooling utilizando una ventana de tamaño 2×2 y un stride de 2. La imagen de entrada se divide en cuatro regiones no superpuestas, identificadas mediante diferentes colores. Para cada región, el operador selecciona únicamente el valor máximo: en la región superior izquierda se obtiene 6, en la superior derecha 4, en la inferior izquierda 8 y en la inferior derecha 3. Estos valores conforman el mapa de salida de tamaño 2×2, preservando las características más destacadas de cada zona mientras se reduce la dimensionalidad espacial. De manera similar, en la parte inferior de la figura se muestra el proceso de Average Pooling con la misma ventana 2×2 y el mismo stride. En lugar de conservar el valor máximo, se calcula el promedio de los elementos contenidos en cada región. Así, las cuatro ventanas generan los valores 3.75, 2.25, 4.50 y 1, que constituyen la salida reducida. Este método produce una representación más suavizada de la información, manteniendo la tendencia general de los datos presentes en cada región de la imagen.
+Figura&nbsp;5.9: En la parte superior de la figura se ilustra el funcionamiento del Max Pooling utilizando una ventana de tamaño 2×2 y un stride de 2. La imagen de entrada se divide en cuatro regiones no superpuestas, identificadas mediante diferentes colores. Para cada región, el operador selecciona únicamente el valor máximo: en la región superior izquierda se obtiene 6, en la superior derecha 4, en la inferior izquierda 8 y en la inferior derecha 3. Estos valores conforman el mapa de salida de tamaño 2×2, preservando las características más destacadas de cada zona mientras se reduce la dimensionalidad espacial. De manera similar, en la parte inferior de la figura se muestra el proceso de Average Pooling con la misma ventana 2×2 y el mismo stride. En lugar de conservar el valor máximo, se calcula el promedio de los elementos contenidos en cada región. Así, las cuatro ventanas generan los valores 3.75, 2.25, 4.50 y 1, que constituyen la salida reducida. Este método produce una representación más suavizada de la información, manteniendo la tendencia general de los datos presentes en cada región de la imagen.
 </figcaption>
 </figure>
 </div>
@@ -1283,7 +1293,7 @@ z = Wx + b
 <p><span id="eq-fc-activacion"><span class="math display">\[
 y = \sigma(z)
 \tag{5.49}\]</span></span></p>
-<p>En contraste con las capas convolucionales —cuya conectividad es local y cuyos pesos son compartidos—, cada neurona de una capa FC posee <strong>conectividad global</strong>, combinando simultáneamente todas las entradas de la representación vectorizada <span class="math inline">\(x\)</span>. Esto le confiere una alta capacidad de representación para actuar como clasificador sobre el espacio de características aprendido, pero a costa de concentrar una fracción elevada de los parámetros totales del modelo (lo cual incrementa el riesgo de sobreajuste). Por esta razón, en arquitecturas modernas suele limitarse el tamaño de las capas FC o sustituirse la vectorización completa por técnicas como <em>Global Average Pooling</em> (que promedia cada mapa espacial <span class="math inline">\(Y(:,:,f)\)</span> en un único escalar antes de la clasificación lineal).</p>
+<p>En contraste con las capas convolucionales (cuya conectividad es local y cuyos pesos son compartidos), cada neurona de una capa FC posee <strong>conectividad global</strong>, combinando simultáneamente todas las entradas de la representación vectorizada <span class="math inline">\(x\)</span>. Esto le confiere una alta capacidad de representación para actuar como clasificador sobre el espacio de características aprendido, pero a costa de concentrar una fracción elevada de los parámetros totales del modelo (lo cual incrementa el riesgo de sobreajuste). Por esta razón, en arquitecturas modernas suele limitarse el tamaño de las capas FC o sustituirse la vectorización completa por técnicas como <em>Global Average Pooling</em> (que promedia cada mapa espacial <span class="math inline">\(Y(:,:,f)\)</span> en un único escalar antes de la clasificación lineal).</p>
 <p>En problemas de clasificación multiclase con <span class="math inline">\(k\)</span> categorías mutuamente excluyentes, la capa de salida aplica la función <strong>softmax</strong> sobre el vector de <em>logits</em> <span class="math inline">\(z = (z_1, \dots, z_k)^\top \in \mathbb{R}^k\)</span>:</p>
 </section>
 <div id="nte-softmax">
@@ -1466,7 +1476,7 @@ f(x_k + \alpha d_k) - f(x_k) &lt; -\frac{\alpha}{2}\|\nabla f(x_k)\|_2^2 &lt; 0,
 <li><strong>Búsqueda lineal exacta:</strong> selecciona en cada iteración el mínimo global sobre la semirrecta de descenso, <span class="math display">\[
 \alpha_k = \arg\min_{\alpha &gt; 0} f\big(x_k - \alpha \nabla f(x_k)\big).
 \]</span> Pese a su solidez teórica, resolver este subproblema unidimensional en cada paso resulta computacionalmente costoso en problemas de gran escala.</li>
-<li><strong>Búsqueda lineal inexacta:</strong> emplea condiciones de decrecimiento suficiente y curvatura —como las <strong>condiciones de Armijo</strong> o de <strong>Wolfe</strong>— para garantizar progreso efectivo a bajo costo.</li>
+<li><strong>Búsqueda lineal inexacta:</strong> emplea condiciones de decrecimiento suficiente y curvatura (como las <strong>condiciones de Armijo</strong> o de <strong>Wolfe</strong>) para garantizar progreso efectivo a bajo costo.</li>
 </ul>
 <p>Respecto al criterio de terminación, dado que todo minimizador local diferenciable <span class="math inline">\(x^*\)</span> debe satisfacer la condición necesaria de primer orden <span class="math inline">\(\nabla f(x^*) = 0\)</span>, el algoritmo suele detenerse cuando <span class="math inline">\(\|\nabla f(x_k)\|_2 &lt; \epsilon\)</span> para una tolerancia prescrita <span class="math inline">\(\epsilon &gt; 0\)</span>.</p>
 <p>Las garantías globales de convergencia dependen de la regularidad y convexidad de <span class="math inline">\(f\)</span>. Se dice que <span class="math inline">\(f\)</span> posee <strong>gradiente <span class="math inline">\(L\)</span>-Lipschitz continuo</strong> (o que <span class="math inline">\(f\)</span> es <span class="math inline">\(L\)</span>-lisa) si existe <span class="math inline">\(L &gt; 0\)</span> tal que <span class="math inline">\(\|\nabla f(y) - \nabla f(x)\|_2 \leq L\|y - x\|_2\)</span> para todo <span class="math inline">\(x, y \in \mathbb{R}^n\)</span>.</p>
