@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Fundamentos Matemáticos de los Modelos Probabilísticos (HMM) – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos.</title>
+<title>4&nbsp; Fundamentos Matemáticos de los Modelos Probabilísticos (HMM) – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos.</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -50,8 +50,8 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./capitulo5a.html" rel="next">
-<link href="./cap4hmm.html" rel="prev">
+<link href="./capitulo3.html" rel="next">
+<link href="./capitulo1.html" rel="prev">
 <link href="./LOGOunach.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -64,8 +64,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d6a2ae2cb249da1580f0a11f71b8f854.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a10894211e69ec7231936de48b38be85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c3e928dbf8c89a21f601b3e5827c656e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5b2cc3fa21794160b313e4ac029c03c1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe2070592f9b8f3438b31c1dc38ae10b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -302,7 +302,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./capitulo2.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fundamentos Matemáticos de los Modelos Probabilísticos (HMM)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./capitulo2.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fundamentos Matemáticos de los Modelos Probabilísticos (HMM)</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -315,10 +315,15 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./LOGOunach.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./LOGOunach.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos.</a> 
         <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
     <div class="dropdown">
       <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
@@ -395,44 +400,38 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cap4hmm.html" class="sidebar-item-text sidebar-link">
+  <a href="./capitulo2.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fundamentos Matemáticos de los Modelos Probabilísticos (HMM)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./capitulo2.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fundamentos Matemáticos de los Modelos Probabilísticos (HMM)</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./capitulo5a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Fundamentos matemáticos de las Redes Neuronales Convolucionales</span></span></a>
+  <a href="./capitulo3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fundamentos matemáticos de las Redes Neuronales Convolucionales</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Base de datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de datos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Caso de estudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de estudio</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./conclusiones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Conclusiones y Trabajo Futuro</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Conclusiones y Trabajo Futuro</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./referencias.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Referencias</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Referencias</span></span></a>
   </div>
 </li>
     </ul>
@@ -445,35 +444,37 @@ window.Quarto = {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#teoría-de-la-medida-y-procesos-estocásticos" id="toc-teoría-de-la-medida-y-procesos-estocásticos" class="nav-link active" data-scroll-target="#teoría-de-la-medida-y-procesos-estocásticos"><span class="header-section-number">5.1</span> Teoría de la Medida y Procesos Estocásticos</a>
+  <li><a href="#teoría-de-la-medida-y-procesos-estocásticos" id="toc-teoría-de-la-medida-y-procesos-estocásticos" class="nav-link active" data-scroll-target="#teoría-de-la-medida-y-procesos-estocásticos"><span class="header-section-number">4.1</span> Teoría de la Medida y Procesos Estocásticos</a>
   <ul class="collapse">
-  <li><a href="#espacios-de-probabilidad-filtrados" id="toc-espacios-de-probabilidad-filtrados" class="nav-link" data-scroll-target="#espacios-de-probabilidad-filtrados"><span class="header-section-number">5.1.1</span> Espacios de probabilidad filtrados</a></li>
-  <li><a href="#definición-formal-de-procesos-a-tiempo-continuo" id="toc-definición-formal-de-procesos-a-tiempo-continuo" class="nav-link" data-scroll-target="#definición-formal-de-procesos-a-tiempo-continuo"><span class="header-section-number">5.1.2</span> Definición formal de Procesos a Tiempo Continuo</a></li>
+  <li><a href="#espacios-de-probabilidad-filtrados" id="toc-espacios-de-probabilidad-filtrados" class="nav-link" data-scroll-target="#espacios-de-probabilidad-filtrados"><span class="header-section-number">4.1.1</span> Espacios de probabilidad filtrados</a></li>
+  <li><a href="#definición-formal-de-procesos-a-tiempo-continuo" id="toc-definición-formal-de-procesos-a-tiempo-continuo" class="nav-link" data-scroll-target="#definición-formal-de-procesos-a-tiempo-continuo"><span class="header-section-number">4.1.2</span> Definición formal de Procesos a Tiempo Continuo</a></li>
   </ul></li>
-  <li><a href="#cadenas-de-markov-a-tiempo-continuo-ctmc" id="toc-cadenas-de-markov-a-tiempo-continuo-ctmc" class="nav-link" data-scroll-target="#cadenas-de-markov-a-tiempo-continuo-ctmc"><span class="header-section-number">5.2</span> Cadenas de Markov a Tiempo Continuo (CTMC)</a>
+  <li><a href="#cadenas-de-markov-a-tiempo-continuo-ctmc" id="toc-cadenas-de-markov-a-tiempo-continuo-ctmc" class="nav-link" data-scroll-target="#cadenas-de-markov-a-tiempo-continuo-ctmc"><span class="header-section-number">4.2</span> Cadenas de Markov a Tiempo Continuo (CTMC)</a>
   <ul class="collapse">
-  <li><a href="#la-propiedad-de-amnesia-markoviana" id="toc-la-propiedad-de-amnesia-markoviana" class="nav-link" data-scroll-target="#la-propiedad-de-amnesia-markoviana"><span class="header-section-number">5.2.1</span> La propiedad de amnesia (Markoviana)</a></li>
-  <li><a href="#matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov" id="toc-matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov" class="nav-link" data-scroll-target="#matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov"><span class="header-section-number">5.2.2</span> Matriz Generadora Infinitesimal <span class="math inline">\(Q\)</span> y Ecuaciones de Kolmogorov</a></li>
-  <li><a href="#ecuaciones-diferenciales-de-kolmogorov" id="toc-ecuaciones-diferenciales-de-kolmogorov" class="nav-link" data-scroll-target="#ecuaciones-diferenciales-de-kolmogorov"><span class="header-section-number">5.2.3</span> Ecuaciones diferenciales de Kolmogorov</a></li>
-  <li><a href="#la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores" id="toc-la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores" class="nav-link" data-scroll-target="#la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores"><span class="header-section-number">5.2.4</span> La matriz exponencial <span class="math inline">\(P(t) = e^{Qt}\)</span> como semigrupo de operadores</a></li>
+  <li><a href="#la-propiedad-de-amnesia-markoviana" id="toc-la-propiedad-de-amnesia-markoviana" class="nav-link" data-scroll-target="#la-propiedad-de-amnesia-markoviana"><span class="header-section-number">4.2.1</span> La propiedad de amnesia (Markoviana)</a></li>
+  <li><a href="#semigrupo-de-transición-y-ecuaciones-de-chapman-kolmogorov" id="toc-semigrupo-de-transición-y-ecuaciones-de-chapman-kolmogorov" class="nav-link" data-scroll-target="#semigrupo-de-transición-y-ecuaciones-de-chapman-kolmogorov"><span class="header-section-number">4.2.2</span> Semigrupo de transición y Ecuaciones de Chapman-Kolmogorov</a></li>
+  <li><a href="#ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo" id="toc-ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo" class="nav-link" data-scroll-target="#ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo"><span class="header-section-number">4.2.3</span> Ecuaciones de Chapman-Kolmogorov y propiedad de semigrupo</a></li>
+  <li><a href="#matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov" id="toc-matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov" class="nav-link" data-scroll-target="#matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov"><span class="header-section-number">4.2.4</span> Matriz Generadora Infinitesimal <span class="math inline">\(Q\)</span> y Ecuaciones de Kolmogorov</a></li>
+  <li><a href="#ecuaciones-diferenciales-de-kolmogorov" id="toc-ecuaciones-diferenciales-de-kolmogorov" class="nav-link" data-scroll-target="#ecuaciones-diferenciales-de-kolmogorov"><span class="header-section-number">4.2.5</span> Ecuaciones diferenciales de Kolmogorov</a></li>
+  <li><a href="#la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores" id="toc-la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores" class="nav-link" data-scroll-target="#la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores"><span class="header-section-number">4.2.6</span> La matriz exponencial <span class="math inline">\(P(t) = e^{Qt}\)</span> como semigrupo de operadores</a></li>
   </ul></li>
-  <li><a href="#modelos-ocultos-de-markov-categóricos" id="toc-modelos-ocultos-de-markov-categóricos" class="nav-link" data-scroll-target="#modelos-ocultos-de-markov-categóricos"><span class="header-section-number">5.3</span> Modelos Ocultos de Markov Categóricos</a>
+  <li><a href="#modelos-ocultos-de-markov-categóricos" id="toc-modelos-ocultos-de-markov-categóricos" class="nav-link" data-scroll-target="#modelos-ocultos-de-markov-categóricos"><span class="header-section-number">4.3</span> Modelos Ocultos de Markov Categóricos</a>
   <ul class="collapse">
-  <li><a href="#proceso-latente-vs.-proceso-de-observación-empírica" id="toc-proceso-latente-vs.-proceso-de-observación-empírica" class="nav-link" data-scroll-target="#proceso-latente-vs.-proceso-de-observación-empírica"><span class="header-section-number">5.3.1</span> Proceso latente vs.&nbsp;Proceso de observación empírica</a></li>
-  <li><a href="#independencia-condicional-y-matriz-de-emisión-e" id="toc-independencia-condicional-y-matriz-de-emisión-e" class="nav-link" data-scroll-target="#independencia-condicional-y-matriz-de-emisión-e"><span class="header-section-number">5.3.2</span> Independencia condicional y Matriz de Emisión <span class="math inline">\(E\)</span></a></li>
+  <li><a href="#proceso-latente-vs.-proceso-de-observación-empírica" id="toc-proceso-latente-vs.-proceso-de-observación-empírica" class="nav-link" data-scroll-target="#proceso-latente-vs.-proceso-de-observación-empírica"><span class="header-section-number">4.3.1</span> Proceso latente vs.&nbsp;Proceso de observación empírica</a></li>
+  <li><a href="#independencia-condicional-y-matriz-de-emisión-e" id="toc-independencia-condicional-y-matriz-de-emisión-e" class="nav-link" data-scroll-target="#independencia-condicional-y-matriz-de-emisión-e"><span class="header-section-number">4.3.2</span> Independencia condicional y Matriz de Emisión <span class="math inline">\(E\)</span></a></li>
   </ul></li>
-  <li><a href="#algoritmos-de-inferencia-y-decodificación" id="toc-algoritmos-de-inferencia-y-decodificación" class="nav-link" data-scroll-target="#algoritmos-de-inferencia-y-decodificación"><span class="header-section-number">5.4</span> Algoritmos de Inferencia y Decodificación</a>
+  <li><a href="#algoritmos-de-inferencia-y-decodificación" id="toc-algoritmos-de-inferencia-y-decodificación" class="nav-link" data-scroll-target="#algoritmos-de-inferencia-y-decodificación"><span class="header-section-number">4.4</span> Algoritmos de Inferencia y Decodificación</a>
   <ul class="collapse">
-  <li><a href="#el-algoritmo-forward-backward-filtrado-y-suavizado" id="toc-el-algoritmo-forward-backward-filtrado-y-suavizado" class="nav-link" data-scroll-target="#el-algoritmo-forward-backward-filtrado-y-suavizado"><span class="header-section-number">5.4.1</span> El Algoritmo Forward-Backward (Filtrado y Suavizado)</a></li>
-  <li><a href="#programación-dinámica-el-algoritmo-de-viterbi" id="toc-programación-dinámica-el-algoritmo-de-viterbi" class="nav-link" data-scroll-target="#programación-dinámica-el-algoritmo-de-viterbi"><span class="header-section-number">5.4.2</span> Programación Dinámica: El Algoritmo de Viterbi</a></li>
+  <li><a href="#el-algoritmo-forward-backward-filtrado-y-suavizado" id="toc-el-algoritmo-forward-backward-filtrado-y-suavizado" class="nav-link" data-scroll-target="#el-algoritmo-forward-backward-filtrado-y-suavizado"><span class="header-section-number">4.4.1</span> El Algoritmo Forward-Backward (Filtrado y Suavizado)</a></li>
+  <li><a href="#programación-dinámica-el-algoritmo-de-viterbi" id="toc-programación-dinámica-el-algoritmo-de-viterbi" class="nav-link" data-scroll-target="#programación-dinámica-el-algoritmo-de-viterbi"><span class="header-section-number">4.4.2</span> Programación Dinámica: El Algoritmo de Viterbi</a></li>
   </ul></li>
-  <li><a href="#estimación-de-parámetros" id="toc-estimación-de-parámetros" class="nav-link" data-scroll-target="#estimación-de-parámetros"><span class="header-section-number">5.5</span> Estimación de Parámetros</a>
+  <li><a href="#estimación-de-parámetros" id="toc-estimación-de-parámetros" class="nav-link" data-scroll-target="#estimación-de-parámetros"><span class="header-section-number">4.5</span> Estimación de Parámetros</a>
   <ul class="collapse">
-  <li><a href="#el-algoritmo-de-expectation-maximization-baum-welch" id="toc-el-algoritmo-de-expectation-maximization-baum-welch" class="nav-link" data-scroll-target="#el-algoritmo-de-expectation-maximization-baum-welch"><span class="header-section-number">5.5.1</span> El algoritmo de Expectation-Maximization (Baum-Welch)</a></li>
-  <li><a href="#topología-de-bakis-para-modelado-de-trazos-unidireccionales" id="toc-topología-de-bakis-para-modelado-de-trazos-unidireccionales" class="nav-link" data-scroll-target="#topología-de-bakis-para-modelado-de-trazos-unidireccionales"><span class="header-section-number">5.5.2</span> Topología de Bakis para modelado de trazos unidireccionales</a></li>
+  <li><a href="#el-algoritmo-de-expectation-maximization-baum-welch" id="toc-el-algoritmo-de-expectation-maximization-baum-welch" class="nav-link" data-scroll-target="#el-algoritmo-de-expectation-maximization-baum-welch"><span class="header-section-number">4.5.1</span> El algoritmo de Expectation-Maximization (Baum-Welch)</a></li>
+  <li><a href="#topología-de-bakis-para-modelado-de-trazos-unidireccionales" id="toc-topología-de-bakis-para-modelado-de-trazos-unidireccionales" class="nav-link" data-scroll-target="#topología-de-bakis-para-modelado-de-trazos-unidireccionales"><span class="header-section-number">4.5.2</span> Topología de Bakis para modelado de trazos unidireccionales</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/maribecrurod-art/TESIS-Q/edit/main/capitulo2.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/maribecrurod-art/TESIS-Q/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/maribecrurod-art/TESIS-Q/blob/main/capitulo2.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -481,7 +482,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fundamentos Matemáticos de los Modelos Probabilísticos (HMM)</span></h1>
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fundamentos Matemáticos de los Modelos Probabilísticos (HMM)</span></h1>
 </div>
 
 
@@ -498,140 +499,127 @@ window.Quarto = {
 </header>
 
 
-<section id="teoría-de-la-medida-y-procesos-estocásticos" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="teoría-de-la-medida-y-procesos-estocásticos"><span class="header-section-number">5.1</span> Teoría de la Medida y Procesos Estocásticos</h2>
-<p>Para construir de manera axiomática una Cadena de Markov a Tiempo Continuo (CTMC) y su posterior discretización hacia un Modelo Oculto de Markov (HMM), partimos de los fundamentos de la teoría de la medida y la probabilidad moderna <span class="citation" data-cites="rudin1987">(<a href="referencias.html#ref-rudin1987" role="doc-biblioref">Rudin 1987</a>)</span>. Se asume que el lector posee familiaridad previa con los conceptos de <span class="math inline">\(\sigma\)</span>-álgebra, funciones medibles, integración de Lebesgue y esperanza condicional.</p>
-<section id="espacios-de-probabilidad-filtrados" class="level3" data-number="5.1.1">
-<h3 data-number="5.1.1" class="anchored" data-anchor-id="espacios-de-probabilidad-filtrados"><span class="header-section-number">5.1.1</span> Espacios de probabilidad filtrados</h3>
-<p>En el modelado de fenómenos estocásticos que evolucionan a lo largo de un parámetro continuo (ya sea temporal o, en nuestro caso, un eje espacial de barrido horizontal sobre un glifo), resulta indispensable formalizar cómo se acumula la información disponible conforme avanza dicho parámetro.</p>
+<section id="teoría-de-la-medida-y-procesos-estocásticos" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="teoría-de-la-medida-y-procesos-estocásticos"><span class="header-section-number">4.1</span> Teoría de la Medida y Procesos Estocásticos</h2>
+<p>Para construir de manera axiomática una Cadena de Markov a Tiempo Continuo (CTMC) y su posterior discretización hacia un Modelo Oculto de Markov (HMM), se parte de los fundamentos de la teoría de la medida y la probabilidad moderna <span class="citation" data-cites="rudin1987">(<a href="referencias.html#ref-rudin1987" role="doc-biblioref">Rudin 1987</a>)</span>. Se asume familiaridad previa con los conceptos de <span class="math inline">\(\sigma\)</span>-álgebra, funciones medibles, integración de Lebesgue y esperanza condicional respecto a sub-<span class="math inline">\(\sigma\)</span>-álgebras.</p>
+<section id="espacios-de-probabilidad-filtrados" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="espacios-de-probabilidad-filtrados"><span class="header-section-number">4.1.1</span> Espacios de probabilidad filtrados</h3>
+<p>En el modelado de fenómenos estocásticos que evolucionan respecto a un parámetro continuo (ya sea temporal o, en el contexto de esta investigación, un eje espacial de barrido horizontal sobre un glifo), resulta indispensable formalizar la acumulación progresiva de información conforme avanza dicho parámetro.</p>
 <div id="def-espacio-probabilidad" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.1 (Espacio de probabilidad)</strong></span> Un <strong>espacio de probabilidad</strong> es una terna <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, donde:</p>
+<p><span class="theorem-title"><strong>Definición 4.1 (Espacio de probabilidad)</strong></span> Un <strong>espacio de probabilidad</strong> es una terna <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, donde:</p>
 <ol type="1">
-<li><span class="math inline">\(\Omega\)</span> es un conjunto no vacío denominado <em>espacio muestral</em>, cuyos elementos <span class="math inline">\(\omega \in \Omega\)</span> representan resultados elementales o realizaciones completas del fenómeno aleatorio (por ejemplo, una instancia particular de un glifo manuscrito sometido a ruido).</li>
-<li><span class="math inline">\(\mathcal{F} \subseteq \mathcal{P}(\Omega)\)</span> es una <span class="math inline">\(\sigma\)</span>-álgebra de subconjuntos de <span class="math inline">\(\Omega\)</span> (denominados <em>eventos</em>), cerrada bajo complementos y uniones numerables, con <span class="math inline">\(\Omega \in \mathcal{F}\)</span>.</li>
-<li><span class="math inline">\(\mathbb{P}: \mathcal{F} \to [0, 1]\)</span> es una <strong>medida de probabilidad</strong>, es decir, una función de conjunto numerablemente aditiva (<span class="math inline">\(\sigma\)</span>-aditiva) tal que <span class="math inline">\(\mathbb{P}(\emptyset) = 0\)</span> y <span class="math inline">\(\mathbb{P}(\Omega) = 1\)</span>.</li>
+<li><span class="math inline">\(\Omega\)</span> es un conjunto no vacío denominado <em>espacio muestral</em>, cuyos elementos <span class="math inline">\(\omega \in \Omega\)</span> representan realizaciones elementales completas del fenómeno aleatorio (por ejemplo, una instancia manuscrita particular de un glifo sometido a degradación o ruido).</li>
+<li><span class="math inline">\(\mathcal{F} \subseteq \mathcal{P}(\Omega)\)</span> es una <span class="math inline">\(\sigma\)</span>-álgebra sobre <span class="math inline">\(\Omega\)</span> cuyos elementos se denominan <em>eventos</em>, la cual satisface: (i) <span class="math inline">\(\Omega \in \mathcal{F}\)</span>; (ii) si <span class="math inline">\(A \in \mathcal{F}\)</span>, entonces <span class="math inline">\(A^c = \Omega \setminus A \in \mathcal{F}\)</span>; y (iii) si <span class="math inline">\(\{A_n\}_{n=1}^{\infty} \subseteq \mathcal{F}\)</span>, entonces <span class="math inline">\(\bigcup_{n=1}^{\infty} A_n \in \mathcal{F}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}: \mathcal{F} \to [0, 1]\)</span> es una <strong>medida de probabilidad</strong>, es decir, una función de conjunto tal que <span class="math inline">\(\mathbb{P}(\emptyset) = 0\)</span>, <span class="math inline">\(\mathbb{P}(\Omega) = 1\)</span>, y que cumple la propiedad de <span class="math inline">\(\sigma\)</span>-aditividad: para toda sucesión <span class="math inline">\(\{A_n\}_{n=1}^{\infty} \subseteq \mathcal{F}\)</span> de eventos disjuntos dos a dos (<span class="math inline">\(A_m \cap A_n = \emptyset\)</span> si <span class="math inline">\(m \neq n\)</span>), <span class="math display">\[
+\mathbb{P}\!\left(\bigsqcup_{n=1}^{\infty} A_n\right) = \sum_{n=1}^{\infty} \mathbb{P}(A_n).
+\]</span></li>
 </ol>
 </div>
 <div id="def-espacio-filtrado" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.2 (Filtración y espacio de probabilidad filtrado)</strong></span> Sea <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> un espacio de probabilidad. Una <strong>filtración</strong> <span class="math inline">\(\mathbb{F} = \{\mathcal{F}_t\}_{t \ge 0}\)</span> es una familia no decreciente de sub-<span class="math inline">\(\sigma\)</span>-álgebras de <span class="math inline">\(\mathcal{F}\)</span>, es decir, una colección que satisface:</p>
+<p><span class="theorem-title"><strong>Definición 4.2 (Filtración y espacio de probabilidad filtrado)</strong></span> Sea <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> un espacio de probabilidad. Una <strong>filtración</strong> indexada en <span class="math inline">\(\mathbb{R}_{\ge 0} = [0, \infty)\)</span> es una familia no decreciente <span class="math inline">\(\mathbb{F} = \{\mathcal{F}_t\}_{t \ge 0}\)</span> de sub-<span class="math inline">\(\sigma\)</span>-álgebras de <span class="math inline">\(\mathcal{F}\)</span> tal que</p>
 <p><span class="math display">\[
-\mathcal{F}_s \subseteq \mathcal{F}_t \subseteq \mathcal{F} \qquad \text{para todo } 0 \le s &lt; t.
+\mathcal{F}_s \subseteq \mathcal{F}_t \subseteq \mathcal{F} \qquad \text{para todo } 0 \le s \le t.
 \]</span></p>
-<p>La cuádrupla <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{F}, \mathbb{P})\)</span> se denomina <strong>espacio de probabilidad filtrado</strong>. Intuitivamente, <span class="math inline">\(\mathcal{F}_t\)</span> codifica toda la información histórica observable hasta el instante o posición espacial <span class="math inline">\(t\)</span>.</p>
+<p>La cuádrupla <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{F}, \mathbb{P})\)</span> recibe el nombre de <strong>espacio de probabilidad filtrado</strong>. Desde una perspectiva informacional, <span class="math inline">\(\mathcal{F}_t\)</span> representa el conjunto de todos los eventos cuya ocurrencia queda completamente determinada hasta el instante o posición espacial <span class="math inline">\(t\)</span>.</p>
 </div>
 <div id="def-espacio-discreto" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.3 (Espacio de estados discreto)</strong></span> Definimos el <strong>espacio de estados</strong> <span class="math inline">\(S\)</span> como un conjunto discreto y finito de cardinalidad <span class="math inline">\(N = |S| &lt; \infty\)</span>. Al dotar a <span class="math inline">\(S\)</span> de la topología discreta, su <span class="math inline">\(\sigma\)</span>-álgebra de Borel coincide con su conjunto potencia <span class="math inline">\(\mathcal{S} = \mathcal{P}(S)\)</span>, por lo que todo subconjunto de <span class="math inline">\(S\)</span> es medible.</p>
-<p>En el contexto del reconocimiento de glifos del alfabeto náhuatl, <span class="math inline">\(S\)</span> admite dos niveles de interpretación física:</p>
+<p><span class="theorem-title"><strong>Definición 4.3 (Espacio de estados discreto)</strong></span> Se define el <strong>espacio de estados</strong> como un conjunto finito <span class="math inline">\(S\)</span> de cardinalidad <span class="math inline">\(N = |S| &lt; \infty\)</span>. Al dotar a <span class="math inline">\(S\)</span> de la topología discreta, su <span class="math inline">\(\sigma\)</span>-álgebra de Borel coincide con el conjunto potencia <span class="math inline">\(\mathcal{S} = \mathcal{P}(S)\)</span>, constituyendo el espacio medible <span class="math inline">\((S, \mathcal{P}(S))\)</span> en el cual todo subconjunto de <span class="math inline">\(S\)</span> es medible.</p>
+<p>En el marco del reconocimiento de glifos del alfabeto náhuatl, <span class="math inline">\(S\)</span> admite dos niveles de interpretación física:</p>
 <ul>
-<li><strong>Nivel microscópico (píxel):</strong> <span class="math inline">\(S\)</span> representa el conjunto finito de intensidades verdaderas de un píxel (por ejemplo, <span class="math inline">\(S = \{B, N\}\)</span> en imágenes binarias o <span class="math inline">\(S = \{0, 1, \dots, 255\}\)</span> en escala de grises).</li>
-<li><strong>Nivel macroscópico (estructura del carácter):</strong> <span class="math inline">\(S = \{1, 2, \dots, N\}\)</span> indexa las fases estructurales latentes consecutivas que componen la morfología de un glifo al ser recorrido de izquierda a derecha.</li>
+<li><strong>Nivel microscópico (píxel):</strong> <span class="math inline">\(S\)</span> representa el conjunto finito de intensidades verdaderas de un píxel (por ejemplo, <span class="math inline">\(S = \{B, N\}\)</span> en imágenes binarizadas o <span class="math inline">\(S = \{0, 1, \dots, 255\}\)</span> en escala de grises de 8 bits).</li>
+<li><strong>Nivel macroscópico (estructura del carácter):</strong> <span class="math inline">\(S = \{1, 2, \dots, N\}\)</span> indexa las fases morfológicas latentes consecutivas que integran la estructura geométrica de un glifo al ser recorrido de izquierda a derecha.</li>
 </ul>
 </div>
 </section>
-<section id="definición-formal-de-procesos-a-tiempo-continuo" class="level3" data-number="5.1.2">
-<h3 data-number="5.1.2" class="anchored" data-anchor-id="definición-formal-de-procesos-a-tiempo-continuo"><span class="header-section-number">5.1.2</span> Definición formal de Procesos a Tiempo Continuo</h3>
+<section id="definición-formal-de-procesos-a-tiempo-continuo" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="definición-formal-de-procesos-a-tiempo-continuo"><span class="header-section-number">4.1.2</span> Definición formal de Procesos a Tiempo Continuo</h3>
 <div id="def-proceso-estocastico" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.4 (Proceso estocástico a Tiempo Continuo)</strong></span> Un <strong>proceso estocástico a tiempo continuo</strong> con espacio de estados discreto <span class="math inline">\(S\)</span> es una familia indexada de variables aleatorias</p>
+<p><span class="theorem-title"><strong>Definición 4.4 (Proceso estocástico a Tiempo Continuo)</strong></span> Un <strong>proceso estocástico a tiempo continuo</strong> con espacio de estados <span class="math inline">\((S, \mathcal{P}(S))\)</span> es una familia indexada de aplicaciones</p>
 <p><span class="math display">\[
-X = \{X(t) : t \in \mathbb{R}_{\ge 0}\},
+X = \{X(t) : t \in \mathbb{R}_{\ge 0}\}
 \]</span></p>
-<p>definidas sobre un espacio de probabilidad común <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, tales que para cada <span class="math inline">\(t \ge 0\)</span>, la aplicación <span class="math inline">\(X(t): \Omega \to S\)</span> es <span class="math inline">\(\mathcal{F}\)</span>-medible; esto es, <span class="math inline">\(X(t)^{-1}(B) \in \mathcal{F}\)</span> para todo <span class="math inline">\(B \in \mathcal{P}(S)\)</span>.</p>
-<p>Se dice además que el proceso <span class="math inline">\(X\)</span> está <strong>adaptado</strong> a la filtración <span class="math inline">\(\mathbb{F} = \{\mathcal{F}_t\}_{t \ge 0}\)</span> si <span class="math inline">\(X(t)\)</span> es <span class="math inline">\(\mathcal{F}_t\)</span>-medible para cada <span class="math inline">\(t \ge 0\)</span>. Para cada realización fija <span class="math inline">\(\omega \in \Omega\)</span>, la función <span class="math inline">\(t \mapsto X(t)(\omega)\)</span> se denomina <em>trayectoria</em> del proceso.</p>
+<p>definidas sobre un espacio de probabilidad común <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, tales que para cada <span class="math inline">\(t \ge 0\)</span>, la aplicación <span class="math inline">\(X(t) : \Omega \to S\)</span> es <span class="math inline">\((\mathcal{F}, \mathcal{P}(S))\)</span>-medible; esto es, <span class="math inline">\(X(t)^{-1}(B) \in \mathcal{F}\)</span> para todo <span class="math inline">\(B \in \mathcal{P}(S)\)</span>.</p>
+<p>Se dice que <span class="math inline">\(X\)</span> está <strong>adaptado</strong> a la filtración <span class="math inline">\(\mathbb{F} = \{\mathcal{F}_t\}_{t \ge 0}\)</span> si <span class="math inline">\(X(t)\)</span> es <span class="math inline">\(\mathcal{F}_t\)</span>-medible para cada <span class="math inline">\(t \ge 0\)</span>. La filtración más pequeña respecto a la cual <span class="math inline">\(X\)</span> es adaptado es su <strong>filtración natural</strong>, definida por <span class="math inline">\(\mathcal{F}_t^X := \sigma(\{X(u) : 0 \le u \le t\})\)</span>. Para cada realización fija <span class="math inline">\(\omega \in \Omega\)</span>, la aplicación <span class="math inline">\(t \mapsto X(t)(\omega)\)</span> se denomina <em>trayectoria</em> del proceso. En espacios de estados discretos se asume habitualmente que las trayectorias son continuas por la derecha con límites por la izquierda (<em>càdlàg</em>).</p>
 </div>
-<p>En nuestro marco de estudio, la trayectoria <span class="math inline">\(X(t)\)</span> representa la evolución del estado estructural ideal (libre de ruido) del glifo a lo largo de un parámetro continuo de recorrido <span class="math inline">\(t \in [0, T]\)</span>.</p>
+<p>En nuestro planteamiento, la trayectoria <span class="math inline">\(X(t)\)</span> describe la evolución del estado estructural ideal (exento de ruido) del glifo a lo largo de un parámetro continuo de recorrido <span class="math inline">\(t \in [0, T]\)</span>.</p>
 </section>
 </section>
-<section id="cadenas-de-markov-a-tiempo-continuo-ctmc" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="cadenas-de-markov-a-tiempo-continuo-ctmc"><span class="header-section-number">5.2</span> Cadenas de Markov a Tiempo Continuo (CTMC)</h2>
-<p>La transición desde un proceso estocástico general hacia una Cadena de Markov a Tiempo Continuo (CTMC) se establece imponiendo una restricción estructural sobre la dependencia temporal del sistema <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>.</p>
-<section id="la-propiedad-de-amnesia-markoviana" class="level3" data-number="5.2.1">
-<h3 data-number="5.2.1" class="anchored" data-anchor-id="la-propiedad-de-amnesia-markoviana"><span class="header-section-number">5.2.1</span> La propiedad de amnesia (Markoviana)</h3>
-<p>La propiedad markoviana establece que, condicionado al estado presente del sistema, su evolución futura es estocásticamente independiente de toda su historia pasada.</p>
+<section id="cadenas-de-markov-a-tiempo-continuo-ctmc" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="cadenas-de-markov-a-tiempo-continuo-ctmc"><span class="header-section-number">4.2</span> Cadenas de Markov a Tiempo Continuo (CTMC)</h2>
+<p>La especialización desde un proceso estocástico general hacia una Cadena de Markov a Tiempo Continuo (CTMC) se obtiene imponiendo una restricción de independencia condicional sobre la estructura de dependencia temporal del sistema <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>.</p>
+<section id="la-propiedad-de-amnesia-markoviana" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="la-propiedad-de-amnesia-markoviana"><span class="header-section-number">4.2.1</span> La propiedad de amnesia (Markoviana)</h3>
+<p>La propiedad markoviana postula que, condicionado al estado presente del proceso, la distribución de su evolución futura es independiente de toda la información histórica previa.</p>
 <div id="def-propiedad-markov" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.5 (Propiedad de Markov en tiempo continuo)</strong></span> Un proceso estocástico adaptado <span class="math inline">\(X = \{X(t)\}_{t \ge 0}\)</span> con espacio de estados discreto <span class="math inline">\(S\)</span> sobre <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{F}, \mathbb{P})\)</span> es una <strong>Cadena de Markov a Tiempo Continuo (CTMC)</strong> si para cualquier colección finita de instantes</p>
-<p><span class="math display">\[
-0 \le t_1 &lt; t_2 &lt; \dots &lt; t_n &lt; s &lt; t
-\]</span></p>
-<p>y cualquier elección de estados <span class="math inline">\(i_1, i_2, \dots, i_n, i, j \in S\)</span> con <span class="math inline">\(\mathbb{P}(X(t_1)=i_1, \dots, X(t_n)=i_n, X(s)=i) &gt; 0\)</span>, se cumple:</p>
+<p><span class="theorem-title"><strong>Definición 4.5 (Propiedad de Markov en tiempo continuo)</strong></span> Un proceso estocástico adaptado <span class="math inline">\(X = \{X(t)\}_{t \ge 0}\)</span> con espacio de estados finito <span class="math inline">\(S\)</span> sobre <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{F}, \mathbb{P})\)</span> es una <strong>Cadena de Markov a Tiempo Continuo (CTMC)</strong> respecto a <span class="math inline">\(\mathbb{F}\)</span> si para cualesquiera <span class="math inline">\(0 \le s \le t\)</span> y todo <span class="math inline">\(j \in S\)</span> se cumple:</p>
+<p><span id="eq-propiedad-markov-sigma"><span class="math display">\[
+\mathbb{P}\bigl(X(t) = j \mid \mathcal{F}_s\bigr)
+=
+\mathbb{P}\bigl(X(t) = j \mid \sigma(X(s))\bigr)
+\qquad \text{casi seguramente (c.s.),}
+\tag{4.1}\]</span></span></p>
+<p>donde <span class="math inline">\(\mathbb{P}(A \mid \mathcal{G}) := \mathbb{E}[\mathbf{1}_A \mid \mathcal{G}]\)</span> denota la esperanza condicional de la función indicadora <span class="math inline">\(\mathbf{1}_A\)</span> respecto a la sub-<span class="math inline">\(\sigma\)</span>-álgebra <span class="math inline">\(\mathcal{G} \subseteq \mathcal{F}\)</span>.</p>
+<p>En particular, para toda colección finita de instantes <span class="math inline">\(0 \le t_1 &lt; t_2 &lt; \dots &lt; t_n &lt; s &lt; t\)</span> y cualesquiera estados <span class="math inline">\(i_1, i_2, \dots, i_n, i, j \in S\)</span> tales que <span class="math inline">\(\mathbb{P}(X(t_1)=i_1, \dots, X(t_n)=i_n, X(s)=i) &gt; 0\)</span>, se satisface la caracterización finito-dimensional:</p>
 <p><span id="eq-propiedad-markov"><span class="math display">\[
 \mathbb{P}\bigl(X(t) = j \mid X(t_1) = i_1, \dots, X(t_n) = i_n, X(s) = i\bigr)
 =
 \mathbb{P}\bigl(X(t) = j \mid X(s) = i\bigr).
-\tag{5.1}\]</span></span></p>
-<p>De manera equivalente y más compacta en términos de probabilidad condicional respecto a la filtración <span class="math inline">\(\mathbb{F}\)</span>:</p>
-<p><span class="math display">\[
-\mathbb{P}(X(t) = j \mid \mathcal{F}_s)
-=
-\mathbb{P}(X(t) = j \mid X(s))
-\quad \text{casi seguramente (c.s.),}
-\]</span></p>
-<p>para todo <span class="math inline">\(0 \le s \le t\)</span> y todo <span class="math inline">\(j \in S\)</span>.</p>
+\tag{4.2}\]</span></span></p>
 </div>
 <div id="def-probabilidad-transicion-homogeneidad" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.6 (Probabilidades de transición y homogeneidad temporal)</strong></span> Para cualesquiera <span class="math inline">\(0 \le s \le t\)</span> e <span class="math inline">\(i, j \in S\)</span>, definimos la <strong>probabilidad de transición</strong> del estado <span class="math inline">\(i\)</span> al estado <span class="math inline">\(j\)</span> en el intervalo <span class="math inline">\([s, t]\)</span> como:</p>
+<p><span class="theorem-title"><strong>Definición 4.6 (Probabilidades de transición y homogeneidad temporal)</strong></span> Para cualesquiera <span class="math inline">\(0 \le s \le t\)</span> e <span class="math inline">\(i, j \in S\)</span> con <span class="math inline">\(\mathbb{P}(X(s) = i) &gt; 0\)</span>, se define la <strong>probabilidad de transición</strong> del estado <span class="math inline">\(i\)</span> al estado <span class="math inline">\(j\)</span> sobre el intervalo <span class="math inline">\([s, t]\)</span> como:</p>
 <p><span class="math display">\[
-p_{ij}(s, t) = \mathbb{P}\bigl(X(t) = j \mid X(s) = i\bigr).
+p_{ij}(s, t) := \mathbb{P}\bigl(X(t) = j \mid X(s) = i\bigr).
 \]</span></p>
-<p>Se dice que la CTMC es <strong>homogénea</strong> si <span class="math inline">\(p_{ij}(s, t)\)</span> depende únicamente de la longitud <span class="math inline">\(\tau = t - s\)</span> del intervalo y no del instante inicial <span class="math inline">\(s\)</span>. En tal caso, denotamos:</p>
+<p>La CTMC se denomina <strong>homogénea en el tiempo</strong> si <span class="math inline">\(p_{ij}(s, t)\)</span> depende únicamente de la longitud <span class="math inline">\(\tau = t - s\)</span> del intervalo y no del instante inicial <span class="math inline">\(s\)</span>. En tal caso, existe una familia de funciones <span class="math inline">\(\{p_{ij}(\tau)\}_{\tau \ge 0}\)</span> tal que</p>
 <p><span class="math display">\[
-p_{ij}(\tau) = \mathbb{P}\bigl(X(s + \tau) = j \mid X(s) = i\bigr) \qquad \forall\, s \ge 0,\; \tau \ge 0.
+p_{ij}(\tau) = \mathbb{P}\bigl(X(s + \tau) = j \mid X(s) = i\bigr) \qquad \forall\, s \ge 0,\; \tau \ge 0,\; i, j \in S
 \]</span></p>
-<p>Agrupando estas probabilidades para todos los pares <span class="math inline">\((i, j) \in S \times S\)</span>, obtenemos la <strong>matriz de transición</strong> <span class="math inline">\(P(\tau) = [p_{ij}(\tau)]_{i,j \in S}\)</span>, la cual es una matriz estocástica para todo <span class="math inline">\(\tau \ge 0\)</span>; es decir:</p>
+<p>siempre que <span class="math inline">\(\mathbb{P}(X(s) = i) &gt; 0\)</span>. Agrupando estas entradas se obtiene la <strong>matriz de transición</strong> <span class="math inline">\(P(\tau) = [p_{ij}(\tau)]_{i,j \in S} \in \mathbb{R}^{N \times N}\)</span>, la cual es una matriz estocástica por filas para todo <span class="math inline">\(\tau \ge 0\)</span>; es decir:</p>
 <p><span class="math display">\[
 p_{ij}(\tau) \ge 0 \quad \forall\, i, j \in S \qquad \text{y} \qquad \sum_{j \in S} p_{ij}(\tau) = 1 \quad \forall\, i \in S.
 \]</span></p>
-</div>
-</section>
-<section id="matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov" class="level3" data-number="5.2.2">
-<h3 data-number="5.2.2" class="anchored" data-anchor-id="matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov"><span class="header-section-number">5.2.2</span> Matriz Generadora Infinitesimal <span class="math inline">\(Q\)</span> y Ecuaciones de Kolmogorov</h3>
-<p>Para caracterizar la dinámica local de una CTMC homogénea en intervalos infinitesimalmente pequeños <span class="math inline">\(h \to 0^+\)</span>, se introduce el concepto de matriz generadora <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>. Suponemos que la familia <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> es <em>estándar</em>, es decir, <span class="math inline">\(\lim_{t \to 0^+} P(t) = I\)</span>, donde <span class="math inline">\(I\)</span> denota la matriz identidad de orden <span class="math inline">\(N\)</span>.</p>
-<div id="def-matriz-generadora" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.7 (Matriz generadora infinitesimal (<span class="math inline">\(Q\)</span>))</strong></span> Asumiendo que las funciones <span class="math inline">\(t \mapsto p_{ij}(t)\)</span> son diferenciables por la derecha en <span class="math inline">\(t = 0\)</span>, definimos la <strong>tasa instantánea de transición</strong> <span class="math inline">\(q_{ij}\)</span> del estado <span class="math inline">\(i\)</span> al estado <span class="math inline">\(j\)</span> (para <span class="math inline">\(i \neq j\)</span>) como:</p>
-<p><span id="eq-tasa-transicion"><span class="math display">\[
-q_{ij} = \lim_{h \to 0^+} \frac{p_{ij}(h)}{h} \ge 0.
-\tag{5.2}\]</span></span></p>
-<p>Para los elementos diagonales (<span class="math inline">\(i = j\)</span>), definimos la <strong>tasa de salida</strong> del estado <span class="math inline">\(i\)</span> como <span class="math inline">\(v_i = -q_{ii}\)</span>, dada por:</p>
-<p><span id="eq-tasa-salida"><span class="math display">\[
-q_{ii} = \lim_{h \to 0^+} \frac{p_{ii}(h) - 1}{h} = \lim_{h \to 0^+} \frac{-\sum_{j \neq i} p_{ij}(h)}{h} = -\sum_{j \neq i} q_{ij} \le 0.
-\tag{5.3}\]</span></span></p>
-<p>La matriz <span class="math inline">\(Q = [q_{ij}]_{i,j \in S}\)</span> de dimensión <span class="math inline">\(N \times N\)</span> recibe el nombre de <strong>matriz generadora infinitesimal</strong> (o matriz <span class="math inline">\(Q\)</span>) de la cadena, y satisface la propiedad conservativa de suma nula por filas:</p>
+<p>Además, se dice que la familia <span class="math inline">\(\{P(\tau)\}_{\tau \ge 0}\)</span> es <strong>estándar</strong> si satisface la condición de continuidad por la derecha en el origen:</p>
 <p><span class="math display">\[
-\sum_{j \in S} q_{ij} = 0 \qquad \forall\, i \in S.
+\lim_{\tau \to 0^+} P(\tau) = I,
 \]</span></p>
+<p>donde <span class="math inline">\(I \in \mathbb{R}^{N \times N}\)</span> denota la matriz identidad de orden <span class="math inline">\(N\)</span>.</p>
 </div>
-<p>A partir de la matriz <span class="math inline">\(Q\)</span> y de la propiedad de Markov, es posible derivar un sistema acoplado de ecuaciones diferenciales ordinarias que gobierna la evolución de <span class="math inline">\(P(t)\)</span> para todo <span class="math inline">\(t \ge 0\)</span>.</p>
 </section>
-<div id="imp-ecuaciones-kolmogorov">
-<section id="ecuaciones-diferenciales-de-kolmogorov" class="level3" data-number="5.2.3">
-<h3 data-number="5.2.3" class="anchored" data-anchor-id="ecuaciones-diferenciales-de-kolmogorov"><span class="header-section-number">5.2.3</span> Ecuaciones diferenciales de Kolmogorov</h3>
-<p>Bajo condiciones de regularidad (satisfechas automáticamente cuando el espacio de estados <span class="math inline">\(S\)</span> es finito), la familia de matrices de transición <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> es diferenciable para todo <span class="math inline">\(t &gt; 0\)</span> y constituye la solución única a los dos sistemas siguientes <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>:</p>
-<ol type="1">
-<li><p><strong>Ecuaciones progresivas de Kolmogorov (<em>Forward</em>):</strong> <span id="eq-kolmogorov-forward"><span class="math display">\[
-\frac{d}{dt} P(t) = P(t)Q, \qquad \text{o componente a componente,} \qquad p'_{ij}(t) = \sum_{k \in S} p_{ik}(t) q_{kj}.
-\tag{5.4}\]</span></span></p></li>
-<li><p><strong>Ecuaciones regresivas de Kolmogorov (<em>Backward</em>):</strong> <span id="eq-kolmogorov-backward"><span class="math display">\[
-\frac{d}{dt} P(t) = Q P(t), \qquad \text{o componente a componente,} \qquad p'_{ij}(t) = \sum_{k \in S} q_{ik} p_{kj}(t).
-\tag{5.5}\]</span></span></p></li>
-</ol>
-<p>Ambas ecuaciones están sujetas a la condición inicial <span class="math inline">\(P(0) = I\)</span>.</p>
-</section>
-</div>
-<section id="la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores" class="level3" data-number="5.2.4">
-<h3 data-number="5.2.4" class="anchored" data-anchor-id="la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores"><span class="header-section-number">5.2.4</span> La matriz exponencial <span class="math inline">\(P(t) = e^{Qt}\)</span> como semigrupo de operadores</h3>
-<p>La relación fundamental entre las probabilidades de transición en distintos horizontes temporales viene dada por las ecuaciones de Chapman-Kolmogorov.</p>
+<section id="semigrupo-de-transición-y-ecuaciones-de-chapman-kolmogorov" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="semigrupo-de-transición-y-ecuaciones-de-chapman-kolmogorov"><span class="header-section-number">4.2.2</span> Semigrupo de transición y Ecuaciones de Chapman-Kolmogorov</h3>
+<p>La evolución global de una CTMC homogénea sobre intervalos concatenados queda gobernada por la estructura algebraica de semigrupo dada por las ecuaciones de Chapman-Kolmogorov <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>.</p>
 </section>
 <div id="imp-chapman-kolmogorov">
-<section id="ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo" class="level3 unnumbered unlisted">
-<h3 class="unnumbered unlisted anchored" data-anchor-id="ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo">Ecuaciones de Chapman-Kolmogorov y propiedad de semigrupo</h3>
-<p>Para cualesquiera tiempos <span class="math inline">\(s, t \ge 0\)</span> e índices <span class="math inline">\(i, j \in S\)</span>, condicionando respecto al estado intermedio <span class="math inline">\(X(t) = k\)</span> y aplicando la propiedad de Markov (<a href="#eq-propiedad-markov" class="quarto-xref">Ecuación&nbsp;<span>5.1</span></a>), se obtiene:</p>
+<section id="ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo"><span class="header-section-number">4.2.3</span> Ecuaciones de Chapman-Kolmogorov y propiedad de semigrupo</h3>
+<p>Sea <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> la familia de matrices de transición de una CTMC homogénea sobre un espacio de estados finito <span class="math inline">\(S\)</span>. Entonces, para cualesquiera <span class="math inline">\(s, t \ge 0\)</span> e <span class="math inline">\(i, j \in S\)</span>, se cumple:</p>
 <p><span id="eq-chapman"><span class="math display">\[
 p_{ij}(t + s) = \sum_{k \in S} p_{ik}(t)\, p_{kj}(s).
-\tag{5.6}\]</span></span></p>
-<p>En forma matricial, esto expresa que la familia de operadores lineales <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> conforma un <strong>semigrupo de operadores estocásticos</strong> de un parámetro sobre <span class="math inline">\(\mathbb{R}^N\)</span>:</p>
+\tag{4.3}\]</span></span></p>
+<p>En notación matricial, la familia <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> constituye un <strong>semigrupo de operadores estocásticos</strong> de un parámetro sobre <span class="math inline">\(\mathbb{R}^N\)</span>:</p>
 <p><span class="math display">\[
-P(t + s) = P(t)P(s) \quad \forall\, s, t \ge 0, \qquad \text{con } P(0) = I.
+P(t + s) = P(t)P(s) \qquad \forall\, s, t \ge 0, \qquad \text{con } P(0) = I.
 \]</span></p>
 </section>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Sean <span class="math inline">\(s, t \ge 0\)</span> e <span class="math inline">\(i, j \in S\)</span> con <span class="math inline">\(\mathbb{P}(X(0) = i) &gt; 0\)</span>. Dado que los eventos <span class="math inline">\(\{X(t) = k\}_{k \in S}\)</span> forman una partición medible del espacio muestral <span class="math inline">\(\Omega\)</span>, la ley de la probabilidad total condicionada al evento <span class="math inline">\(\{X(0) = i\}\)</span> arroja:</p>
+<p><span class="math display">\[
+\begin{aligned}
+p_{ij}(t + s) &amp;= \mathbb{P}\bigl(X(t + s) = j \mid X(0) = i\bigr) \\
+&amp;= \sum_{k \in S} \mathbb{P}\bigl(X(t + s) = j,\; X(t) = k \mid X(0) = i\bigr).
+\end{aligned}
+\]</span></p>
+<p>Restringiendo la suma al subconjunto <span class="math inline">\(S_0 = \{k \in S : \mathbb{P}(X(t) = k, X(0) = i) &gt; 0\}\)</span> (ya que los términos fuera de <span class="math inline">\(S_0\)</span> son nulos) y aplicando la definición de probabilidad condicional, resulta:</p>
+<p><span class="math display">\[
+p_{ij}(t + s) = \sum_{k \in S_0} \mathbb{P}\bigl(X(t + s) = j \mid X(t) = k,\, X(0) = i\bigr)\, \mathbb{P}\bigl(X(t) = k \mid X(0) = i\bigr).
+\]</span></p>
+<p>Por la propiedad de Markov en la <a href="#eq-propiedad-markov" class="quarto-xref">Ecuación&nbsp;<span>4.2</span></a>, <span class="math inline">\(\mathbb{P}(X(t + s) = j \mid X(t) = k,\, X(0) = i) = \mathbb{P}(X(t + s) = j \mid X(t) = k)\)</span>. Invocando finalmente la homogeneidad temporal de la cadena, <span class="math inline">\(\mathbb{P}(X(t + s) = j \mid X(t) = k) = p_{kj}(s)\)</span> y <span class="math inline">\(\mathbb{P}(X(t) = k \mid X(0) = i) = p_{ik}(t)\)</span>. Como <span class="math inline">\(p_{ik}(t) = 0\)</span> para todo <span class="math inline">\(k \notin S_0\)</span>, la suma se extiende a todo <span class="math inline">\(S\)</span>:</p>
+<p><span class="math display">\[
+p_{ij}(t + s) = \sum_{k \in S} p_{ik}(t)\, p_{kj}(s),
+\]</span></p>
+<p>que corresponde exactamente a la entrada <span class="math inline">\((i, j)\)</span> del producto matricial <span class="math inline">\(P(t)P(s)\)</span>. La condición <span class="math inline">\(P(0) = I\)</span> es inmediata pues <span class="math inline">\(p_{ij}(0) = \mathbb{P}(X(0) = j \mid X(0) = i) = \delta_{ij}\)</span>.</p>
 </div>
 <div id="fig-chapman" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -639,231 +627,539 @@ P(t + s) = P(t)P(s) \quad \forall\, s, t \ge 0, \qquad \text{con } P(0) = I.
 <img src="Imagenes_tesis/chapman-k.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="550">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chapman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.1: La probabilidad de transición <span class="math inline">\(p_{ij}(t+s)\)</span> se obtiene sumando las contribuciones de todos los posibles estados intermedios <span class="math inline">\(k\)</span>.
+Figura&nbsp;4.1: La probabilidad de transición <span class="math inline">\(p_{ij}(t+s)\)</span> se obtiene sumando las contribuciones de todos los posibles estados intermedios <span class="math inline">\(k\)</span>.
 </figcaption>
 </figure>
 </div>
-<p>Al resolver las ecuaciones diferenciales de Kolmogorov (<a href="#eq-kolmogorov-forward" class="quarto-xref">Ecuación&nbsp;<span>5.4</span></a> y <a href="#eq-kolmogorov-backward" class="quarto-xref">Ecuación&nbsp;<span>5.5</span></a>) sobre el espacio de matrices finitas <span class="math inline">\(\mathbb{R}^{N \times N}\)</span>, la solución explícita única viene dada por la <strong>exponencial matricial</strong> <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>:</p>
+<p>La propiedad de semigrupo junto con la condición de estándar garantizan la continuidad uniforme de toda la familia de transición sobre <span class="math inline">\(\mathbb{R}_{\ge 0}\)</span>, hecho indispensable para justificar su diferenciabilidad bilateral.</p>
+<div id="prp-continuidad-semigrupo" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.1 (Continuidad uniforme del semigrupo de transición)</strong></span> Sea <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> un semigrupo estándar de matrices estocásticas sobre un espacio de estados finito <span class="math inline">\(S\)</span>. Dotando a <span class="math inline">\(\mathbb{R}^{N \times N}\)</span> de la norma matricial inducida por la norma <span class="math inline">\(\ell_\infty\)</span>,</p>
+<p><span class="math display">\[
+\|M\|_\infty := \max_{i \in S} \sum_{j \in S} |m_{ij}|,
+\]</span></p>
+<p>la aplicación <span class="math inline">\(t \mapsto P(t)\)</span> es uniformemente continua en <span class="math inline">\([0, \infty)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Obsérvese primero que la norma <span class="math inline">\(\|\cdot\|_\infty\)</span> es submultiplicativa (<span class="math inline">\(\|AB\|_\infty \le \|A\|_\infty \|B\|_\infty\)</span>) y que toda matriz estocástica <span class="math inline">\(P\)</span> satisface <span class="math inline">\(\|P\|_\infty = \max_{i \in S} \sum_{j \in S} p_{ij} = 1\)</span>. Además, para todo <span class="math inline">\(h &gt; 0\)</span>:</p>
+<p><span class="math display">\[
+\|P(h) - I\|_\infty = \max_{i \in S} \left( |p_{ii}(h) - 1| + \sum_{j \neq i} p_{ij}(h) \right) = 2 \max_{i \in S} \bigl(1 - p_{ii}(h)\bigr).
+\]</span></p>
+<p>Como <span class="math inline">\(S\)</span> es finito y <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> es estándar, <span class="math inline">\(\lim_{h \to 0^+} p_{ii}(h) = 1\)</span> para cada <span class="math inline">\(i \in S\)</span>, lo cual implica <span class="math inline">\(\lim_{h \to 0^+} \|P(h) - I\|_\infty = 0\)</span>. Ahora bien, para cualesquiera <span class="math inline">\(s, t \ge 0\)</span> con <span class="math inline">\(s \le t\)</span>, sea <span class="math inline">\(h = t - s \ge 0\)</span>. Por la <a href="#eq-chapman" class="quarto-xref">Ecuación&nbsp;<span>4.3</span></a> y la submultiplicatividad de la norma:</p>
+<p><span class="math display">\[
+\|P(t) - P(s)\|_\infty = \|P(s + h) - P(s)\|_\infty = \bigl\|P(s)\bigl(P(h) - I\bigr)\bigr\|_\infty \le \|P(s)\|_\infty \|P(h) - I\|_\infty = \|P(h) - I\|_\infty.
+\]</span></p>
+<p>Dado que la cota superior depende únicamente de <span class="math inline">\(h = |t - s|\)</span> y converge a <span class="math inline">\(0\)</span> cuando <span class="math inline">\(h \to 0^+\)</span>, la aplicación <span class="math inline">\(t \mapsto P(t)\)</span> es uniformemente continua sobre <span class="math inline">\([0, \infty)\)</span>.</p>
+</div>
+<section id="matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="matriz-generadora-infinitesimal-q-y-ecuaciones-de-kolmogorov"><span class="header-section-number">4.2.4</span> Matriz Generadora Infinitesimal <span class="math inline">\(Q\)</span> y Ecuaciones de Kolmogorov</h3>
+<p>Para caracterizar la dinámica local de una CTMC homogénea estándar en horizontes infinitesimalmente pequeños <span class="math inline">\(h \to 0^+\)</span>, se introduce la matriz generadora infinitesimal <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>.</p>
+<div id="def-matriz-generadora" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 4.7 (Matriz generadora infinitesimal (<span class="math inline">\(Q\)</span>))</strong></span> Asumiendo que la familia estándar <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> es diferenciable por la derecha en <span class="math inline">\(t = 0\)</span>, se define la <strong>tasa instantánea de transición</strong> <span class="math inline">\(q_{ij}\)</span> del estado <span class="math inline">\(i\)</span> al estado <span class="math inline">\(j\)</span> (para <span class="math inline">\(i \neq j\)</span>) como:</p>
+<p><span id="eq-tasa-transicion"><span class="math display">\[
+q_{ij} := \lim_{h \to 0^+} \frac{p_{ij}(h)}{h} \ge 0.
+\tag{4.4}\]</span></span></p>
+<p>Para los elementos diagonales (<span class="math inline">\(i = j\)</span>), se define la <strong>tasa de salida</strong> del estado <span class="math inline">\(i\)</span> como <span class="math inline">\(v_i := -q_{ii}\)</span>, donde:</p>
+<p><span id="eq-tasa-salida"><span class="math display">\[
+q_{ii} := \lim_{h \to 0^+} \frac{p_{ii}(h) - 1}{h} = \lim_{h \to 0^+} \frac{-\sum_{j \neq i} p_{ij}(h)}{h} = -\sum_{j \neq i} q_{ij} \le 0.
+\tag{4.5}\]</span></span></p>
+<p>La matriz <span class="math inline">\(Q = [q_{ij}]_{i,j \in S} \in \mathbb{R}^{N \times N}\)</span> recibe el nombre de <strong>matriz generadora infinitesimal</strong> (o matriz <span class="math inline">\(Q\)</span>) de la cadena, y satisface las dos condiciones estructurales de una matriz <span class="math inline">\(Q\)</span> conservativa:</p>
+<p><span class="math display">\[
+q_{ij} \ge 0 \quad (i \neq j) \qquad \text{y} \qquad \sum_{j \in S} q_{ij} = 0 \quad \forall\, i \in S \quad \bigl(\text{es decir, } Q\mathbf{1} = \mathbf{0}\bigr),
+\]</span></p>
+<p>donde <span class="math inline">\(\mathbf{1} = (1, \dots, 1)^\top \in \mathbb{R}^N\)</span>. Equivalentemente, en forma matricial, <span class="math inline">\(Q = P'(0^+) = \lim_{h \to 0^+} h^{-1}(P(h) - I)\)</span>.</p>
+</div>
+<p>Nótese que el intercambio del límite con la suma en la <a href="#eq-tasa-salida" class="quarto-xref">Ecuación&nbsp;<span>4.5</span></a> es legítimo debido a que el espacio de estados <span class="math inline">\(S\)</span> es finito. A partir de <span class="math inline">\(Q\)</span> y de la estructura de semigrupo se deriva el sistema de ecuaciones diferenciales ordinarias que rige <span class="math inline">\(P(t)\)</span> para todo <span class="math inline">\(t &gt; 0\)</span>.</p>
+</section>
+<div id="imp-ecuaciones-kolmogorov">
+<section id="ecuaciones-diferenciales-de-kolmogorov" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="ecuaciones-diferenciales-de-kolmogorov"><span class="header-section-number">4.2.5</span> Ecuaciones diferenciales de Kolmogorov</h3>
+<p>Sea <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> un semigrupo estándar de matrices de transición sobre un espacio de estados finito <span class="math inline">\(S\)</span>, diferenciable por la derecha en <span class="math inline">\(t = 0\)</span> con generador infinitesimal <span class="math inline">\(Q\)</span>. Entonces <span class="math inline">\(t \mapsto P(t)\)</span> es continuamente diferenciable en <span class="math inline">\((0, \infty)\)</span> (y diferenciable por la derecha en <span class="math inline">\(t = 0\)</span>) y satisface ambos sistemas diferenciales matriciales <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>:</p>
+<ol type="1">
+<li><p><strong>Ecuaciones progresivas de Kolmogorov (<em>Forward</em>):</strong> <span id="eq-kolmogorov-forward"><span class="math display">\[
+\frac{d}{dt} P(t) = P(t)Q, \qquad \text{o componente a componente,} \qquad p'_{ij}(t) = \sum_{k \in S} p_{ik}(t)\, q_{kj}.
+\tag{4.6}\]</span></span></p></li>
+<li><p><strong>Ecuaciones regresivas de Kolmogorov (<em>Backward</em>):</strong> <span id="eq-kolmogorov-backward"><span class="math display">\[
+\frac{d}{dt} P(t) = Q P(t), \qquad \text{o componente a componente,} \qquad p'_{ij}(t) = \sum_{k \in S} q_{ik}\, p_{kj}(t).
+\tag{4.7}\]</span></span></p></li>
+</ol>
+<p>Ambos problemas de valor inicial quedan sujetos a la condición <span class="math inline">\(P(0) = I\)</span>.</p>
+</section>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Sea <span class="math inline">\(t &gt; 0\)</span>. Para demostrar la diferenciabilidad bilateral y obtener la <a href="#eq-kolmogorov-forward" class="quarto-xref">Ecuación&nbsp;<span>4.6</span></a>, se calculan por separado los cocientes incrementales por la derecha y por la izquierda empleando la propiedad de semigrupo de la <a href="#eq-chapman" class="quarto-xref">Ecuación&nbsp;<span>4.3</span></a>.</p>
+<p>Para <span class="math inline">\(h &gt; 0\)</span>:</p>
+<p><span class="math display">\[
+\frac{P(t + h) - P(t)}{h} = P(t)\,\frac{P(h) - I}{h}.
+\]</span></p>
+<p>Tomando el límite cuando <span class="math inline">\(h \to 0^+\)</span> y usando la continuidad del producto matricial en <span class="math inline">\(\mathbb{R}^{N \times N}\)</span> junto con la <a href="#def-matriz-generadora" class="quarto-xref">Definición&nbsp;<span>4.7</span></a>, se obtiene la derivada lateral derecha:</p>
+<p><span class="math display">\[
+\lim_{h \to 0^+} \frac{P(t + h) - P(t)}{h} = P(t) \lim_{h \to 0^+} \frac{P(h) - I}{h} = P(t)Q.
+\]</span></p>
+<p>Análogamente, para <span class="math inline">\(0 &lt; h &lt; t\)</span>, la <a href="#eq-chapman" class="quarto-xref">Ecuación&nbsp;<span>4.3</span></a> permite factorizar <span class="math inline">\(P(t) = P(t - h)P(h)\)</span>, de modo que:</p>
+<p><span class="math display">\[
+\frac{P(t) - P(t - h)}{h} = P(t - h)\,\frac{P(h) - I}{h}.
+\]</span></p>
+<p>Por la <a href="#prp-continuidad-semigrupo" class="quarto-xref">Proposición&nbsp;<span>4.1</span></a>, <span class="math inline">\(\lim_{h \to 0^+} P(t - h) = P(t)\)</span>. Como ambos factores poseen límite finito cuando <span class="math inline">\(h \to 0^+\)</span>, la derivada lateral izquierda existe y coincide con la derecha:</p>
+<p><span class="math display">\[
+\lim_{h \to 0^+} \frac{P(t) - P(t - h)}{h} = \left(\lim_{h \to 0^+} P(t - h)\right) \left(\lim_{h \to 0^+} \frac{P(h) - I}{h}\right) = P(t)Q.
+\]</span></p>
+<p>En consecuencia, <span class="math inline">\(P'(t) = P(t)Q\)</span> para todo <span class="math inline">\(t &gt; 0\)</span> (y <span class="math inline">\(P'(0^+) = P(0)Q = Q\)</span>). La continuidad de <span class="math inline">\(t \mapsto P'(t)\)</span> sigue inmediatamente de la continuidad de <span class="math inline">\(t \mapsto P(t)\)</span>.</p>
+<p>La demostración de la <a href="#eq-kolmogorov-backward" class="quarto-xref">Ecuación&nbsp;<span>4.7</span></a> es completamente simétrica utilizando las factorizaciones <span class="math inline">\(P(t + h) - P(t) = (P(h) - I)P(t)\)</span> para <span class="math inline">\(h &gt; 0\)</span> y <span class="math inline">\(P(t) - P(t - h) = (P(h) - I)P(t - h)\)</span> para <span class="math inline">\(0 &lt; h &lt; t\)</span>, obteniéndose <span class="math inline">\(P'(t) = QP(t)\)</span> en ambos límites laterales.</p>
+</div>
+<section id="la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores" class="level3" data-number="4.2.6">
+<h3 data-number="4.2.6" class="anchored" data-anchor-id="la-matriz-exponencial-pt-eqt-como-semigrupo-de-operadores"><span class="header-section-number">4.2.6</span> La matriz exponencial <span class="math inline">\(P(t) = e^{Qt}\)</span> como semigrupo de operadores</h3>
+<p>Sobre el álgebra de Banach finita <span class="math inline">\((\mathbb{R}^{N \times N}, \|\cdot\|_\infty)\)</span>, las ecuaciones diferenciales de Kolmogorov admiten una solución explícita única dada por la <strong>exponencial matricial</strong> <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span>.</p>
+<div id="thm-exponencial-matricial" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 4.1 (Representación exponencial y conservación de la estocasticidad)</strong></span> Sea <span class="math inline">\(Q \in \mathbb{R}^{N \times N}\)</span> una matriz generadora infinitesimal conservativa (es decir, <span class="math inline">\(q_{ij} \ge 0\)</span> para <span class="math inline">\(i \neq j\)</span> y <span class="math inline">\(Q\mathbf{1} = \mathbf{0}\)</span>). Defínase la serie de potencias matricial:</p>
 <p><span id="eq-exponencial-matricial"><span class="math display">\[
-P(t) = e^{Qt} := \sum_{n=0}^{\infty} \frac{(Qt)^n}{n!} = I + Qt + \frac{Q^2 t^2}{2!} + \frac{Q^3 t^3}{3!} + \cdots
-\tag{5.7}\]</span></span></p>
-<p>La serie de potencias (<a href="#eq-exponencial-matricial" class="quarto-xref">Ecuación&nbsp;<span>5.7</span></a>) converge absolutamente para todo <span class="math inline">\(t \in \mathbb{R}\)</span> y garantiza tanto la propiedad de semigrupo <span class="math inline">\(e^{Q(t+s)} = e^{Qt}e^{Qs}\)</span> como la conservación de la estocasticidad de <span class="math inline">\(P(t)\)</span> para todo <span class="math inline">\(t \ge 0\)</span>.</p>
-<section id="discretización-espacial-hacia-la-cadena-embebida" class="level4" data-number="5.2.4.1">
-<h4 data-number="5.2.4.1" class="anchored" data-anchor-id="discretización-espacial-hacia-la-cadena-embebida"><span class="header-section-number">5.2.4.1</span> Discretización espacial hacia la cadena embebida</h4>
-<p>En el análisis computacional de imágenes de glifos náhuatl, el dominio espacial se muestrea mediante una ventana deslizante vertical a pasos constantes <span class="math inline">\(\Delta t = 1\)</span> (correspondientes al <em>stride</em> horizontal). Evaluando el semigrupo <span class="math inline">\(P(t)\)</span> en los instantes discretos <span class="math inline">\(t_k = k\Delta t\)</span> (<span class="math inline">\(k = 1, 2, \dots, T\)</span>), se induce una Cadena de Markov a Tiempo Discreto <span class="math inline">\(\{X_k\}_{k=1}^T\)</span> cuya matriz de transición de un paso es invariante:</p>
+e^{Qt} := \sum_{n=0}^{\infty} \frac{(Qt)^n}{n!} = I + Qt + \frac{Q^2 t^2}{2!} + \frac{Q^3 t^3}{3!} + \cdots \qquad (t \in \mathbb{R}).
+\tag{4.8}\]</span></span></p>
+<p>Entonces se verifican las siguientes propiedades:</p>
+<ol type="1">
+<li>La serie en la <a href="#eq-exponencial-matricial" class="quarto-xref">Ecuación&nbsp;<span>4.8</span></a> converge absolutamente en norma <span class="math inline">\(\|\cdot\|_\infty\)</span> para todo <span class="math inline">\(t \in \mathbb{R}\)</span> y uniformemente sobre subconjuntos compactos de <span class="math inline">\(\mathbb{R}\)</span>.</li>
+<li><span class="math inline">\(P(t) = e^{Qt}\)</span> es la <strong>única</strong> solución del problema de valor inicial <span class="math inline">\(P'(t) = P(t)Q\)</span> (equivalentemente, <span class="math inline">\(P'(t) = QP(t)\)</span>) con <span class="math inline">\(P(0) = I\)</span>.</li>
+<li>La familia <span class="math inline">\(\{e^{Qt}\}_{t \ge 0}\)</span> satisface la propiedad de semigrupo <span class="math inline">\(e^{Q(t+s)} = e^{Qt}e^{Qs}\)</span> para cualesquiera <span class="math inline">\(s, t \in \mathbb{R}\)</span>.</li>
+<li>Para todo <span class="math inline">\(t \ge 0\)</span>, la matriz <span class="math inline">\(P(t) = e^{Qt}\)</span> es estocástica por filas.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Se establece cada afirmación en orden:</p>
+<ol type="1">
+<li><p><strong>Convergencia absoluta y uniforme:</strong> Por submultiplicatividad de la norma, <span class="math inline">\(\|(Qt)^n / n!\|_\infty \le (\|Q\|_\infty |t|)^n / n!\)</span>. Dado que la serie numérica <span class="math inline">\(\sum_{n=0}^{\infty} (\|Q\|_\infty R)^n / n! = \exp(\|Q\|_\infty R) &lt; \infty\)</span> converge para todo <span class="math inline">\(R &gt; 0\)</span>, el criterio <span class="math inline">\(M\)</span> de Weierstrass en el espacio completo <span class="math inline">\((\mathbb{R}^{N \times N}, \|\cdot\|_\infty)\)</span> garantiza convergencia absoluta para todo <span class="math inline">\(t \in \mathbb{R}\)</span> y uniforme en todo intervalo compacto <span class="math inline">\([-R, R]\)</span>.</p></li>
+<li><p><strong>Existencia y unicidad:</strong> La convergencia uniforme en compactos de la serie de derivadas término a término permite diferenciar directamente la <a href="#eq-exponencial-matricial" class="quarto-xref">Ecuación&nbsp;<span>4.8</span></a>: <span class="math display">\[
+\frac{d}{dt} e^{Qt} = \sum_{n=1}^{\infty} \frac{n\, Q^n t^{n-1}}{n!} = Q \sum_{m=0}^{\infty} \frac{(Qt)^m}{m!} = Q e^{Qt} = e^{Qt} Q,
+\]</span> con <span class="math inline">\(e^{Q\cdot 0} = I\)</span>. Para la unicidad, supóngase que <span class="math inline">\(M : [0, \infty) \to \mathbb{R}^{N \times N}\)</span> es cualquier función diferenciable que satisface <span class="math inline">\(M'(t) = M(t)Q\)</span> y <span class="math inline">\(M(0) = I\)</span>. Considérese la función auxiliar <span class="math inline">\(F(t) := M(t)e^{-Qt}\)</span>. Por la regla del producto: <span class="math display">\[
+F'(t) = M'(t)e^{-Qt} + M(t)\bigl(-Q e^{-Qt}\bigr) = \bigl(M(t)Q - M(t)Q\bigr)e^{-Qt} = 0 \qquad \forall\, t \ge 0.
+\]</span> Por tanto, <span class="math inline">\(F(t)\)</span> es constante e igual a <span class="math inline">\(F(0) = M(0)e^{0} = I\)</span>. Multiplicando a la derecha por <span class="math inline">\(e^{Qt}\)</span> (y utilizando el inciso 3 con <span class="math inline">\(s = -t\)</span>, de modo que <span class="math inline">\(e^{-Qt}e^{Qt} = e^{0} = I\)</span>), se concluye <span class="math inline">\(M(t) = e^{Qt}\)</span>.</p></li>
+<li><p><strong>Propiedad de semigrupo:</strong> Como las matrices <span class="math inline">\(Qt\)</span> y <span class="math inline">\(Qs\)</span> conmutan y las series que definen <span class="math inline">\(e^{Qt}\)</span> y <span class="math inline">\(e^{Qs}\)</span> convergen absolutamente, el producto de Cauchy de ambas series converge absolutamente y produce: <span class="math display">\[
+e^{Qt} e^{Qs} = \sum_{n=0}^{\infty} \sum_{r=0}^{n} \frac{(Qt)^r}{r!} \frac{(Qs)^{n-r}}{(n-r)!} = \sum_{n=0}^{\infty} \frac{Q^n}{n!} \sum_{r=0}^{n} \binom{n}{r} t^r s^{n-r} = \sum_{n=0}^{\infty} \frac{\bigl(Q(t+s)\bigr)^n}{n!} = e^{Q(t+s)}.
+\]</span></p></li>
+<li><p><strong>Conservación de la estocasticidad para <span class="math inline">\(t \ge 0\)</span>:</strong></p>
+<ul>
+<li><em>Suma unitaria por filas:</em> Dado que <span class="math inline">\(Q\mathbf{1} = \mathbf{0}\)</span>, una inducción elemental muestra que <span class="math inline">\(Q^n\mathbf{1} = \mathbf{0}\)</span> para todo <span class="math inline">\(n \ge 1\)</span>. En consecuencia, por continuidad del producto matriz-vector: <span class="math display">\[
+e^{Qt}\mathbf{1} = I\mathbf{1} + \sum_{n=1}^{\infty} \frac{t^n}{n!} Q^n\mathbf{1} = \mathbf{1}.
+\]</span></li>
+<li><em>No negatividad de las entradas:</em> Defínase <span class="math inline">\(\lambda := \max_{i \in S} (-q_{ii}) \ge 0\)</span> y la matriz auxiliar de uniformización <span class="math inline">\(M := Q + \lambda I\)</span>. Por construcción, todas las entradas de <span class="math inline">\(M\)</span> son no negativas (<span class="math inline">\(m_{ij} = q_{ij} \ge 0\)</span> si <span class="math inline">\(i \neq j\)</span>, y <span class="math inline">\(m_{ii} = q_{ii} + \lambda \ge 0\)</span>). Dado que <span class="math inline">\(M\)</span> y <span class="math inline">\(-\lambda I\)</span> conmutan, la propiedad del inciso 3 implica: <span class="math display">\[
+e^{Qt} = e^{(M - \lambda I)t} = e^{-\lambda t I}\, e^{Mt} = e^{-\lambda t} \sum_{n=0}^{\infty} \frac{t^n}{n!} M^n.
+\]</span> Para todo <span class="math inline">\(t \ge 0\)</span>, se tiene <span class="math inline">\(e^{-\lambda t} &gt; 0\)</span>, <span class="math inline">\(t^n / n! \ge 0\)</span>, y todas las potencias <span class="math inline">\(M^n\)</span> tienen entradas no negativas. Luego <span class="math inline">\([e^{Qt}]_{ij} \ge 0\)</span> para todo <span class="math inline">\(i, j \in S\)</span>.</li>
+</ul></li>
+</ol>
+</div>
+<section id="discretización-espacial-hacia-la-cadena-embebida" class="level4" data-number="4.2.6.1">
+<h4 data-number="4.2.6.1" class="anchored" data-anchor-id="discretización-espacial-hacia-la-cadena-embebida"><span class="header-section-number">4.2.6.1</span> Discretización espacial hacia la cadena embebida</h4>
+<p>En el análisis computacional de imágenes de glifos del alfabeto náhuatl, el dominio espacial continuo se muestrea mediante una ventana deslizante vertical a desplazamientos constantes <span class="math inline">\(\Delta t &gt; 0\)</span> (en particular <span class="math inline">\(\Delta t = 1\)</span>, correspondiente al <em>stride</em> horizontal unitario). Evaluando la CTMC en la malla discreta <span class="math inline">\(t_k = (k - 1)\Delta t\)</span> para <span class="math inline">\(k = 1, 2, \dots, T\)</span>, se define el proceso muestreado <span class="math inline">\(X_k := X(t_k)\)</span>.</p>
+<p>Por la <a href="#eq-propiedad-markov" class="quarto-xref">Ecuación&nbsp;<span>4.2</span></a> y la homogeneidad temporal, para todo <span class="math inline">\(k \in \{1, \dots, T-1\}\)</span> y cualesquiera <span class="math inline">\(i_1, \dots, i_k, j \in S\)</span> con probabilidad conjunta positiva:</p>
+<p><span class="math display">\[
+\mathbb{P}(X_{k+1} = j \mid X_1 = i_1, \dots, X_k = i_k) = \mathbb{P}\bigl(X(t_k + \Delta t) = j \mid X(t_k) = i_k\bigr) = p_{i_k j}(\Delta t).
+\]</span></p>
+<p>Así, <span class="math inline">\(\{X_k\}_{k=1}^T\)</span> conforma una <strong>Cadena de Markov a Tiempo Discreto (DTMC)</strong> homogénea cuya matriz de transición de un paso viene determinada unívocamente por el semigrupo exponencial:</p>
 <p><span id="eq-discretizacion-cadena"><span class="math display">\[
-A = P(\Delta t) = e^{Q\Delta t} = [a_{ij}]_{i,j \in S}, \qquad \text{donde } a_{ij} = \mathbb{P}(X_{k+1} = j \mid X_k = i).
-\tag{5.8}\]</span></span></p>
-<p>Esta relación establece el puente formal entre la formulación continua basada en tasas infinitesimales <span class="math inline">\(Q\)</span> y su implementación algorítmica sobre secuencias discretas de longitud finita <span class="math inline">\(T\)</span>.</p>
+A := P(\Delta t) = e^{Q\Delta t} = [a_{ij}]_{i,j \in S}, \qquad \text{donde } a_{ij} = \mathbb{P}(X_{k+1} = j \mid X_k = i).
+\tag{4.9}\]</span></span></p>
+<p>Esta identidad establece el puente formal entre la formulación continua en términos de tasas infinitesimales <span class="math inline">\(Q\)</span> y su implementación algorítmica sobre secuencias discretas de longitud finita <span class="math inline">\(T\)</span>.</p>
 </section>
 </section>
-<section id="modelos-ocultos-de-markov-categóricos" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="modelos-ocultos-de-markov-categóricos"><span class="header-section-number">5.3</span> Modelos Ocultos de Markov Categóricos</h2>
-<p>En problemas reales de reconocimiento óptico de caracteres, el estado estructural verdadero del trazo no es accesible directamente; únicamente disponemos de mediciones discretas extraídas de imágenes sujetas a ruido, variaciones caligráficas y degradación documental. Para modelar esta incertidumbre de observación, se acopla la cadena de Markov latente con un proceso de emisión observable <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
-<section id="proceso-latente-vs.-proceso-de-observación-empírica" class="level3" data-number="5.3.1">
-<h3 data-number="5.3.1" class="anchored" data-anchor-id="proceso-latente-vs.-proceso-de-observación-empírica"><span class="header-section-number">5.3.1</span> Proceso latente vs.&nbsp;Proceso de observación empírica</h3>
-<p>La arquitectura de un Modelo Oculto de Markov (HMM) se fundamenta en un proceso estocástico bivariado <span class="math inline">\((X, Y)\)</span> definido sobre <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>:</p>
+</section>
+<section id="modelos-ocultos-de-markov-categóricos" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="modelos-ocultos-de-markov-categóricos"><span class="header-section-number">4.3</span> Modelos Ocultos de Markov Categóricos</h2>
+<p>En problemas reales de reconocimiento óptico de caracteres, el estado estructural verdadero del trazo no es accesible directamente; únicamente se observan mediciones discretas extraídas de imágenes afectadas por ruido de digitalización, variabilidad caligráfica y degradación documental. Para modelar esta incertidumbre observacional, se acopla la cadena de Markov latente con un proceso de emisión observable <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
+<section id="proceso-latente-vs.-proceso-de-observación-empírica" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="proceso-latente-vs.-proceso-de-observación-empírica"><span class="header-section-number">4.3.1</span> Proceso latente vs.&nbsp;Proceso de observación empírica</h3>
+<p>La arquitectura de un Modelo Oculto de Markov (HMM) se formaliza mediante un proceso estocástico bivariado <span class="math inline">\(\{(X_k, Y_k)\}_{k=1}^T\)</span> definido sobre <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> con valores en el espacio producto <span class="math inline">\((S \times O, \mathcal{P}(S) \otimes \mathcal{P}(O))\)</span>:</p>
 <ol type="1">
-<li><p><strong>Proceso latente e inobservable:</strong> Está constituido por la cadena de Markov <span class="math inline">\(X = \{X(t)\}_{t \ge 0}\)</span> (o su versión muestreada <span class="math inline">\(\{X_k\}_{k=1}^T\)</span>) sobre el espacio finito de estados ocultos <span class="math inline">\(S = \{1, \dots, N\}\)</span>, gobernada por una distribución inicial <span class="math inline">\(\pi = (\pi_1, \dots, \pi_N)\)</span> con <span class="math inline">\(\pi_i = \mathbb{P}(X_1 = i)\)</span> y por el generador <span class="math inline">\(Q\)</span> (o matriz discreta <span class="math inline">\(A = e^{Q\Delta t}\)</span>). Cada variable <span class="math inline">\(X_k\)</span> representa la fase morfológica latente del glifo en la <span class="math inline">\(k\)</span>-ésima ventana espacial.</p></li>
-<li><p><strong>Proceso de observación empírica:</strong> Sea <span class="math inline">\(O = \{v_1, v_2, \dots, v_M\}\)</span> un alfabeto finito de <span class="math inline">\(M\)</span> símbolos categóricos observables (en nuestra metodología, <span class="math inline">\(M = 256\)</span> categorías resultantes de cuantificar y codificar en 8 bits los descriptores geométricos de cada ventana). Se postula un proceso acoplado <span class="math inline">\(Y = \{Y_k\}_{k=1}^T\)</span>, donde cada variable aleatoria <span class="math inline">\(Y_k : \Omega \to O\)</span> representa el símbolo discreto registrado en la <span class="math inline">\(k\)</span>-ésima ventana.</p></li>
+<li><p><strong>Proceso latente e inobservable:</strong> Constituido por la cadena de Markov muestreada <span class="math inline">\(X = \{X_k\}_{k=1}^T\)</span> (subyacente a la CTMC <span class="math inline">\(\{X(t)\}_{t \ge 0}\)</span>) sobre el espacio finito de estados ocultos <span class="math inline">\(S = \{1, \dots, N\}\)</span>, determinada por una distribución inicial <span class="math inline">\(\pi = (\pi_1, \dots, \pi_N)^\top\)</span> en el símplice de probabilidad <span class="math inline">\(\Delta_{N-1} = \{u \in \mathbb{R}_{\ge 0}^N : \sum_{i=1}^N u_i = 1\}\)</span>, con <span class="math inline">\(\pi_i = \mathbb{P}(X_1 = i)\)</span>, y por la matriz de transición <span class="math inline">\(A = e^{Q\Delta t}\)</span> (o, más generalmente, por las matrices <span class="math inline">\(P(\Delta t_k) = e^{Q\Delta t_k}\)</span> ante pasos variables <span class="math inline">\(\Delta t_k = t_k - t_{k-1}\)</span>). Cada variable <span class="math inline">\(X_k\)</span> representa la fase morfológica latente del glifo en la <span class="math inline">\(k\)</span>-ésima ventana espacial.</p></li>
+<li><p><strong>Proceso de observación empírica:</strong> Sea <span class="math inline">\(O = \{v_1, v_2, \dots, v_M\}\)</span> un alfabeto finito de <span class="math inline">\(M\)</span> símbolos categóricos observables (en nuestra metodología, <span class="math inline">\(M = 256\)</span> categorías obtenidas al cuantificar y codificar en 8 bits los descriptores geométricos de cada ventana). Se postula un proceso acoplado <span class="math inline">\(Y = \{Y_k\}_{k=1}^T\)</span>, donde cada variable aleatoria <span class="math inline">\(Y_k : \Omega \to O\)</span> registra el símbolo discreto observado en la <span class="math inline">\(k\)</span>-ésima ventana.</p></li>
 </ol>
 </section>
-<section id="independencia-condicional-y-matriz-de-emisión-e" class="level3" data-number="5.3.2">
-<h3 data-number="5.3.2" class="anchored" data-anchor-id="independencia-condicional-y-matriz-de-emisión-e"><span class="header-section-number">5.3.2</span> Independencia condicional y Matriz de Emisión <span class="math inline">\(E\)</span></h3>
-<p>La vinculación probabilística entre los estados latentes y las observaciones empíricas queda completamente determinada por el supuesto de independencia condicional instantánea <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
+<section id="independencia-condicional-y-matriz-de-emisión-e" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="independencia-condicional-y-matriz-de-emisión-e"><span class="header-section-number">4.3.2</span> Independencia condicional y Matriz de Emisión <span class="math inline">\(E\)</span></h3>
+<p>El acoplamiento probabilístico entre los estados latentes y las observaciones empíricas queda completamente caracterizado por dos hipótesis de independencia condicional respecto a las filtraciones conjuntas <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
 <div id="def-independencia-emision" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.8 (Condición de independencia local y Matriz de Emisión)</strong></span> Dado el estado oculto concurrente <span class="math inline">\(X_k\)</span>, la observación <span class="math inline">\(Y_k\)</span> es condicionalmente independiente de toda la historia previa (y futura) tanto de los estados latentes como de las observaciones anteriores. Formalmente, denotando por <span class="math inline">\(\mathcal{F}_k^X = \sigma(X_1, \dots, X_k)\)</span> y <span class="math inline">\(\mathcal{F}_{k-1}^Y = \sigma(Y_1, \dots, Y_{k-1})\)</span> las filtraciones generadas por ambos procesos, se cumple:</p>
-<p><span id="eq-matrizemision"><span class="math display">\[
-\mathbb{P}\bigl(Y_k = y \mid \mathcal{F}_k^X, \mathcal{F}_{k-1}^Y\bigr)
+<p><span class="theorem-title"><strong>Definición 4.8 (Condición de independencia local y Matriz de Emisión)</strong></span> Denótense por <span class="math inline">\(\mathcal{F}_k^X := \sigma(X_1, \dots, X_k)\)</span>, <span class="math inline">\(\mathcal{F}_{k-1}^Y := \sigma(Y_1, \dots, Y_{k-1})\)</span> y <span class="math inline">\(\mathcal{G}_k := \sigma(\mathcal{F}_k^X \cup \mathcal{F}_{k-1}^Y)\)</span> las filtraciones generadas por ambos procesos (con <span class="math inline">\(\mathcal{F}_0^Y = \{\emptyset, \Omega\}\)</span>). El proceso bivariado <span class="math inline">\((X, Y)\)</span> conforma un <strong>Modelo Oculto de Markov</strong> si satisface, para todo <span class="math inline">\(k \in \{1, \dots, T\}\)</span>:</p>
+<ol type="1">
+<li><strong>Propiedad markoviana latente respecto a la historia conjunta:</strong> Para todo <span class="math inline">\(k \ge 2\)</span> y todo <span class="math inline">\(j \in S\)</span>, <span class="math display">\[
+\mathbb{P}\bigl(X_k = j \mid \mathcal{F}_{k-1}^X \vee \mathcal{F}_{k-1}^Y\bigr) = \mathbb{P}\bigl(X_k = j \mid \sigma(X_{k-1})\bigr) \qquad \text{c.s.}
+\]</span></li>
+<li><strong>Independencia condicional local de las emisiones:</strong> Para todo <span class="math inline">\(y \in O\)</span>, <span id="eq-matrizemision"><span class="math display">\[
+\mathbb{P}\bigl(Y_k = y \mid \mathcal{F}_k^X \vee \mathcal{F}_{k-1}^Y\bigr)
 =
-\mathbb{P}\bigl(Y_k = y \mid X_k = x\bigr)
-\quad \text{c.s.}
-\tag{5.9}\]</span></span></p>
-<p>para todo <span class="math inline">\(k \in \{1, \dots, T\}\)</span>, todo estado <span class="math inline">\(x \in S\)</span> y todo símbolo observable <span class="math inline">\(y \in O\)</span>.</p>
-<p>Estas probabilidades definen la <strong>matriz de emisión estocástica</strong> <span class="math inline">\(E = [e_{xm}]\)</span> de dimensión <span class="math inline">\(N \times M\)</span>, cuyas entradas están dadas por:</p>
-<p><span class="math display">\[
-e_{xm} = \mathbb{P}(Y_k = v_m \mid X_k = x), \qquad \text{sujetas a } e_{xm} \ge 0 \quad \text{y} \quad \sum_{m=1}^{M} e_{xm} = 1 \quad \forall\, x \in S.
-\]</span></p>
-</div>
-<div id="def-hmm-categorico" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.9 (Modelo Oculto de Markov Categórico (Discreto))</strong></span> Un <strong>Modelo Oculto de Markov Categórico</strong> queda completamente especificado por la terna de parámetros</p>
-<p><span class="math display">\[
-\lambda = (\pi, A, E) \qquad \bigl(\text{o equivalentemente } \lambda = (\pi, Q, E) \text{ en tiempo continuo}\bigr),
-\]</span></p>
-<p>donde <span class="math inline">\(\pi \in \mathbb{R}^N\)</span> es el vector de probabilidades iniciales, <span class="math inline">\(A \in \mathbb{R}^{N \times N}\)</span> es la matriz de probabilidades de transición entre estados latentes y <span class="math inline">\(E \in \mathbb{R}^{N \times M}\)</span> es la matriz de probabilidades de emisión de símbolos categóricos.</p>
-</div>
-</section>
-</section>
-<section id="algoritmos-de-inferencia-y-decodificación" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="algoritmos-de-inferencia-y-decodificación"><span class="header-section-number">5.4</span> Algoritmos de Inferencia y Decodificación</h2>
-<p>Dado un modelo calibrado <span class="math inline">\(\lambda_c\)</span> asociado a la <span class="math inline">\(c\)</span>-ésima clase de glifo del alfabeto náhuatl y una secuencia observada <span class="math inline">\(Y = (y_1, y_2, \dots, y_T) \in O^T\)</span> extraída de una imagen de prueba, surgen dos problemas fundamentales de inferencia estadística <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>:</p>
-<ol type="1">
-<li><strong>Problema de evaluación (Filtrado y verosimilitud):</strong> Calcular la verosimilitud marginal <span class="math inline">\(\mathbb{P}(Y \mid \lambda_c)\)</span> para clasificar el glifo mediante la regla de máxima verosimilitud <span class="math inline">\(\hat{c} = \arg\max_{c} \mathbb{P}(Y \mid \lambda_c)\)</span>.</li>
-<li><strong>Problema de decodificación:</strong> Encontrar la secuencia óptima de estados ocultos <span class="math inline">\(\hat{X} = (\hat{x}_1, \dots, \hat{x}_T)\)</span> que mejor explica las observaciones.</li>
+\mathbb{P}\bigl(Y_k = y \mid \sigma(X_k)\bigr)
+\qquad \text{c.s.}
+\tag{4.10}\]</span></span></li>
 </ol>
-<section id="el-algoritmo-forward-backward-filtrado-y-suavizado" class="level3" data-number="5.4.1">
-<h3 data-number="5.4.1" class="anchored" data-anchor-id="el-algoritmo-forward-backward-filtrado-y-suavizado"><span class="header-section-number">5.4.1</span> El Algoritmo Forward-Backward (Filtrado y Suavizado)</h3>
-<p>El cálculo directo de <span class="math inline">\(\mathbb{P}(Y \mid \lambda)\)</span> sumando sobre todas las posibles trayectorias latentes <span class="math inline">\(X \in S^T\)</span> requiere <span class="math inline">\(\mathcal{O}(2T N^T)\)</span> operaciones, lo cual es computacionalmente intratable. El algoritmo <strong>Forward-Backward</strong> reduce esta complejidad a <span class="math inline">\(\mathcal{O}(N^2 T)\)</span> mediante programación dinámica <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
-<p><strong>Procedimiento Forward (Filtrado)</strong></p>
-<p>Definimos la <strong>variable de avance (<em>forward</em>)</strong> <span class="math inline">\(\alpha_k(i)\)</span> como la probabilidad conjunta de haber observado la secuencia parcial <span class="math inline">\((y_1, \dots, y_k)\)</span> y encontrarse en el estado latente <span class="math inline">\(i \in S\)</span> en el paso <span class="math inline">\(k\)</span>:</p>
+<p>En términos de probabilidades condicionales elementales, siempre que el evento condicionante tenga probabilidad positiva, la <a href="#eq-matrizemision" class="quarto-xref">Ecuación&nbsp;<span>4.10</span></a> expresa que:</p>
 <p><span class="math display">\[
-\alpha_k(i) = \mathbb{P}(Y_1 = y_1, \dots, Y_k = y_k, X_k = i \mid \lambda).
+\mathbb{P}(Y_k = y \mid X_1 = x_1, \dots, X_k = x_k, Y_1 = y_1, \dots, Y_{k-1} = y_{k-1}) = \mathbb{P}(Y_k = y \mid X_k = x_k).
 \]</span></p>
-<p>Esta cantidad se calcula recursivamente en tres etapas:</p>
+<p>Bajo homogeneidad de emisión (independencia respecto al índice espacial <span class="math inline">\(k\)</span>), estas probabilidades definen la <strong>matriz de emisión estocástica</strong> <span class="math inline">\(E = [e_{xm}] \in \mathbb{R}^{N \times M}\)</span>, cuyas entradas están dadas por:</p>
+<p><span class="math display">\[
+e_{xm} := \mathbb{P}(Y_k = v_m \mid X_k = x), \qquad \text{sujetas a } e_{xm} \ge 0 \quad \text{y} \quad \sum_{m=1}^{M} e_{xm} = 1 \quad \forall\, x \in S.
+\]</span></p>
+</div>
+<p>Por conveniencia notacional, dado un símbolo observado <span class="math inline">\(y_k \in O\)</span>, se escribirá <span class="math inline">\(e_{i, y_k} := \mathbb{P}(Y_k = y_k \mid X_k = i) = e_{im}\)</span> cuando <span class="math inline">\(y_k = v_m\)</span>.</p>
+<div id="def-hmm-categorico" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 4.9 (Modelo Oculto de Markov Categórico (Discreto))</strong></span> Un <strong>Modelo Oculto de Markov Categórico</strong> queda especificado unívocamente por la terna paramétrica</p>
+<p><span class="math display">\[
+\lambda = (\pi, A, E) \qquad \bigl(\text{o equivalentemente } \lambda = (\pi, Q, E) \text{ en la formulación continua}\bigr),
+\]</span></p>
+<p>perteneciente al espacio paramétrico <span class="math inline">\(\Lambda = \Delta_{N-1} \times \Delta_{N-1}^N \times \Delta_{M-1}^N\)</span>, donde <span class="math inline">\(\pi \in \Delta_{N-1}\)</span> es el vector de distribución inicial, <span class="math inline">\(A \in \mathbb{R}^{N \times N}\)</span> es la matriz estocástica de transición entre estados latentes y <span class="math inline">\(E \in \mathbb{R}^{N \times M}\)</span> es la matriz estocástica de emisión sobre el alfabeto categórico <span class="math inline">\(O\)</span>.</p>
+</div>
+<p>De los axiomas de la <a href="#def-independencia-emision" class="quarto-xref">Definición&nbsp;<span>4.8</span></a> se deduce de manera inmediata la ley conjunta exacta del par <span class="math inline">\((X, Y)\)</span>, la cual sustenta todas las recurrencias de inferencia y aprendizaje posteriores.</p>
+<div id="prp-factorizacion-conjunta" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.2 (Factorización de la distribución conjunta de un HMM)</strong></span> Sea <span class="math inline">\((X, Y) = \{(X_k, Y_k)\}_{k=1}^T\)</span> un Modelo Oculto de Markov Categórico parametrizado por <span class="math inline">\(\lambda = (\pi, Q, E)\)</span> con pasos <span class="math inline">\(\Delta t_k = t_k - t_{k-1} &gt; 0\)</span> (donde <span class="math inline">\(p_{ij}(\Delta t_k) = [e^{Q\Delta t_k}]_{ij}\)</span>, reduciéndose a <span class="math inline">\(a_{ij}\)</span> cuando <span class="math inline">\(\Delta t_k = 1\)</span>). Para toda trayectoria latente <span class="math inline">\(x_{1:T} = (x_1, \dots, x_T) \in S^T\)</span> y toda secuencia observable <span class="math inline">\(y_{1:T} = (y_1, \dots, y_T) \in O^T\)</span>:</p>
+<p><span id="eq-factorizacion-conjunta"><span class="math display">\[
+\mathbb{P}(X_{1:T} = x_{1:T},\; Y_{1:T} = y_{1:T} \mid \lambda)
+= \pi_{x_1}\, e_{x_1, y_1} \prod_{k=2}^{T} p_{x_{k-1}, x_k}(\Delta t_k)\, e_{x_k, y_k}.
+\tag{4.11}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Se procede por inducción sobre la longitud <span class="math inline">\(T \ge 1\)</span>. Para <span class="math inline">\(T = 1\)</span>, la definición de probabilidad condicional arroja <span class="math inline">\(\mathbb{P}(X_1 = x_1, Y_1 = y_1 \mid \lambda) = \mathbb{P}(X_1 = x_1 \mid \lambda)\,\mathbb{P}(Y_1 = y_1 \mid X_1 = x_1, \lambda) = \pi_{x_1} e_{x_1, y_1}\)</span>.</p>
+<p>Supóngase válida la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a> para <span class="math inline">\(T - 1 \ge 1\)</span>. Aplicando la regla de la cadena de la probabilidad para la longitud <span class="math inline">\(T\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{P}(X_{1:T} = x_{1:T},\; Y_{1:T} = y_{1:T} \mid \lambda)
+&amp;= \mathbb{P}(Y_T = y_T \mid X_{1:T} = x_{1:T},\, Y_{1:T-1} = y_{1:T-1}, \lambda) \\
+&amp;\quad \times \mathbb{P}(X_T = x_T \mid X_{1:T-1} = x_{1:T-1},\, Y_{1:T-1} = y_{1:T-1}, \lambda) \\
+&amp;\quad \times \mathbb{P}(X_{1:T-1} = x_{1:T-1},\; Y_{1:T-1} = y_{1:T-1} \mid \lambda).
+\end{aligned}
+\]</span></p>
+<p>Si el tercer factor es nulo, ambos miembros de la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a> son cero. En caso contrario, por las dos condiciones de independencia condicional de la <a href="#def-independencia-emision" class="quarto-xref">Definición&nbsp;<span>4.8</span></a>, el primer factor se simplifica a <span class="math inline">\(\mathbb{P}(Y_T = y_T \mid X_T = x_T, \lambda) = e_{x_T, y_T}\)</span> y el segundo a <span class="math inline">\(\mathbb{P}(X_T = x_T \mid X_{T-1} = x_{T-1}, \lambda) = p_{x_{T-1}, x_T}(\Delta t_T)\)</span>. Sustituyendo la hipótesis inductiva en el tercer factor se obtiene la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="algoritmos-de-inferencia-y-decodificación" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="algoritmos-de-inferencia-y-decodificación"><span class="header-section-number">4.4</span> Algoritmos de Inferencia y Decodificación</h2>
+<p>Dado un modelo calibrado <span class="math inline">\(\lambda_c\)</span> correspondiente a la <span class="math inline">\(c\)</span>-ésima clase de glifo del alfabeto náhuatl y una secuencia observada <span class="math inline">\(Y = (y_1, y_2, \dots, y_T) \in O^T\)</span> extraída de una imagen de prueba, emergen dos problemas centrales de inferencia estadística <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>:</p>
 <ol type="1">
-<li><strong>Inicialización (</strong><span class="math inline">\(k = 1\)</span>): <span class="math display">\[
+<li><strong>Problema de evaluación (Filtrado y verosimilitud):</strong> Evaluar la verosimilitud marginal <span class="math inline">\(\mathbb{P}(Y \mid \lambda_c)\)</span> para asignar la clase estimada mediante la regla de máxima verosimilitud <span class="math inline">\(\hat{c} = \arg\max_{c} \mathbb{P}(Y \mid \lambda_c)\)</span>.</li>
+<li><strong>Problema de decodificación:</strong> Determinar la trayectoria óptima de estados ocultos <span class="math inline">\(\hat{X} = (\hat{x}_1, \dots, \hat{x}_T) \in S^T\)</span> que maximiza la probabilidad posterior conjunta dada la evidencia <span class="math inline">\(Y\)</span>.</li>
+</ol>
+<section id="el-algoritmo-forward-backward-filtrado-y-suavizado" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="el-algoritmo-forward-backward-filtrado-y-suavizado"><span class="header-section-number">4.4.1</span> El Algoritmo Forward-Backward (Filtrado y Suavizado)</h3>
+<p>A partir de la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a>, la verosimilitud marginal viene dada por:</p>
+<p><span class="math display">\[
+\mathbb{P}(Y = y_{1:T} \mid \lambda) = \sum_{x_{1:T} \in S^T} \pi_{x_1}\, e_{x_1, y_1} \prod_{k=2}^{T} p_{x_{k-1}, x_k}(\Delta t_k)\, e_{x_k, y_k}.
+\]</span></p>
+<p>La evaluación directa de esta suma sobre las <span class="math inline">\(N^T\)</span> trayectorias posibles conlleva un costo computacional de <span class="math inline">\(\mathcal{O}(T N^T)\)</span> operaciones elementales, resultando intratable incluso para longitudes moderadas. El algoritmo <strong>Forward-Backward</strong> explota la estructura factorizada de la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a> mediante programación dinámica, reduciendo la complejidad temporal a <span class="math inline">\(\mathcal{O}(N^2 T)\)</span> <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
+<section id="procedimiento-forward-filtrado" class="level4" data-number="4.4.1.1">
+<h4 data-number="4.4.1.1" class="anchored" data-anchor-id="procedimiento-forward-filtrado"><span class="header-section-number">4.4.1.1</span> Procedimiento Forward (Filtrado)</h4>
+<p>Para cada paso <span class="math inline">\(k \in \{1, \dots, T\}\)</span> y cada estado <span class="math inline">\(i \in S\)</span>, se define la <strong>variable de avance (<em>forward</em>)</strong> <span class="math inline">\(\alpha_k(i)\)</span> como la probabilidad conjunta de haber observado el prefijo <span class="math inline">\(y_{1:k} = (y_1, \dots, y_k)\)</span> y encontrarse en el estado latente <span class="math inline">\(i\)</span> en el paso <span class="math inline">\(k\)</span>:</p>
+<p><span class="math display">\[
+\alpha_k(i) := \mathbb{P}(Y_{1:k} = y_{1:k},\; X_k = i \mid \lambda).
+\]</span></p>
+<div id="prp-algoritmo-forward" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.3 (Recurrencia Forward y verosimilitud marginal)</strong></span> Las variables <span class="math inline">\(\{\alpha_k(i)\}\)</span> satisfacen el siguiente esquema recursivo exacto:</p>
+<ol type="1">
+<li><strong>Inicialización (<span class="math inline">\(k = 1\)</span>):</strong> <span class="math display">\[
 \alpha_1(i) = \pi_i \, e_{i, y_1}, \qquad \forall\, i \in S.
 \]</span></li>
-<li><strong>Inducción (</strong><span class="math inline">\(k = 2, \dots, T\)</span>): Empleando la ecuación de Chapman-Kolmogorov (<a href="#eq-chapman" class="quarto-xref">Ecuación&nbsp;<span>5.6</span></a>) y la independencia de emisión (<a href="#eq-matrizemision" class="quarto-xref">Ecuación&nbsp;<span>5.9</span></a>): <span id="eq-forward-recursion"><span class="math display">\[
-\alpha_k(j) = \left(\sum_{i=1}^{N} \alpha_{k-1}(i)\, p_{ij}(\Delta t_k)\right) e_{j, y_k}, \qquad \forall\, j \in S,
-\tag{5.10}\]</span></span> donde <span class="math inline">\(p_{ij}(\Delta t_k) = [e^{Q\Delta t_k}]_{ij}\)</span> (que se reduce a <span class="math inline">\(a_{ij}\)</span> en pasos unitarios).</li>
-<li><strong>Terminación:</strong> La verosimilitud marginal total de la secuencia observada se obtiene marginalizando sobre el estado final: <span id="eq-verosimilitud-total"><span class="math display">\[
-\mathbb{P}(Y \mid \lambda) = \sum_{i=1}^{N} \alpha_T(i).
-\tag{5.11}\]</span></span></li>
+<li><strong>Inducción (<span class="math inline">\(k = 2, \dots, T\)</span>):</strong> <span id="eq-forward-recursion"><span class="math display">\[
+\alpha_k(j) = \left(\sum_{i \in S} \alpha_{k-1}(i)\, p_{ij}(\Delta t_k)\right) e_{j, y_k}, \qquad \forall\, j \in S,
+\tag{4.12}\]</span></span> donde <span class="math inline">\(p_{ij}(\Delta t_k) = [e^{Q\Delta t_k}]_{ij}\)</span> (reduciéndose a <span class="math inline">\(a_{ij}\)</span> cuando <span class="math inline">\(\Delta t_k = 1\)</span>).</li>
+<li><strong>Terminación:</strong> La verosimilitud marginal total de la secuencia observada se obtiene marginalizando sobre el estado terminal: <span id="eq-verosimilitud-total"><span class="math display">\[
+\mathbb{P}(Y = y_{1:T} \mid \lambda) = \sum_{i \in S} \alpha_T(i).
+\tag{4.13}\]</span></span></li>
 </ol>
-<p><strong>Procedimiento Backward (Suavizado)</strong></p>
-<p>De manera simétrica, definimos la <strong>variable de retroceso (<em>backward</em>)</strong> <span class="math inline">\(\beta_k(i)\)</span> como la probabilidad condicional de observar la secuencia futura <span class="math inline">\((y_{k+1}, \dots, y_T)\)</span> dado que el sistema se encuentra en el estado <span class="math inline">\(i \in S\)</span> en el paso <span class="math inline">\(k\)</span>:</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>El caso base <span class="math inline">\(k = 1\)</span> es consecuencia directa de la <a href="#prp-factorizacion-conjunta" class="quarto-xref">Proposición&nbsp;<span>4.2</span></a> para <span class="math inline">\(T = 1\)</span>: <span class="math inline">\(\alpha_1(i) = \mathbb{P}(Y_1 = y_1, X_1 = i \mid \lambda) = \pi_i e_{i, y_1}\)</span>.</p>
+<p>Para el paso inductivo (<span class="math inline">\(2 \le k \le T\)</span>), marginalizando la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a> de longitud <span class="math inline">\(k\)</span> sobre las variables latentes precedentes <span class="math inline">\(x_{1:k-1} \in S^{k-1}\)</span> y separando la suma sobre <span class="math inline">\(x_{k-1} = i \in S\)</span>:</p>
 <p><span class="math display">\[
-\beta_k(i) = \mathbb{P}(Y_{k+1} = y_{k+1}, \dots, Y_T = y_T \mid X_k = i, \lambda).
+\begin{aligned}
+\alpha_k(j)
+&amp;= \sum_{i \in S} \sum_{x_{1:k-2} \in S^{k-2}} \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; X_k = j,\; Y_{1:k} = y_{1:k} \mid \lambda) \\
+&amp;= \sum_{i \in S} \sum_{x_{1:k-2} \in S^{k-2}} \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda)\, p_{ij}(\Delta t_k)\, e_{j, y_k} \\
+&amp;= \left(\sum_{i \in S} \mathbb{P}(X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda)\, p_{ij}(\Delta t_k)\right) e_{j, y_k} \\
+&amp;= \left(\sum_{i \in S} \alpha_{k-1}(i)\, p_{ij}(\Delta t_k)\right) e_{j, y_k}.
+\end{aligned}
 \]</span></p>
-<p>Su cálculo recursivo procede de derecha a izquierda:</p>
+<p>Finalmente, la <a href="#eq-verosimilitud-total" class="quarto-xref">Ecuación&nbsp;<span>4.13</span></a> se sigue de la partición del espacio muestral por los eventos disjuntos <span class="math inline">\(\{X_T = i\}_{i \in S}\)</span>: <span class="math inline">\(\mathbb{P}(Y_{1:T} = y_{1:T} \mid \lambda) = \sum_{i \in S} \mathbb{P}(Y_{1:T} = y_{1:T}, X_T = i \mid \lambda) = \sum_{i \in S} \alpha_T(i)\)</span>.</p>
+</div>
+</section>
+<section id="procedimiento-backward-suavizado" class="level4" data-number="4.4.1.2">
+<h4 data-number="4.4.1.2" class="anchored" data-anchor-id="procedimiento-backward-suavizado"><span class="header-section-number">4.4.1.2</span> Procedimiento Backward (Suavizado)</h4>
+<p>De manera dual, para <span class="math inline">\(k \in \{1, \dots, T-1\}\)</span> e <span class="math inline">\(i \in S\)</span> con <span class="math inline">\(\mathbb{P}(X_k = i \mid \lambda) &gt; 0\)</span>, se define la <strong>variable de retroceso (<em>backward</em>)</strong> <span class="math inline">\(\beta_k(i)\)</span> como la probabilidad condicional de observar el sufijo futuro <span class="math inline">\(y_{k+1:T} = (y_{k+1}, \dots, y_T)\)</span> dado que el sistema ocupa el estado <span class="math inline">\(i\)</span> en el paso <span class="math inline">\(k\)</span>:</p>
+<p><span class="math display">\[
+\beta_k(i) := \mathbb{P}(Y_{k+1:T} = y_{k+1:T} \mid X_k = i, \lambda),
+\]</span></p>
+<p>conviniendo por completitud que <span class="math inline">\(\beta_T(i) := 1\)</span> para todo <span class="math inline">\(i \in S\)</span>.</p>
+<div id="prp-algoritmo-backward" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.4 (Recurrencia Backward y probabilidad posterior suavizada)</strong></span> Las variables <span class="math inline">\(\{\beta_k(i)\}\)</span> satisfacen la recurrencia regresiva:</p>
 <ol type="1">
-<li><strong>Inicialización (</strong><span class="math inline">\(k = T\)</span>): <span class="math display">\[
+<li><strong>Inicialización (<span class="math inline">\(k = T\)</span>):</strong> <span class="math display">\[
 \beta_T(i) = 1, \qquad \forall\, i \in S.
 \]</span></li>
-<li><strong>Inducción (</strong><span class="math inline">\(k = T-1, T-2, \dots, 1\)</span>): <span id="eq-backward-recursion"><span class="math display">\[
-\beta_k(i) = \sum_{j=1}^{N} p_{ij}(\Delta t_{k+1})\, e_{j, y_{k+1}}\, \beta_{k+1}(j), \qquad \forall\, i \in S.
-\tag{5.12}\]</span></span></li>
+<li><strong>Inducción (<span class="math inline">\(k = T-1, T-2, \dots, 1\)</span>):</strong> <span id="eq-backward-recursion"><span class="math display">\[
+\beta_k(i) = \sum_{j \in S} p_{ij}(\Delta t_{k+1})\, e_{j, y_{k+1}}\, \beta_{k+1}(j), \qquad \forall\, i \in S.
+\tag{4.14}\]</span></span></li>
 </ol>
-<p>Combinando ambas variables mediante el teorema de Bayes, se obtiene la <strong>probabilidad posterior suavizada</strong> <span class="math inline">\(\gamma_k(i)\)</span> de ocupar el estado <span class="math inline">\(i\)</span> en el instante <span class="math inline">\(k\)</span> dada la secuencia completa <span class="math inline">\(Y\)</span>:</p>
+<p>Además, siempre que <span class="math inline">\(\mathbb{P}(Y = y_{1:T} \mid \lambda) &gt; 0\)</span>, la <strong>probabilidad posterior suavizada</strong> <span class="math inline">\(\gamma_k(i) := \mathbb{P}(X_k = i \mid Y = y_{1:T}, \lambda)\)</span> admite la representación exacta:</p>
 <p><span id="eq-gamma-posterior"><span class="math display">\[
-\gamma_k(i) = \mathbb{P}(X_k = i \mid Y, \lambda) = \frac{\alpha_k(i)\,\beta_k(i)}{\mathbb{P}(Y \mid \lambda)} = \frac{\alpha_k(i)\,\beta_k(i)}{\sum_{j=1}^{N} \alpha_k(j)\,\beta_k(j)}.
-\tag{5.13}\]</span></span></p>
-<section id="ejemplo-ilustrativo-del-algoritmo-forwardbackward" class="level4" data-number="5.4.1.1">
-<h4 data-number="5.4.1.1" class="anchored" data-anchor-id="ejemplo-ilustrativo-del-algoritmo-forwardbackward"><span class="header-section-number">5.4.1.1</span> Ejemplo ilustrativo del algoritmo Forward–Backward</h4>
-<p>Para concretar el funcionamiento de las ecuaciones anteriores en el análisis de imágenes, consideremos un píxel cuya intensidad verdadera puede encontrarse en uno de dos estados ocultos <span class="math inline">\(S = \{B, N\}\)</span>, donde <span class="math inline">\(B\)</span> denota un píxel verdaderamente blanco y <span class="math inline">\(N\)</span> un píxel verdaderamente negro.</p>
-<p>Debido al ruido de digitalización, la lectura empírica puede diferir del estado real. Supongamos una dinámica discretizada (<span class="math inline">\(\Delta t = 1\)</span>) gobernada por la matriz de transición</p>
+\gamma_k(i) = \frac{\alpha_k(i)\,\beta_k(i)}{\mathbb{P}(Y \mid \lambda)} = \frac{\alpha_k(i)\,\beta_k(i)}{\sum_{j \in S} \alpha_k(j)\,\beta_k(j)}.
+\tag{4.15}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Por la <a href="#prp-factorizacion-conjunta" class="quarto-xref">Proposición&nbsp;<span>4.2</span></a>, marginalizando sobre las trayectorias futuras <span class="math inline">\(x_{k+1:T} \in S^{T-k}\)</span> condicionadas a <span class="math inline">\(X_k = i\)</span>, se tiene para todo <span class="math inline">\(k \in \{1, \dots, T-1\}\)</span>:</p>
+<p><span class="math display">\[
+\beta_k(i) = \sum_{x_{k+1:T} \in S^{T-k}} \prod_{u=k+1}^{T} p_{x_{u-1}, x_u}(\Delta t_u)\, e_{x_u, y_u} \qquad (\text{con } x_k = i).
+\]</span></p>
+<p>Separando el índice <span class="math inline">\(x_{k+1} = j \in S\)</span> y factorizando el primer término del producto:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\beta_k(i)
+&amp;= \sum_{j \in S} p_{ij}(\Delta t_{k+1})\, e_{j, y_{k+1}} \left( \sum_{x_{k+2:T} \in S^{T-k-1}} \prod_{u=k+2}^{T} p_{x_{u-1}, x_u}(\Delta t_u)\, e_{x_u, y_u} \right) \Bigg|_{x_{k+1} = j} \\
+&amp;= \sum_{j \in S} p_{ij}(\Delta t_{k+1})\, e_{j, y_{k+1}}\, \beta_{k+1}(j),
+\end{aligned}
+\]</span></p>
+<p>donde para <span class="math inline">\(k = T - 1\)</span> el producto vacío dentro del paréntesis toma el valor unitario <span class="math inline">\(\beta_T(j) = 1\)</span>, demostrando la <a href="#eq-backward-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.14</span></a>.</p>
+<p>Para establecer la <a href="#eq-gamma-posterior" class="quarto-xref">Ecuación&nbsp;<span>4.15</span></a>, marginalícese la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a> sobre todas las coordenadas excepto <span class="math inline">\(x_k = i\)</span>. Como el producto se separa en factores dependientes de <span class="math inline">\(x_{1:k}\)</span> y factores dependientes de <span class="math inline">\(x_{k:T}\)</span> acoplados únicamente a través de <span class="math inline">\(x_k = i\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{P}(Y_{1:T} = y_{1:T},\; X_k = i \mid \lambda)
+&amp;= \left( \sum_{x_{1:k-1} \in S^{k-1}} \pi_{x_1} e_{x_1, y_1} \prod_{u=2}^{k} p_{x_{u-1}, x_u}(\Delta t_u)\, e_{x_u, y_u} \right) \Bigg|_{x_k = i} \\
+&amp;\quad \times \left( \sum_{x_{k+1:T} \in S^{T-k}} \prod_{u=k+1}^{T} p_{x_{u-1}, x_u}(\Delta t_u)\, e_{x_u, y_u} \right) \Bigg|_{x_k = i} \\
+&amp;= \alpha_k(i)\,\beta_k(i).
+\end{aligned}
+\]</span></p>
+<p>Sumando ambos miembros sobre <span class="math inline">\(i \in S\)</span> se recupera la identidad invariante <span class="math inline">\(\mathbb{P}(Y_{1:T} = y_{1:T} \mid \lambda) = \sum_{j \in S} \alpha_k(j)\,\beta_k(j)\)</span> para todo <span class="math inline">\(k \in \{1, \dots, T\}\)</span>. Aplicando finalmente el teorema de Bayes se obtiene <span class="math inline">\(\gamma_k(i) = \mathbb{P}(Y_{1:T} = y_{1:T}, X_k = i \mid \lambda) / \mathbb{P}(Y_{1:T} = y_{1:T} \mid \lambda) = \alpha_k(i)\beta_k(i) / \sum_{j \in S} \alpha_k(j)\beta_k(j)\)</span>.</p>
+</div>
+<p>Desde el punto de vista numérico, puesto que <span class="math inline">\(\alpha_k(i)\)</span> y <span class="math inline">\(\beta_k(i)\)</span> decaen exponencialmente con <span class="math inline">\(T\)</span>, en la implementación computacional se aplican factores de normalización escalares <span class="math inline">\(c_k = (\sum_{i \in S} \tilde{\alpha}_k(i))^{-1}\)</span> en cada paso o aritmética en escala logarítmica (<em>log-sum-exp</em>) para evitar el subdesbordamiento numérico (<em>underflow</em>), recuperándose la log-verosimilitud exacta mediante <span class="math inline">\(\log \mathbb{P}(Y \mid \lambda) = -\sum_{k=1}^{T} \log c_k\)</span> <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
+</section>
+<section id="ejemplo-ilustrativo-del-algoritmo-forwardbackward" class="level4" data-number="4.4.1.3">
+<h4 data-number="4.4.1.3" class="anchored" data-anchor-id="ejemplo-ilustrativo-del-algoritmo-forwardbackward"><span class="header-section-number">4.4.1.3</span> Ejemplo ilustrativo del algoritmo Forward–Backward</h4>
+<p>Para concretar el funcionamiento de las ecuaciones anteriores en el análisis de imágenes, considérese un píxel cuya intensidad verdadera puede encontrarse en uno de dos estados ocultos <span class="math inline">\(S = \{B, N\}\)</span>, donde <span class="math inline">\(B\)</span> denota un píxel verdaderamente blanco y <span class="math inline">\(N\)</span> un píxel verdaderamente negro.</p>
+<p>Debido al ruido de digitalización, la lectura empírica puede diferir del estado real. Supóngase una dinámica discretizada (<span class="math inline">\(\Delta t = 1\)</span>) gobernada por la matriz de transición</p>
 <p><span class="math display">\[
 P = \begin{pmatrix} 0.8 &amp; 0.2 \\ 0.3 &amp; 0.7 \end{pmatrix},
 \]</span></p>
-<p>donde <span class="math inline">\(p_{BN} = 0.2\)</span> es la probabilidad de transitar de blanco a negro, y una matriz de emisión sobre el alfabeto observable <span class="math inline">\(O = \{O_B, O_N\}\)</span>:</p>
+<p>donde <span class="math inline">\(p_{BN} = 0.2\)</span> es la probabilidad de transitar de blanco a negro, y una matriz de emisión sobre el alfabeto observable <span class="math inline">\(O = \{O_B, O_N\}\)</span> dada por:</p>
 <p><span class="math display">\[
 E = \begin{pmatrix} 0.9 &amp; 0.1 \\ 0.2 &amp; 0.8 \end{pmatrix},
 \]</span></p>
-<p>con <span class="math inline">\(e_{B, O_B} = \mathbb{P}(O_B \mid B) = 0.9\)</span> y <span class="math inline">\(e_{N, O_B} = \mathbb{P}(O_B \mid N) = 0.2\)</span>. Asumiendo una distribución inicial <span class="math inline">\(\pi = (0.6, 0.4)\)</span> y la secuencia observada <span class="math inline">\(Y = (O_B, O_N)\)</span>:</p>
+<p>con <span class="math inline">\(e_{B, O_B} = \mathbb{P}(O_B \mid B) = 0.9\)</span> y <span class="math inline">\(e_{N, O_B} = \mathbb{P}(O_B \mid N) = 0.2\)</span>. Asumiendo una distribución inicial <span class="math inline">\(\pi = (0.6, 0.4)^\top\)</span> y la secuencia observada <span class="math inline">\(Y = (O_B, O_N)\)</span>:</p>
 <ul>
 <li><p><strong>Cálculo Forward:</strong> Para la primera observación <span class="math inline">\(O_B\)</span>: <span class="math display">\[
 \alpha_1(B) = 0.6(0.9) = 0.54, \qquad \alpha_1(N) = 0.4(0.2) = 0.08.
-\]</span> Para la segunda observación <span class="math inline">\(O_N\)</span>, aplicando (<a href="#eq-forward-recursion" class="quarto-xref">Ecuación&nbsp;<span>5.10</span></a>): <span class="math display">\[
+\]</span> Para la segunda observación <span class="math inline">\(O_N\)</span>, aplicando la <a href="#eq-forward-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.12</span></a>: <span class="math display">\[
 \alpha_2(B) = \bigl[0.54(0.8) + 0.08(0.3)\bigr](0.1) = 0.456(0.1) = 0.0456,
 \]</span> <span class="math display">\[
 \alpha_2(N) = \bigl[0.54(0.2) + 0.08(0.7)\bigr](0.8) = 0.164(0.8) = 0.1312.
-\]</span> La verosimilitud total (<a href="#eq-verosimilitud-total" class="quarto-xref">Ecuación&nbsp;<span>5.11</span></a>) es <span class="math inline">\(\mathbb{P}(Y) = 0.0456 + 0.1312 = 0.1768\)</span>.</p></li>
-<li><p><strong>Cálculo Backward:</strong> Partiendo de <span class="math inline">\(\beta_2(B) = \beta_2(N) = 1\)</span> y aplicando (<a href="#eq-backward-recursion" class="quarto-xref">Ecuación&nbsp;<span>5.12</span></a>): <span class="math display">\[
+\]</span> La verosimilitud marginal total (de la <a href="#eq-verosimilitud-total" class="quarto-xref">Ecuación&nbsp;<span>4.13</span></a>) resulta <span class="math inline">\(\mathbb{P}(Y \mid \lambda) = 0.0456 + 0.1312 = 0.1768\)</span>.</p></li>
+<li><p><strong>Cálculo Backward:</strong> Partiendo de <span class="math inline">\(\beta_2(B) = \beta_2(N) = 1\)</span> y aplicando la <a href="#eq-backward-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.14</span></a>: <span class="math display">\[
 \beta_1(B) = 0.8(0.1)(1) + 0.2(0.8)(1) = 0.24, \qquad \beta_1(N) = 0.3(0.1)(1) + 0.7(0.8)(1) = 0.59.
 \]</span></p></li>
-<li><p><strong>Inferencia posterior:</strong> Aplicando (<a href="#eq-gamma-posterior" class="quarto-xref">Ecuación&nbsp;<span>5.13</span></a>) en <span class="math inline">\(k = 1\)</span>: <span class="math display">\[
+<li><p><strong>Inferencia posterior:</strong> Aplicando la <a href="#eq-gamma-posterior" class="quarto-xref">Ecuación&nbsp;<span>4.15</span></a> en <span class="math inline">\(k = 1\)</span>: <span class="math display">\[
 \gamma_1(B) = \frac{0.54(0.24)}{0.1768} \approx 0.733, \qquad \gamma_1(N) = \frac{0.08(0.59)}{0.1768} \approx 0.267.
 \]</span></p></li>
 </ul>
-<p>A pesar de registrarse una transición ruidosa de blanco a negro, el modelo pondera la evidencia sensorial con la inercia de la matriz <span class="math inline">\(P\)</span> para inferir una probabilidad posterior de aproximadamente <span class="math inline">\(73.3\%\)</span> de que el color verdadero inicial haya sido blanco.</p>
+<p>A pesar de registrarse una transición ruidosa de blanco a negro, el modelo pondera la evidencia sensorial con la persistencia de la matriz <span class="math inline">\(P\)</span> para inferir una probabilidad posterior de aproximadamente <span class="math inline">\(73.3\%\)</span> de que el color verdadero inicial haya sido blanco.</p>
 <div id="fig-pixelbn" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pixelbn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/imagenesHMM/pixelblanconegrodibujo.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="200">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pixelbn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.2: Modelo Oculto de Markov para un píxel con dos estados ocultos y dos observaciones.
+Figura&nbsp;4.2: Modelo Oculto de Markov para un píxel con dos estados ocultos y dos observaciones.
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="programación-dinámica-el-algoritmo-de-viterbi" class="level3" data-number="5.4.2">
-<h3 data-number="5.4.2" class="anchored" data-anchor-id="programación-dinámica-el-algoritmo-de-viterbi"><span class="header-section-number">5.4.2</span> Programación Dinámica: El Algoritmo de Viterbi</h3>
-<p>Mientras que la ecuación (<a href="#eq-gamma-posterior" class="quarto-xref">Ecuación&nbsp;<span>5.13</span></a>) maximiza la probabilidad marginal de cada estado individualmente, en el análisis estructural de glifos suele requerirse la trayectoria completa más probable <span class="math inline">\(\hat{X} = (\hat{x}_1, \dots, \hat{x}_T)\)</span> que maximice la probabilidad condicional conjunta <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>:</p>
+<section id="programación-dinámica-el-algoritmo-de-viterbi" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="programación-dinámica-el-algoritmo-de-viterbi"><span class="header-section-number">4.4.2</span> Programación Dinámica: El Algoritmo de Viterbi</h3>
+<p>Mientras que la <a href="#eq-gamma-posterior" class="quarto-xref">Ecuación&nbsp;<span>4.15</span></a> maximiza la probabilidad marginal de cada estado individualmente (decodificación MAP puntual), en el análisis estructural de glifos suele requerirse la trayectoria global más probable <span class="math inline">\(\hat{X} = (\hat{x}_1, \dots, \hat{x}_T) \in S^T\)</span> que maximice la distribución posterior conjunta <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>:</p>
 <p><span class="math display">\[
-\hat{X} = \arg\max_{x_1, \dots, x_T} \mathbb{P}(X_1 = x_1, \dots, X_T = x_T \mid Y_1 = y_1, \dots, Y_T = y_T, \lambda).
+\hat{X} \in \arg\max_{x_{1:T} \in S^T} \mathbb{P}(X_{1:T} = x_{1:T} \mid Y_{1:T} = y_{1:T}, \lambda).
 \]</span></p>
-<p>Dado que el denominador <span class="math inline">\(\mathbb{P}(Y \mid \lambda)\)</span> es constante respecto a <span class="math inline">\(X\)</span>, esto equivale a maximizar la probabilidad conjunta <span class="math inline">\(\mathbb{P}(X, Y \mid \lambda)\)</span>. El <strong>Algoritmo de Viterbi</strong> resuelve este problema mediante el principio de optimalidad de Bellman, sustituyendo la suma en (<a href="#eq-forward-recursion" class="quarto-xref">Ecuación&nbsp;<span>5.10</span></a>) por el operador máximo:</p>
+<p>Como el denominador <span class="math inline">\(\mathbb{P}(Y_{1:T} = y_{1:T} \mid \lambda) &gt; 0\)</span> no depende de <span class="math inline">\(x_{1:T}\)</span>, este problema equivale exactamente a maximizar la distribución conjunta <span class="math inline">\(\mathbb{P}(X_{1:T} = x_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda)\)</span>. Para cada paso <span class="math inline">\(k \in \{1, \dots, T\}\)</span> y cada estado <span class="math inline">\(j \in S\)</span>, se define la función de valor óptimo parcial:</p>
+<p><span class="math display">\[
+\delta_k(j) := \max_{x_{1:k-1} \in S^{k-1}} \mathbb{P}(X_{1:k-1} = x_{1:k-1},\; X_k = j,\; Y_{1:k} = y_{1:k} \mid \lambda).
+\]</span></p>
+<div id="prp-algoritmo-viterbi" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.5 (Principio de optimalidad de Bellman y Algoritmo de Viterbi)</strong></span> Las cantidades <span class="math inline">\(\{\delta_k(j)\}\)</span> y los punteros de argumento óptimo <span class="math inline">\(\{\psi_k(j)\}\)</span> satisfacen la siguiente recurrencia de programación dinámica en complejidad <span class="math inline">\(\mathcal{O}(N^2 T)\)</span>:</p>
 <ol type="1">
-<li><strong>Inicialización (</strong><span class="math inline">\(k = 1\)</span>): Para cada <span class="math inline">\(i \in S\)</span>, definimos la probabilidad máxima parcial <span class="math inline">\(\delta_1(i)\)</span> y el puntero de retroceso <span class="math inline">\(\psi_1(i)\)</span>: <span class="math display">\[
-\delta_1(i) = \pi_i \, e_{i, y_1}, \qquad \psi_1(i) = 0.
+<li><strong>Inicialización (<span class="math inline">\(k = 1\)</span>):</strong> <span class="math display">\[
+\delta_1(i) = \pi_i \, e_{i, y_1}, \qquad \psi_1(i) = 0, \qquad \forall\, i \in S.
 \]</span></li>
-<li><strong>Recursión (</strong><span class="math inline">\(k = 2, \dots, T\)</span>): <span id="eq-viterbi-recursion"><span class="math display">\[
-\delta_k(j) = \left(\max_{1 \le i \le N} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr]\right) e_{j, y_k}, \qquad \psi_k(j) = \arg\max_{1 \le i \le N} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr].
-\tag{5.14}\]</span></span></li>
+<li><strong>Recursión (<span class="math inline">\(k = 2, \dots, T\)</span>):</strong> <span id="eq-viterbi-recursion"><span class="math display">\[
+\delta_k(j) = \left(\max_{i \in S} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr]\right) e_{j, y_k}, \qquad \psi_k(j) \in \arg\max_{i \in S} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr].
+\tag{4.16}\]</span></span></li>
 <li><strong>Terminación y reconstrucción (<em>Backtracking</em>):</strong> <span class="math display">\[
-\hat{x}_T = \arg\max_{1 \le i \le N} \delta_T(i), \qquad \hat{x}_k = \psi_{k+1}(\hat{x}_{k+1}) \quad \text{para } k = T-1, T-2, \dots, 1.
+\hat{x}_T \in \arg\max_{i \in S} \delta_T(i), \qquad \hat{x}_k = \psi_{k+1}(\hat{x}_{k+1}) \quad \text{para } k = T-1, T-2, \dots, 1.
 \]</span></li>
 </ol>
-<p>En la práctica computacional, para evitar el subdesbordamiento numérico (<em>underflow</em>) causado por el producto de probabilidades pequeñas en secuencias largas, (<a href="#eq-viterbi-recursion" class="quarto-xref">Ecuación&nbsp;<span>5.14</span></a>) se implementa en el dominio logarítmico sustituyendo productos por sumas de log-verosimilitudes.</p>
-</section>
-</section>
-<section id="estimación-de-parámetros" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="estimación-de-parámetros"><span class="header-section-number">5.5</span> Estimación de Parámetros</h2>
-<p>En la aplicación práctica sobre el alfabeto náhuatl, los parámetros <span class="math inline">\(\lambda = (\pi, Q, E)\)</span> —o su equivalente discretizado <span class="math inline">\(\lambda = (\pi, A, E)\)</span>— de cada clase de glifo son desconocidos y deben estimarse a partir de un conjunto de <span class="math inline">\(R\)</span> secuencias de entrenamiento <span class="math inline">\(\mathcal{D}_c = \{Y^{(1)}, Y^{(2)}, \dots, Y^{(R)}\}\)</span> mediante estimación por máxima verosimilitud:</p>
+<p>La secuencia resultante <span class="math inline">\(\hat{X} = (\hat{x}_1, \dots, \hat{x}_T)\)</span> es una trayectoria globalmente óptima de máxima probabilidad posterior.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>El caso <span class="math inline">\(k = 1\)</span> es inmediato a partir de la <a href="#prp-factorizacion-conjunta" class="quarto-xref">Proposición&nbsp;<span>4.2</span></a>. Para <span class="math inline">\(2 \le k \le T\)</span>, descomponiendo el máximo sobre <span class="math inline">\(x_{1:k-1} \in S^{k-1}\)</span> en un máximo externo sobre <span class="math inline">\(x_{k-1} = i \in S\)</span> y un máximo interno sobre <span class="math inline">\(x_{1:k-2} \in S^{k-2}\)</span>, y utilizando la no negatividad de <span class="math inline">\(p_{ij}(\Delta t_k)\)</span> y <span class="math inline">\(e_{j, y_k}\)</span> junto con la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a>:</p>
 <p><span class="math display">\[
-\hat{\lambda}_c = \arg\max_{\lambda} \sum_{r=1}^{R} \log \mathbb{P}(Y^{(r)} \mid \lambda).
+\begin{aligned}
+\delta_k(j)
+&amp;= \max_{i \in S} \max_{x_{1:k-2} \in S^{k-2}} \Bigl[ \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda)\, p_{ij}(\Delta t_k)\, e_{j, y_k} \Bigr] \\
+&amp;= \left( \max_{i \in S} \left[ \left( \max_{x_{1:k-2} \in S^{k-2}} \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda) \right) p_{ij}(\Delta t_k) \right] \right) e_{j, y_k} \\
+&amp;= \left( \max_{i \in S} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr] \right) e_{j, y_k}.
+\end{aligned}
 \]</span></p>
-<p>Dado que no existe una solución analítica cerrada debido a la naturaleza inobservable de los estados <span class="math inline">\(X\)</span>, se recurre a métodos iterativos de optimización estocástica <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
-<section id="el-algoritmo-de-expectation-maximization-baum-welch" class="level3" data-number="5.5.1">
-<h3 data-number="5.5.1" class="anchored" data-anchor-id="el-algoritmo-de-expectation-maximization-baum-welch"><span class="header-section-number">5.5.1</span> El algoritmo de Expectation-Maximization (Baum-Welch)</h3>
-<p>El algoritmo de <strong>Baum-Welch</strong> es un caso particular del método <em>Expectation-Maximization</em> (EM) que garantiza el incremento monótono de la verosimilitud <span class="math inline">\(\mathbb{P}(\mathcal{D}_c \mid \lambda^{(m)})\)</span> en cada iteración <span class="math inline">\(m\)</span> hasta converger a un punto estacionario <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
-<p>Para su formulación, definimos la probabilidad posterior conjunta de transitar del estado <span class="math inline">\(i\)</span> en el paso <span class="math inline">\(k\)</span> al estado <span class="math inline">\(j\)</span> en el paso <span class="math inline">\(k+1\)</span> dada toda la secuencia <span class="math inline">\(Y\)</span>:</p>
+<p>En particular, para <span class="math inline">\(k = T\)</span> se cumple <span class="math inline">\(\max_{x_{1:T} \in S^T} \mathbb{P}(X_{1:T} = x_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda) = \max_{i \in S} \delta_T(i) = \delta_T(\hat{x}_T)\)</span>. Desplegando recursivamente la igualdad <span class="math inline">\(\delta_{k+1}(\hat{x}_{k+1}) = \delta_k(\hat{x}_k)\, p_{\hat{x}_k, \hat{x}_{k+1}}(\Delta t_{k+1})\, e_{\hat{x}_{k+1}, y_{k+1}}\)</span> desde <span class="math inline">\(k = T - 1\)</span> hasta <span class="math inline">\(k = 1\)</span> se verifica que <span class="math inline">\(\mathbb{P}(X_{1:T} = \hat{x}_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda) = \delta_T(\hat{x}_T)\)</span>, lo que prueba la optimalidad global de <span class="math inline">\(\hat{X}\)</span>.</p>
+</div>
+<p>En la práctica computacional, para prevenir el subdesbordamiento numérico en secuencias extensas, se aprovecha la estricta monotonía creciente de la función logaritmo definiendo <span class="math inline">\(\tilde{\delta}_k(j) := \log \delta_k(j)\)</span>, con lo cual la <a href="#eq-viterbi-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.16</span></a> se reformula aditivamente como:</p>
+<p><span class="math display">\[
+\tilde{\delta}_k(j) = \max_{i \in S} \bigl[\tilde{\delta}_{k-1}(i) + \log p_{ij}(\Delta t_k)\bigr] + \log e_{j, y_k},
+\]</span></p>
+<p>adoptando la convención <span class="math inline">\(\log 0 = -\infty\)</span>.</p>
+</section>
+</section>
+<section id="estimación-de-parámetros" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="estimación-de-parámetros"><span class="header-section-number">4.5</span> Estimación de Parámetros</h2>
+<p>En la aplicación práctica sobre el alfabeto náhuatl, los parámetros <span class="math inline">\(\lambda = (\pi, Q, E)\)</span> —o su contraparte discretizada <span class="math inline">\(\lambda = (\pi, A, E)\)</span>— asociados a cada clase de glifo <span class="math inline">\(c\)</span> son desconocidos y deben inferirse a partir de un conjunto de <span class="math inline">\(R\)</span> secuencias de entrenamiento condicionalmente independientes <span class="math inline">\(\mathcal{D}_c = \{Y^{(1)}, Y^{(2)}, \dots, Y^{(R)}\}\)</span>, donde cada <span class="math inline">\(Y^{(r)} = (y_1^{(r)}, \dots, y_{T_r}^{(r)}) \in O^{T_r}\)</span>, mediante el principio de máxima verosimilitud:</p>
+<p><span class="math display">\[
+\hat{\lambda}_c \in \arg\max_{\lambda \in \Lambda} \ell(\lambda; \mathcal{D}_c), \qquad \text{donde} \qquad \ell(\lambda; \mathcal{D}_c) := \sum_{r=1}^{R} \log \mathbb{P}(Y^{(r)} \mid \lambda).
+\]</span></p>
+<p>Debido a que <span class="math inline">\(\log \mathbb{P}(Y^{(r)} \mid \lambda) = \log \sum_{x \in S^{T_r}} \mathbb{P}(X = x, Y^{(r)} \mid \lambda)\)</span> involucra el logaritmo de una suma sobre <span class="math inline">\(N^{T_r}\)</span> configuraciones latentes no observables, la función de log-verosimilitud es en general no cóncava y carece de una solución analítica cerrada. En consecuencia, la optimización se aborda mediante métodos iterativos de ascenso sobre cotas inferiores <span class="citation" data-cites="rabiner1989">(<a href="referencias.html#ref-rabiner1989" role="doc-biblioref">Rabiner 1989</a>)</span>.</p>
+<section id="el-algoritmo-de-expectation-maximization-baum-welch" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="el-algoritmo-de-expectation-maximization-baum-welch"><span class="header-section-number">4.5.1</span> El algoritmo de Expectation-Maximization (Baum-Welch)</h3>
+<p>El algoritmo de <strong>Baum-Welch</strong> constituye una especialización del método general <em>Expectation-Maximization</em> (EM) para Modelos Ocultos de Markov. Para simplificar la exposición, se deduce primero la iteración para una única secuencia <span class="math inline">\(Y = y_{1:T}\)</span> (con pasos unitarios discretos <span class="math inline">\(A = [a_{ij}]\)</span>) y se presenta luego su extensión inmediata a múltiples secuencias independientes <span class="math inline">\(\mathcal{D}_c\)</span> y al régimen continuo.</p>
+<p>Definamos la probabilidad posterior conjunta de efectuar la transición del estado <span class="math inline">\(i\)</span> en el paso <span class="math inline">\(k\)</span> al estado <span class="math inline">\(j\)</span> en el paso <span class="math inline">\(k+1\)</span> dada toda la observación <span class="math inline">\(Y\)</span>:</p>
 <p><span id="eq-xi-transicion"><span class="math display">\[
-\xi_k(i, j) = \mathbb{P}(X_k = i, X_{k+1} = j \mid Y, \lambda)
+\xi_k(i, j) := \mathbb{P}(X_k = i,\; X_{k+1} = j \mid Y = y_{1:T}, \lambda)
 = \frac{\alpha_k(i)\, p_{ij}(\Delta t_{k+1})\, e_{j, y_{k+1}}\, \beta_{k+1}(j)}{\mathbb{P}(Y \mid \lambda)}.
-\tag{5.15}\]</span></span></p>
-<p>Partiendo de una inicialización <span class="math inline">\(\lambda^{(0)}\)</span>, cada iteración <span class="math inline">\(m \to m+1\)</span> alterna dos pasos:</p>
+\tag{4.17}\]</span></span></p>
+<p>La validez de la segunda igualdad en la <a href="#eq-xi-transicion" class="quarto-xref">Ecuación&nbsp;<span>4.17</span></a> se deduce exactamente como en la demostración de la <a href="#prp-algoritmo-backward" class="quarto-xref">Proposición&nbsp;<span>4.4</span></a>: factorizando la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a> en el prefijo <span class="math inline">\(x_{1:k}\)</span>, la transición explícita <span class="math inline">\((x_k = i, x_{k+1} = j)\)</span> con su emisión <span class="math inline">\(e_{j, y_{k+1}}\)</span>, y el sufijo <span class="math inline">\(x_{k+1:T}\)</span>, se obtiene <span class="math inline">\(\mathbb{P}(X_k = i, X_{k+1} = j, Y_{1:T} = y_{1:T} \mid \lambda) = \alpha_k(i)\, p_{ij}(\Delta t_{k+1})\, e_{j, y_{k+1}}\, \beta_{k+1}(j)\)</span>. Además, marginalizando sobre <span class="math inline">\(j \in S\)</span> se verifica la identidad de consistencia <span class="math inline">\(\sum_{j \in S} \xi_k(i, j) = \gamma_k(i)\)</span> para todo <span class="math inline">\(k \in \{1, \dots, T-1\}\)</span>.</p>
+<p>Partiendo de una inicialización <span class="math inline">\(\lambda^{(0)} \in \Lambda\)</span>, cada iteración <span class="math inline">\(n \to n + 1\)</span> del algoritmo alterna dos etapas:</p>
 <ul>
-<li><p><strong>Paso</strong> <span class="math inline">\(E\)</span> (<em>Expectation</em>): Utilizando los parámetros vigentes <span class="math inline">\(\lambda^{(m)}\)</span>, se ejecutan los algoritmos Forward (<a href="#eq-forward-recursion" class="quarto-xref">Ecuación&nbsp;<span>5.10</span></a>) y Backward (<a href="#eq-backward-recursion" class="quarto-xref">Ecuación&nbsp;<span>5.12</span></a>) para calcular las estadísticas suficientes esperadas <span class="math inline">\(\gamma_k(i)\)</span> y <span class="math inline">\(\xi_k(i, j)\)</span>, construyendo la función auxiliar de verosimilitud logarítmica esperada: <span class="math display">\[
-\mathcal{Q}(\lambda, \lambda^{(m)}) = \sum_{X} \mathbb{P}(X \mid Y, \lambda^{(m)}) \log \mathbb{P}(X, Y \mid \lambda).
+<li><p><strong>Paso <span class="math inline">\(E\)</span> (<em>Expectation</em>):</strong> Con el parámetro vigente <span class="math inline">\(\lambda^{(n)}\)</span>, se ejecutan las recurrencias Forward (<a href="#eq-forward-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.12</span></a>) y Backward (<a href="#eq-backward-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.14</span></a>) para calcular las estadísticas suficientes esperadas <span class="math inline">\(\gamma_k^{(n)}(i)\)</span> y <span class="math inline">\(\xi_k^{(n)}(i, j)\)</span> y conformar la función auxiliar de log-verosimilitud completa esperada: <span class="math display">\[
+\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) := \mathbb{E}_{X \mid Y, \lambda^{(n)}}\bigl[\log \mathbb{P}(X, Y \mid \lambda)\bigr] = \sum_{x \in S^T} \mathbb{P}(X = x \mid Y, \lambda^{(n)}) \log \mathbb{P}(X = x, Y \mid \lambda).
 \]</span></p></li>
-<li><p><strong>Paso</strong> <span class="math inline">\(M\)</span> (<em>Maximization</em>): Se maximiza <span class="math inline">\(\mathcal{Q}(\lambda, \lambda^{(m)})\)</span> respecto a <span class="math inline">\(\lambda\)</span> sujeto a las restricciones de normalización estocástica mediante multiplicadores de Lagrange:</p>
-<ol type="1">
-<li><em>Actualización de la distribución inicial:</em> <span class="math display">\[
-\pi_i^{(m+1)} = \gamma_1(i).
-\]</span></li>
-<li><em>Actualización de la dinámica de transición:</em> En la formulación continua, las tasas fuera de la diagonal de la matriz generadora <span class="math inline">\(Q^{(m+1)}\)</span> se actualizan como: <span class="math display">\[
-q_{ij}^{(m+1)} = \frac{\sum_{k=1}^{T-1} \xi_k(i, j)}{\sum_{k=1}^{T-1} \gamma_k(i)\,\Delta t_k} \quad (i \neq j), \qquad q_{ii}^{(m+1)} = -\sum_{j \neq i} q_{ij}^{(m+1)},
-\]</span> mientras que en la cadena embebida discretizada (<span class="math inline">\(\Delta t = 1\)</span>) las probabilidades de transición resultan: <span id="eq-em-transicion"><span class="math display">\[
-a_{ij}^{(m+1)} = \frac{\sum_{k=1}^{T-1} \xi_k(i, j)}{\sum_{k=1}^{T-1} \gamma_k(i)}.
-\tag{5.16}\]</span></span></li>
-<li><em>Actualización de la matriz de emisión categórica:</em> Para cada estado <span class="math inline">\(i \in S\)</span> y cada símbolo observable <span class="math inline">\(v_m \in O\)</span>: <span id="eq-em-emision"><span class="math display">\[
-e_{im}^{(m+1)} = \frac{\sum_{k=1}^{T} \gamma_k(i)\, \mathbb{I}(y_k = v_m)}{\sum_{k=1}^{T} \gamma_k(i)},
-\tag{5.17}\]</span></span> donde <span class="math inline">\(\mathbb{I}(\cdot)\)</span> es la función indicadora. Cuando se dispone de múltiples secuencias independientes <span class="math inline">\(\{Y^{(r)}\}_{r=1}^R\)</span>, los numeradores y denominadores de (<a href="#eq-em-transicion" class="quarto-xref">Ecuación&nbsp;<span>5.16</span></a>) y (<a href="#eq-em-emision" class="quarto-xref">Ecuación&nbsp;<span>5.17</span></a>) se suman sobre todas las muestras <span class="math inline">\(r = 1, \dots, R\)</span>.</li>
-</ol></li>
+<li><p><strong>Paso <span class="math inline">\(M\)</span> (<em>Maximization</em>):</strong> Se actualiza el modelo resolviendo el problema de optimización cóncava restringida: <span class="math display">\[
+\lambda^{(n+1)} \in \arg\max_{\lambda \in \Lambda} \mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr).
+\]</span></p></li>
 </ul>
+<div id="thm-monotonicidad-em" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 4.2 (Monotonicidad de la verosimilitud en el algoritmo de Baum-Welch)</strong></span> Sea <span class="math inline">\(\{\lambda^{(n)}\}_{n \ge 0} \subseteq \Lambda\)</span> la sucesión de parámetros generada por el algoritmo EM. Para todo <span class="math inline">\(n \ge 0\)</span> tal que <span class="math inline">\(\mathbb{P}(Y \mid \lambda^{(n)}) &gt; 0\)</span>, cualquier parámetro <span class="math inline">\(\lambda \in \Lambda\)</span> que satisfaga <span class="math inline">\(\mathcal{Q}(\lambda, \lambda^{(n)}) \ge \mathcal{Q}(\lambda^{(n)}, \lambda^{(n)})\)</span> verifica:</p>
+<p><span class="math display">\[
+\log \mathbb{P}(Y \mid \lambda) \ge \log \mathbb{P}(Y \mid \lambda^{(n)}).
+\]</span></p>
+<p>En particular, la sucesión de log-verosimilitudes <span class="math inline">\(\{\log \mathbb{P}(Y \mid \lambda^{(n)})\}_{n \ge 0}\)</span> es monótona no decreciente y convergente (al estar acotada superiormente por <span class="math inline">\(0\)</span>).</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Para toda trayectoria <span class="math inline">\(x \in S^T\)</span> con <span class="math inline">\(\mathbb{P}(X = x \mid Y, \lambda^{(n)}) &gt; 0\)</span> y cualquier <span class="math inline">\(\lambda \in \Lambda\)</span> con <span class="math inline">\(\mathbb{P}(X = x, Y \mid \lambda) &gt; 0\)</span>, la definición de probabilidad condicional proporciona la identidad:</p>
+<p><span class="math display">\[
+\log \mathbb{P}(Y \mid \lambda) = \log \mathbb{P}(X = x, Y \mid \lambda) - \log \mathbb{P}(X = x \mid Y, \lambda).
+\]</span></p>
+<p>Tomando esperanza respecto a la distribución posterior <span class="math inline">\(q^{(n)}(x) := \mathbb{P}(X = x \mid Y, \lambda^{(n)})\)</span> en ambos miembros (y advirtiendo que el miembro izquierdo es constante respecto a <span class="math inline">\(x\)</span>):</p>
+<p><span class="math display">\[
+\log \mathbb{P}(Y \mid \lambda) = \mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) - \sum_{x \in S^T} q^{(n)}(x) \log \mathbb{P}(X = x \mid Y, \lambda).
+\]</span></p>
+<p>Restando esta identidad evaluada en <span class="math inline">\(\lambda^{(n)}\)</span> de su evaluación en <span class="math inline">\(\lambda\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\log \mathbb{P}(Y \mid \lambda) - \log \mathbb{P}(Y \mid \lambda^{(n)})
+&amp;= \Bigl[\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) - \mathcal{Q}\bigl(\lambda^{(n)}, \lambda^{(n)}\bigr)\Bigr] \\
+&amp;\quad + \sum_{x \in S^T} q^{(n)}(x) \log \frac{\mathbb{P}(X = x \mid Y, \lambda^{(n)})}{\mathbb{P}(X = x \mid Y, \lambda)}.
+\end{aligned}
+\]</span></p>
+<p>El segundo sumando es precisamente la divergencia de Kullback-Leibler <span class="math inline">\(D_{\mathrm{KL}}\bigl(\mathbb{P}(\cdot \mid Y, \lambda^{(n)}) \,\|\, \mathbb{P}(\cdot \mid Y, \lambda)\bigr)\)</span>. Por la desigualdad de Jensen aplicada a la función estrictamente convexa <span class="math inline">\(-\log(\cdot)\)</span>:</p>
+<p><span class="math display">\[
+D_{\mathrm{KL}}\bigl(q^{(n)} \,\|\, \mathbb{P}(\cdot \mid Y, \lambda)\bigr) = \sum_{x : q^{(n)}(x) &gt; 0} q^{(n)}(x) \left(-\log \frac{\mathbb{P}(X = x \mid Y, \lambda)}{q^{(n)}(x)}\right) \ge -\log \sum_{x : q^{(n)}(x) &gt; 0} \mathbb{P}(X = x \mid Y, \lambda) \ge 0.
+\]</span></p>
+<p>Por consiguiente, <span class="math inline">\(\log \mathbb{P}(Y \mid \lambda) - \log \mathbb{P}(Y \mid \lambda^{(n)}) \ge \mathcal{Q}(\lambda, \lambda^{(n)}) - \mathcal{Q}(\lambda^{(n)}, \lambda^{(n)}) \ge 0\)</span>. Dado que <span class="math inline">\(\log \mathbb{P}(Y \mid \lambda^{(n)}) \le 0\)</span> para todo <span class="math inline">\(n\)</span>, la sucesión es monótona no decreciente y acotada superiormente, luego convergente en <span class="math inline">\(\mathbb{R}\)</span>.</p>
+</div>
+<div id="prp-reestimacion-baum-welch" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.6 (Ecuaciones cerradas de reestimación en el Paso <span class="math inline">\(M\)</span>)</strong></span> En el modelo discretizado <span class="math inline">\(\lambda = (\pi, A, E)\)</span> con pasos uniformes <span class="math inline">\(\Delta t = 1\)</span>, siempre que las ocupaciones esperadas en los denominadores sean estrictamente positivas, el maximizador único de <span class="math inline">\(\mathcal{Q}(\lambda, \lambda^{(n)})\)</span> sobre <span class="math inline">\(\Lambda\)</span> viene dado por:</p>
+<ol type="1">
+<li><strong>Actualización de la distribución inicial:</strong> <span class="math display">\[
+\pi_i^{(n+1)} = \gamma_1^{(n)}(i), \qquad \forall\, i \in S.
+\]</span></li>
+<li><strong>Actualización de la matriz de transición discretizada:</strong> <span id="eq-em-transicion"><span class="math display">\[
+a_{ij}^{(n+1)} = \frac{\sum_{k=1}^{T-1} \xi_k^{(n)}(i, j)}{\sum_{k=1}^{T-1} \gamma_k^{(n)}(i)}, \qquad \forall\, i, j \in S.
+\tag{4.18}\]</span></span></li>
+<li><strong>Actualización de la matriz de emisión categórica:</strong> Para cada estado <span class="math inline">\(i \in S\)</span> y cada símbolo <span class="math inline">\(v_m \in O\)</span> (<span class="math inline">\(m = 1, \dots, M\)</span>): <span id="eq-em-emision"><span class="math display">\[
+e_{im}^{(n+1)} = \frac{\sum_{k=1}^{T} \gamma_k^{(n)}(i)\, \mathbf{1}_{\{y_k = v_m\}}}{\sum_{k=1}^{T} \gamma_k^{(n)}(i)},
+\tag{4.19}\]</span></span> donde <span class="math inline">\(\mathbf{1}_{\{\cdot\}}\)</span> denota la función indicadora.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Sustituyendo la factorización de la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a> en la definición de <span class="math inline">\(\mathcal{Q}(\lambda, \lambda^{(n)})\)</span> y aplicando la linealidad de la esperanza (adoptando la convención estándar <span class="math inline">\(0 \log 0 = 0\)</span>), la función auxiliar se desacopla en tres términos independientes respecto a <span class="math inline">\(\pi\)</span>, <span class="math inline">\(A\)</span> y <span class="math inline">\(E\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr)
+&amp;= \sum_{i \in S} \gamma_1^{(n)}(i) \log \pi_i
++ \sum_{i \in S} \sum_{j \in S} \left(\sum_{k=1}^{T-1} \xi_k^{(n)}(i, j)\right) \log a_{ij} \\
+&amp;\quad + \sum_{i \in S} \sum_{m=1}^{M} \left(\sum_{k=1}^{T} \gamma_k^{(n)}(i)\, \mathbf{1}_{\{y_k = v_m\}}\right) \log e_{im}.
+\end{aligned}
+\]</span></p>
+<p>Cada bloque puede maximizarse de forma independiente sobre su respectivo símplice de probabilidad. A modo de demostración detallada, considérese la <span class="math inline">\(i\)</span>-ésima fila <span class="math inline">\(a_{i\cdot} = (a_{i1}, \dots, a_{iN})\)</span> de <span class="math inline">\(A\)</span>, sujeta a la restricción <span class="math inline">\(\sum_{j \in S} a_{ij} = 1\)</span> con <span class="math inline">\(a_{ij} \ge 0\)</span>. Denotando <span class="math inline">\(\Xi_{ij} := \sum_{k=1}^{T-1} \xi_k^{(n)}(i, j) \ge 0\)</span>, el Lagrangiano asociado es:</p>
+<p><span class="math display">\[
+\mathcal{L}_i(a_{i\cdot}, \mu_i) = \sum_{j \in S} \Xi_{ij} \log a_{ij} - \mu_i \left(\sum_{j \in S} a_{ij} - 1\right).
+\]</span></p>
+<p>Igualando a cero las derivadas parciales para los índices con <span class="math inline">\(\Xi_{ij} &gt; 0\)</span>:</p>
+<p><span class="math display">\[
+\frac{\partial \mathcal{L}_i}{\partial a_{ij}} = \frac{\Xi_{ij}}{a_{ij}} - \mu_i = 0 \implies a_{ij} = \frac{\Xi_{ij}}{\mu_i},
+\]</span></p>
+<p>mientras que para los índices con <span class="math inline">\(\Xi_{ij} = 0\)</span>, la maximización sobre el borde del símplice exige <span class="math inline">\(a_{ij} = 0\)</span> (ya que cualquier masa asignada a un término de peso nulo reduce la masa disponible para los términos con <span class="math inline">\(\Xi_{ij} &gt; 0\)</span>). Sumando sobre todo <span class="math inline">\(j \in S\)</span> e imponiendo la restricción de normalización:</p>
+<p><span class="math display">\[
+1 = \sum_{j \in S} a_{ij} = \frac{1}{\mu_i} \sum_{j \in S} \sum_{k=1}^{T-1} \xi_k^{(n)}(i, j) = \frac{1}{\mu_i} \sum_{k=1}^{T-1} \gamma_k^{(n)}(i) \implies \mu_i = \sum_{k=1}^{T-1} \gamma_k^{(n)}(i).
+\]</span></p>
+<p>Sustituyendo <span class="math inline">\(\mu_i\)</span> se recupera exactamente la <a href="#eq-em-transicion" class="quarto-xref">Ecuación&nbsp;<span>4.18</span></a>. Como la función <span class="math inline">\(\sum_{j} \Xi_{ij} \log a_{ij}\)</span> es estrictamente cóncava sobre la cara positiva del símplice definida por <span class="math inline">\(\{j : \Xi_{ij} &gt; 0\}\)</span>, el punto estacionario hallado es el único maximizador global. Procediendo de modo idéntico con los multiplicadores de Lagrange para <span class="math inline">\(\pi \in \Delta_{N-1}\)</span> (usando <span class="math inline">\(\sum_{i \in S} \gamma_1^{(n)}(i) = 1\)</span>) y para cada fila <span class="math inline">\(e_{i\cdot} \in \Delta_{M-1}\)</span> (usando <span class="math inline">\(\sum_{m=1}^{M} \mathbf{1}_{\{y_k = v_m\}} = 1\)</span>) se obtienen las fórmulas de actualización de <span class="math inline">\(\pi_i^{(n+1)}\)</span> y la <a href="#eq-em-emision" class="quarto-xref">Ecuación&nbsp;<span>4.19</span></a>.</p>
+</div>
+<p>Cuando se dispone de un conjunto de <span class="math inline">\(R\)</span> secuencias de entrenamiento independientes <span class="math inline">\(\mathcal{D}_c = \{Y^{(1)}, \dots, Y^{(R)}\}\)</span>, la función auxiliar total es la suma <span class="math inline">\(\mathcal{Q}(\lambda, \lambda^{(n)}) = \sum_{r=1}^{R} \mathcal{Q}^{(r)}(\lambda, \lambda^{(n)})\)</span>, por lo que el mismo argumento de multiplicadores de Lagrange produce:</p>
+<p><span class="math display">\[
+\pi_i^{(n+1)} = \frac{1}{R} \sum_{r=1}^{R} \gamma_1^{(r, n)}(i), \qquad
+a_{ij}^{(n+1)} = \frac{\sum_{r=1}^{R} \sum_{k=1}^{T_r - 1} \xi_k^{(r, n)}(i, j)}{\sum_{r=1}^{R} \sum_{k=1}^{T_r - 1} \gamma_k^{(r, n)}(i)}, \qquad
+e_{im}^{(n+1)} = \frac{\sum_{r=1}^{R} \sum_{k=1}^{T_r} \gamma_k^{(r, n)}(i)\, \mathbf{1}_{\{y_k^{(r)} = v_m\}}}{\sum_{r=1}^{R} \sum_{k=1}^{T_r} \gamma_k^{(r, n)}(i)}.
+\]</span></p>
+<p>En la formulación continua basada en la matriz generadora <span class="math inline">\(Q\)</span>, el estimador exacto por EM requiere evaluar las expectativas condicionales del número de saltos instantáneos y de los tiempos de permanencia continuos dentro de cada intervalo <span class="math inline">\([t_k, t_{k+1}]\)</span>. No obstante, en el régimen de muestreo fino donde <span class="math inline">\(\Delta t_k \|Q\|_\infty \ll 1\)</span> (de modo que la probabilidad de que ocurran dos o más saltos latentes en un mismo intervalo es de orden <span class="math inline">\(o(\Delta t_k)\)</span>), el desarrollo de primer orden <span class="math inline">\(P(\Delta t_k) = I + Q\Delta t_k + o(\Delta t_k)\)</span> motiva la regla de actualización aproximada de las tasas fuera de la diagonal:</p>
+<p><span class="math display">\[
+q_{ij}^{(n+1)} = \frac{\sum_{k=1}^{T-1} \xi_k^{(n)}(i, j)}{\sum_{k=1}^{T-1} \gamma_k^{(n)}(i)\,\Delta t_k} \quad (i \neq j), \qquad q_{ii}^{(n+1)} = -\sum_{j \neq i} q_{ij}^{(n+1)},
+\]</span></p>
+<p>la cual preserva explícitamente las restricciones <span class="math inline">\(q_{ij}^{(n+1)} \ge 0\)</span> (<span class="math inline">\(i \neq j\)</span>) y <span class="math inline">\(Q^{(n+1)}\mathbf{1} = \mathbf{0}\)</span> en cada iteración.</p>
 <div id="fig-ME" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ME-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/imagenesHMM/ME_HMM.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="500">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ME-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.3: Esquema general del algoritmo Expectation–Maximization (Baum–Welch) para un Modelo Oculto de Markov. En el Paso E se estiman las probabilidades posteriores de los estados ocultos y las transiciones esperadas mediante los algoritmos Forward–Backward. En el Paso M se actualizan iterativamente la matriz generadora y la matriz de emisión para maximizar la verosimilitud de las observaciones.
+Figura&nbsp;4.3: Esquema general del algoritmo Expectation–Maximization (Baum–Welch) para un Modelo Oculto de Markov. En el Paso E se estiman las probabilidades posteriores de los estados ocultos y las transiciones esperadas mediante los algoritmos Forward–Backward. En el Paso M se actualizan iterativamente la matriz generadora y la matriz de emisión para maximizar la verosimilitud de las observaciones.
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="topología-de-bakis-para-modelado-de-trazos-unidireccionales" class="level3" data-number="5.5.2">
-<h3 data-number="5.5.2" class="anchored" data-anchor-id="topología-de-bakis-para-modelado-de-trazos-unidireccionales"><span class="header-section-number">5.5.2</span> Topología de Bakis para modelado de trazos unidireccionales</h3>
-<p>Un modelo HMM sin restricciones (denominado <em>ergódico</em>) permite transiciones entre cualquier par de estados <span class="math inline">\(i, j \in S\)</span>, lo que implica un elevado número de parámetros libres (<span class="math inline">\(N^2 - N\)</span> en la matriz de transición) y permite ciclos arbitrarios de retroceso espacial. Sin embargo, dado que nuestras ventanas deslizantes recorren cada glifo de izquierda a derecha, la secuencia de rasgos posee un ordenamiento espacial unidireccional estricto <span class="citation" data-cites="plotz2009">(<a href="referencias.html#ref-plotz2009" role="doc-biblioref">Plötz y Fink 2009</a>)</span>.</p>
+<section id="topología-de-bakis-para-modelado-de-trazos-unidireccionales" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="topología-de-bakis-para-modelado-de-trazos-unidireccionales"><span class="header-section-number">4.5.2</span> Topología de Bakis para modelado de trazos unidireccionales</h3>
+<p>Un Modelo Oculto de Markov sin restricciones topológicas (denominado <em>ergódico</em>) admite transiciones entre cualquier par ordenado <span class="math inline">\((i, j) \in S \times S\)</span>, lo que introduce <span class="math inline">\(N(N - 1)\)</span> parámetros libres en la matriz de transición y habilita ciclos arbitrarios de retroceso espacial. Sin embargo, dado que las ventanas deslizantes recorren cada glifo estrictamente de izquierda a derecha, la secuencia de rasgos morfológicos exhibe un ordenamiento espacial unidireccional bien definido <span class="citation" data-cites="plotz2009">(<a href="referencias.html#ref-plotz2009" role="doc-biblioref">Plötz y Fink 2009</a>)</span>.</p>
 <div id="def-topologia-bakis" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 5.10 (Topología izquierda-derecha (Modelo de Bakis))</strong></span> Se dice que un Modelo Oculto de Markov posee una <strong>topología de Bakis</strong> de orden <span class="math inline">\(\Delta \in \mathbb{N}\)</span> si sus estados latentes <span class="math inline">\(S = \{1, 2, \dots, N\}\)</span> están ordenados secuencialmente de izquierda a derecha y su matriz de transición <span class="math inline">\(A\)</span> (equivalentemente, su matriz generadora <span class="math inline">\(Q\)</span>) satisface las restricciones de nulidad:</p>
+<p><span class="theorem-title"><strong>Definición 4.10 (Topología izquierda-derecha (Modelo de Bakis))</strong></span> Se dice que un Modelo Oculto de Markov discretizado <span class="math inline">\(\lambda = (\pi, A, E)\)</span> posee una <strong>topología de Bakis</strong> de ancho de banda (u orden de salto) <span class="math inline">\(\Delta \in \{1, \dots, N-1\}\)</span> si sus estados latentes <span class="math inline">\(S = \{1, 2, \dots, N\}\)</span> están ordenados secuencialmente de izquierda a derecha y su matriz de transición <span class="math inline">\(A\)</span> es triangular superior bandeada, satisfaciendo las restricciones de nulidad:</p>
 <p><span id="eq-bakis-restriccion"><span class="math display">\[
 a_{ij} = 0 \quad \forall\, j &lt; i \qquad \text{y} \qquad a_{ij} = 0 \quad \forall\, j &gt; i + \Delta,
-\tag{5.18}\]</span></span></p>
-<p>junto con la condición inicial determinista <span class="math inline">\(\pi = (1, 0, \dots, 0)^\top\)</span> y un estado final absorbente (<span class="math inline">\(a_{NN} = 1\)</span>).</p>
+\tag{4.20}\]</span></span></p>
+<p>junto con la distribución inicial determinista <span class="math inline">\(\pi = (1, 0, \dots, 0)^\top\)</span> y un estado terminal absorbente (<span class="math inline">\(a_{NN} = 1\)</span>).</p>
 </div>
-<p>Con <span class="math inline">\(\Delta = 2\)</span> (configuración estándar de Bakis), desde cualquier estado <span class="math inline">\(i\)</span> el modelo únicamente puede:</p>
+<p>Conviene precisar que, en la formulación continua, exigir que el generador <span class="math inline">\(Q\)</span> sea triangular superior (<span class="math inline">\(q_{ij} = 0\)</span> para <span class="math inline">\(j &lt; i\)</span>) garantiza que <span class="math inline">\(P(t) = e^{Qt}\)</span> sea igualmente triangular superior para todo <span class="math inline">\(t \ge 0\)</span> (conservando la unidireccionalidad), mientras que la restricción de banda superior <span class="math inline">\(a_{ij} = 0\)</span> para <span class="math inline">\(j &gt; i + \Delta\)</span> se impone directamente sobre la matriz de transición discretizada <span class="math inline">\(A\)</span> (pues las potencias sucesivas <span class="math inline">\(Q^n\)</span> en la <a href="#eq-exponencial-matricial" class="quarto-xref">Ecuación&nbsp;<span>4.8</span></a> propagan entradas no nulas por encima de la <span class="math inline">\(\Delta\)</span>-ésima superdiagonal para <span class="math inline">\(\Delta t &gt; 0\)</span> finito).</p>
+<p>Con <span class="math inline">\(\Delta = 2\)</span> (configuración estándar de Bakis), el número de grados de libertad en la matriz de transición se reduce de <span class="math inline">\(N(N - 1)\)</span> a <span class="math inline">\(2N - 3\)</span> (para <span class="math inline">\(N \ge 2\)</span>), y desde cualquier estado <span class="math inline">\(i \le N - 2\)</span> el modelo únicamente puede:</p>
 <ol type="1">
-<li><strong>Permanecer</strong> en el mismo estado (<span class="math inline">\(i \to i\)</span>, absorbendo variaciones en el ancho horizontal del trazo),</li>
-<li><strong>Avanzar</strong> al estado inmediatamente contiguo (<span class="math inline">\(i \to i+1\)</span>, progresión normal del carácter), o</li>
-<li><strong>Saltar</strong> un estado (<span class="math inline">\(i \to i+2\)</span>, tolerando omisiones o compresiones locales del glifo).</li>
+<li><strong>Permanecer</strong> en el mismo estado (<span class="math inline">\(i \to i\)</span>, absorbiendo dilataciones horizontales del trazo),</li>
+<li><strong>Avanzar</strong> al estado inmediatamente contiguo (<span class="math inline">\(i \to i + 1\)</span>, progresión canónica del carácter), o</li>
+<li><strong>Saltar</strong> un estado (<span class="math inline">\(i \to i + 2\)</span>, tolerando omisiones locales o compresiones caligráficas del glifo).</li>
 </ol>
-<p>Una propiedad algorítmica crucial del algoritmo de Baum-Welch (<a href="#eq-em-transicion" class="quarto-xref">Ecuación&nbsp;<span>5.16</span></a>) es que <strong>preserva los ceros estructurales</strong>: si se inicializan <span class="math inline">\(a_{ij}^{(0)} = 0\)</span> (o <span class="math inline">\(q_{ij}^{(0)} = 0\)</span>) para los pares prohibidos en (<a href="#eq-bakis-restriccion" class="quarto-xref">Ecuación&nbsp;<span>5.18</span></a>), entonces <span class="math inline">\(\xi_k(i, j) = 0\)</span> en todas las iteraciones subsecuentes, garantizando que el modelo entrenado respete estrictamente la topología de Bakis y reduciendo drásticamente el riesgo de sobreajuste ante escasez de datos.</p>
-<p>Finalmente, para cuantificar la incertidumbre estadística de los parámetros estimados <span class="math inline">\(\hat{\lambda}_c\)</span> y de las métricas de clasificación en escenarios de muestras finitas, este marco se complementa mediante <strong>remuestreo bootstrap no paramétrico</strong> <span class="citation" data-cites="efron1994">(<a href="referencias.html#ref-efron1994" role="doc-biblioref">Efron y Tibshirani 1994</a>)</span>, generando <span class="math inline">\(B\)</span> réplicas con reemplazo del conjunto de secuencias de entrenamiento <span class="math inline">\(\mathcal{D}_c^{*(b)}\)</span> para construir distribuciones empíricas de verosimilitud e intervalos de confianza sobre el desempeño del clasificador.</p>
+<p>Una propiedad estructural fundamental del algoritmo de Baum-Welch es que respeta automáticamente estas restricciones topológicas sin requerir proyecciones adicionales.</p>
+<div id="prp-invarianza-ceros-bakis" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.7 (Invarianza de los ceros estructurales bajo Baum-Welch)</strong></span> Sea <span class="math inline">\(\{\lambda^{(n)}\}_{n \ge 0}\)</span> la sucesión de parámetros producida por las ecuaciones de reestimación de la <a href="#prp-reestimacion-baum-welch" class="quarto-xref">Proposición&nbsp;<span>4.6</span></a>. Si la inicialización <span class="math inline">\(\lambda^{(0)} = (\pi^{(0)}, A^{(0)}, E^{(0)})\)</span> satisface <span class="math inline">\(\pi_i^{(0)} = 0\)</span> o <span class="math inline">\(a_{ij}^{(0)} = 0\)</span> (o <span class="math inline">\(e_{im}^{(0)} = 0\)</span>) para algún índice, entonces dicha nulidad se preserva en todas las iteraciones subsecuentes:</p>
+<p><span class="math display">\[
+\pi_i^{(0)} = 0 \implies \pi_i^{(n)} = 0, \qquad
+a_{ij}^{(0)} = 0 \implies a_{ij}^{(n)} = 0, \qquad
+e_{im}^{(0)} = 0 \implies e_{im}^{(n)} = 0 \qquad \forall\, n \in \mathbb{N}.
+\]</span></p>
+<p>En particular, si <span class="math inline">\(\lambda^{(0)}\)</span> respeta la topología de Bakis de la <a href="#eq-bakis-restriccion" class="quarto-xref">Ecuación&nbsp;<span>4.20</span></a>, entonces <span class="math inline">\(\lambda^{(n)}\)</span> pertenece a la misma clase topológica para todo <span class="math inline">\(n \ge 0\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span>Se procede por inducción sobre el índice de iteración <span class="math inline">\(n \ge 0\)</span>. El caso base <span class="math inline">\(n = 0\)</span> es inmediato por hipótesis. Supóngase que <span class="math inline">\(a_{ij}^{(n)} = 0\)</span> para un par prohibido <span class="math inline">\((i, j)\)</span>. Entonces, de acuerdo con la <a href="#eq-xi-transicion" class="quarto-xref">Ecuación&nbsp;<span>4.17</span></a> (con <span class="math inline">\(p_{ij}(\Delta t_{k+1}) = a_{ij}^{(n)}\)</span>), para toda secuencia <span class="math inline">\(r \in \{1, \dots, R\}\)</span> y todo paso <span class="math inline">\(k \in \{1, \dots, T_r - 1\}\)</span>:</p>
+<p><span class="math display">\[
+\xi_k^{(r, n)}(i, j) = \frac{\alpha_k^{(r, n)}(i)\, a_{ij}^{(n)}\, e_{j, y_{k+1}^{(r)}}^{(n)}\, \beta_{k+1}^{(r, n)}(j)}{\mathbb{P}(Y^{(r)} \mid \lambda^{(n)})} = 0.
+\]</span></p>
+<p>Al sustituir en la <a href="#eq-em-transicion" class="quarto-xref">Ecuación&nbsp;<span>4.18</span></a>, el numerador se anula idénticamente, lo que implica <span class="math inline">\(a_{ij}^{(n+1)} = 0\)</span>. El razonamiento para <span class="math inline">\(\pi_i^{(0)} = 0\)</span> es análogo: <span class="math inline">\(\alpha_1^{(r, n)}(i) = \pi_i^{(n)} e_{i, y_1^{(r)}}^{(n)} = 0\)</span> conlleva <span class="math inline">\(\gamma_1^{(r, n)}(i) = 0\)</span> por la <a href="#eq-gamma-posterior" class="quarto-xref">Ecuación&nbsp;<span>4.15</span></a>, luego <span class="math inline">\(\pi_i^{(n+1)} = 0\)</span>. Igualmente, si <span class="math inline">\(e_{im}^{(n)} = 0\)</span>, entonces para todo <span class="math inline">\(k\)</span> con <span class="math inline">\(y_k^{(r)} = v_m\)</span> se tiene <span class="math inline">\(\alpha_k^{(r, n)}(i) = 0\)</span>, luego <span class="math inline">\(\gamma_k^{(r, n)}(i)\,\mathbf{1}_{\{y_k^{(r)} = v_m\}} = 0\)</span> y por la <a href="#eq-em-emision" class="quarto-xref">Ecuación&nbsp;<span>4.19</span></a> resulta <span class="math inline">\(e_{im}^{(n+1)} = 0\)</span>. En particular, para la topología de Bakis, la condición <span class="math inline">\(a_{Nj}^{(0)} = 0\)</span> para todo <span class="math inline">\(j \neq N\)</span> implica <span class="math inline">\(a_{Nj}^{(n)} = 0\)</span> para <span class="math inline">\(j \neq N\)</span>, lo cual fuerza <span class="math inline">\(a_{NN}^{(n)} = 1\)</span> por estocasticidad de la última fila.</p>
+</div>
+<p>Esta propiedad garantiza que el entrenamiento por máxima verosimilitud conserve estrictamente la morfología unidireccional de Bakis y mitigue de forma sustancial el sobreajuste en escenarios de escasez muestral.</p>
+<p>Finalmente, dado que los estimadores de máxima verosimilitud <span class="math inline">\(\hat{\lambda}_c\)</span> obtenidos en regímenes de muestras finitas presentan variabilidad muestral cuya distribución asintótica resulta difícil de evaluar analíticamente en modelos latentes no regulares, este marco probabilístico se complementa mediante <strong>remuestreo bootstrap no paramétrico</strong> <span class="citation" data-cites="efron1994">(<a href="referencias.html#ref-efron1994" role="doc-biblioref">Efron y Tibshirani 1994</a>)</span>. Generando <span class="math inline">\(B\)</span> réplicas independientes <span class="math inline">\(\mathcal{D}_c^{*(b)}\)</span> (<span class="math inline">\(b = 1, \dots, B\)</span>) mediante muestreo aleatorio con reemplazo sobre el conjunto de secuencias de entrenamiento <span class="math inline">\(\mathcal{D}_c\)</span>, se reestiman los modelos <span class="math inline">\(\hat{\lambda}_c^{*(b)}\)</span> para construir distribuciones empíricas de log-verosimilitud, estimaciones de error estándar e intervalos de confianza sobre las métricas de clasificación del sistema.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
@@ -1302,13 +1598,13 @@ Rudin, Walter. 1987. <em>Real and Complex Analysis</em>. 3.ª ed. New York: McGr
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./cap4hmm.html" class="pagination-link" aria-label="Fundamentos Matemáticos de los Modelos Probabilísticos (HMM)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fundamentos Matemáticos de los Modelos Probabilísticos (HMM)</span></span>
+      <a href="./capitulo1.html" class="pagination-link" aria-label="Marco Contextual y Planteamiento del Problema">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Marco Contextual y Planteamiento del Problema</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./capitulo5a.html" class="pagination-link" aria-label="Fundamentos matemáticos de las Redes Neuronales Convolucionales">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Fundamentos matemáticos de las Redes Neuronales Convolucionales</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./capitulo3.html" class="pagination-link" aria-label="Fundamentos matemáticos de las Redes Neuronales Convolucionales">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fundamentos matemáticos de las Redes Neuronales Convolucionales</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1317,4 +1613,4 @@ Rudin, Walter. 1987. <em>Real and Complex Analysis</em>. 3.ª ed. New York: McGr
 
 
 
-</body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/maribecrurod-art/TESIS-Q/edit/main/capitulo2.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/maribecrurod-art/TESIS-Q/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/maribecrurod-art/TESIS-Q/blob/main/capitulo2.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></div></div></footer></body></html>

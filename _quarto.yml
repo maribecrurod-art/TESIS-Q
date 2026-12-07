@@ -33,15 +33,23 @@ book:
   image: LOGOunach.png
   sharing: [twitter, facebook]
   downloads: [pdf, epub]
+  repo-url: https://github.com/maribecrurod-art/TESIS-Q
+  repo-actions: [edit, issue, source]
+  page-navigation: true
+  sidebar:
+    logo: LOGOunach.png
+    style: floating
+    collapse-level: 2
+    border: true
+    search: true
   favicon: LOGOunach.png
   chapters: 
     - index.qmd
     - introduccion.qmd
     - objetivos.qmd
     - capitulo1.qmd
-    - cap4hmm.qmd
     - capitulo2.qmd
-    - capitulo5a.qmd
+    - capitulo3.qmd
     - capitulo4.qmd
     - capitulo5.qmd
     - conclusiones.qmd
