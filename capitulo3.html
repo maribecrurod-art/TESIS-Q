@@ -1304,7 +1304,11 @@ P_\theta(\mathcal{D}) = \prod_{i=1}^{N} P_\theta(Y_i = c_i^* \mid x_i) = \prod_{
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Demostración</em>. </span>Sustituyendo la <a href="#eq-softmax" class="quarto-xref">Ecuación&nbsp;<span>5.50</span></a> en la pérdida: <span class="math display">\[
-\mathcal{L}(z, y) = -\sum_{j=1}^{k} y_j \left(z_j - \log\!\sum_{r=1}^{k} e^{z_r}\right) = -\sum_{j=1}^{k} y_j z_j + \left(\sum_{j=1}^{k} y_j\right)\log\!\sum_{r=1}^{k} e^{z_r} = -\sum_{j=1}^{k} y_j z_j + \log\!\sum_{r=1}^{k} e^{z_r}.
+\begin{aligned}
+\mathcal{L}(z, y) = &amp; -\sum_{j=1}^{k} y_j \left(z_j - \log\!\sum_{r=1}^{k} e^{z_r}\right)\\
+&amp; = -\sum_{j=1}^{k} y_j z_j + \left(\sum_{j=1}^{k} y_j\right)\log\!\sum_{r=1}^{k} e^{z_r} \\
+&amp;= -\sum_{j=1}^{k} y_j z_j + \log\!\sum_{r=1}^{k} e^{z_r}.
+\end{aligned}
 \]</span> Derivando parcialmente respecto a una componente arbitraria <span class="math inline">\(z_s\)</span> (<span class="math inline">\(s \in \{1,\dots,k\}\)</span>): <span class="math display">\[
 \frac{\partial \mathcal{L}}{\partial z_s} = -y_s + \frac{e^{z_s}}{\sum_{r=1}^{k} e^{z_r}} = p_s - y_s.
 \]</span> Agrupando todas las componentes se obtiene <span class="math inline">\(\nabla_z \mathcal{L}(z, y) = p - y\)</span>.</p>
@@ -1488,11 +1492,13 @@ x_{t+1} = (1 - 2\eta)x_t, \quad y_{t+1} = (1 - 2\eta)y_t.
 <div class="proof">
 <p><span class="proof-title"><em>Demostración</em>. </span>Sea <span class="math inline">\(\mathbf{1}_{\{i \in \mathcal{B}\}}\)</span> la variable indicadora de inclusión de la <span class="math inline">\(i\)</span>-ésima muestra en el lote (en muestreo sin reemplazo, <span class="math inline">\(\mathbb{P}(i \in \mathcal{B}) = B/N\)</span>). Por linealidad de la esperanza:</p>
 <p><span class="math display">\[
+\begin{aligned}
 \mathbb{E}_{\mathcal{B}}\!\left[g_{\mathcal{B}}(\theta)\right]
-= \mathbb{E}_{\mathcal{B}}\!\left[\frac{1}{B} \sum_{i=1}^{N} \mathbf{1}_{\{i \in \mathcal{B}\}} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big)\right]
-= \frac{1}{B} \sum_{i=1}^{N} \frac{B}{N} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big)
-= \frac{1}{N} \sum_{i=1}^{N} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big)
-= \nabla J(\theta).
+= &amp; \mathbb{E}_{\mathcal{B}}\!\left[\frac{1}{B} \sum_{i=1}^{N} \mathbf{1}_{\{i \in \mathcal{B}\}} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big)\right]\\
+&amp; = \frac{1}{B} \sum_{i=1}^{N} \frac{B}{N} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big) \\
+&amp; = \frac{1}{N} \sum_{i=1}^{N} \nabla_\theta \mathcal{L}\big(f_\theta(x_i), y_i\big)\\
+&amp; = \nabla J(\theta).
+\end{aligned}
 \]</span></p>
 <p>El mismo resultado sigue de manera inmediata en muestreo con reemplazo por identidad de distribución de cada índice <span class="math inline">\(i_r \sim \mathrm{Unif}\{1,\dots,N\}\)</span>.</p>
 </div>

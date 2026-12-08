@@ -722,7 +722,7 @@ F'(t) = M'(t)e^{-Qt} + M(t)\bigl(-Q e^{-Qt}\bigr) = \bigl(M(t)Q - M(t)Q\bigr)e^{
 \]</span> Por tanto, <span class="math inline">\(F(t)\)</span> es constante e igual a <span class="math inline">\(F(0) = M(0)e^{0} = I\)</span>. Multiplicando a la derecha por <span class="math inline">\(e^{Qt}\)</span> (y utilizando el inciso 3 con <span class="math inline">\(s = -t\)</span>, de modo que <span class="math inline">\(e^{-Qt}e^{Qt} = e^{0} = I\)</span>), se concluye <span class="math inline">\(M(t) = e^{Qt}\)</span>.</p></li>
 <li><p><strong>Propiedad de semigrupo:</strong> Como las matrices <span class="math inline">\(Qt\)</span> y <span class="math inline">\(Qs\)</span> conmutan y las series que definen <span class="math inline">\(e^{Qt}\)</span> y <span class="math inline">\(e^{Qs}\)</span> convergen absolutamente, el producto de Cauchy de ambas series converge absolutamente y produce: <span class="math display">\[
 \begin{aligned}
-e^{Qt} e^{Qs} \\
+e^{Qt} e^{Qs}
 &amp; = \sum_{n=0}^{\infty} \sum_{r=0}^{n} \frac{(Qt)^r}{r!} \frac{(Qs)^{n-r}}{(n-r)!} \\
 &amp; = \sum_{n=0}^{\infty} \frac{Q^n}{n!} \sum_{r=0}^{n} \binom{n}{r} t^r s^{n-r} \\
 &amp; = \sum_{n=0}^{\infty} \frac{\bigl(Q(t+s)\bigr)^n}{n!} = e^{Q(t+s)}.
@@ -986,16 +986,16 @@ Figura&nbsp;4.2: Modelo Oculto de Markov para un píxel con dos estados ocultos 
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Demostración</em>. </span>El caso <span class="math inline">\(k = 1\)</span> es inmediato a partir de la <a href="#prp-factorizacion-conjunta" class="quarto-xref">Proposición&nbsp;<span>4.3</span></a>. Para <span class="math inline">\(2 \le k \le T\)</span>, descomponiendo el máximo sobre <span class="math inline">\(x_{1:k-1} \in S^{k-1}\)</span> en un máximo externo sobre <span class="math inline">\(x_{k-1} = i \in S\)</span> y un máximo interno sobre <span class="math inline">\(x_{1:k-2} \in S^{k-2}\)</span>, y utilizando la no negatividad de <span class="math inline">\(p_{ij}(\Delta t_k)\)</span> y <span class="math inline">\(e_{j, y_k}\)</span> junto con la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a>:</p>
-<div style="font-size: 75%;">
 <p><span class="math display">\[
 \begin{aligned}
 \delta_k(j)
-&amp;= \max_{i \in S} \max_{x_{1:k-2} \in S^{k-2}} \left[ \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda)\, p_{ij}(\Delta t_k)\, e_{j, y_k} \right] \\
-&amp;= \left( \max_{i \in S} \left[ \left( \max_{x_{1:k-2} \in S^{k-2}} \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda) \right) p_{ij}(\Delta t_k) \right] \right) e_{j, y_k} \\
-&amp;= \left( \max_{i \in S} \left[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\right] \right) e_{j, y_k}.
+&amp;= \max_{i \in S} \max_{x_{1:k-2} \in S^{k-2}} \bigl[\, \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda) \\
+&amp;\qquad\qquad\qquad\qquad \cdot\, p_{ij}(\Delta t_k)\, e_{j, y_k} \,\bigr] \\
+&amp;= e_{j, y_k} \max_{i \in S} \bigl[\, p_{ij}(\Delta t_k) \\
+&amp;\qquad\qquad\quad \cdot \max_{x_{1:k-2} \in S^{k-2}} \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda) \,\bigr] \\
+&amp;= \left( \max_{i \in S} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr] \right) e_{j, y_k}.
 \end{aligned}
 \]</span></p>
-</div>
 <p>En particular, para <span class="math inline">\(k = T\)</span> se cumple <span class="math inline">\(\max_{x_{1:T} \in S^T} \mathbb{P}(X_{1:T} = x_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda) = \max_{i \in S} \delta_T(i) = \delta_T(\hat{x}_T)\)</span>. Desplegando recursivamente la igualdad <span class="math inline">\(\delta_{k+1}(\hat{x}_{k+1}) = \delta_k(\hat{x}_k)\, p_{\hat{x}_k, \hat{x}_{k+1}}(\Delta t_{k+1})\, e_{\hat{x}_{k+1}, y_{k+1}}\)</span> desde <span class="math inline">\(k = T - 1\)</span> hasta <span class="math inline">\(k = 1\)</span> se verifica que <span class="math inline">\(\mathbb{P}(X_{1:T} = \hat{x}_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda) = \delta_T(\hat{x}_T)\)</span>, lo que prueba la optimalidad global de <span class="math inline">\(\hat{X}\)</span>.</p>
 </div>
 <p>En la práctica computacional, para prevenir el subdesbordamiento numérico en secuencias extensas, se aprovecha la estricta monotonía creciente de la función logaritmo definiendo <span class="math inline">\(\tilde{\delta}_k(j) := \log \delta_k(j)\)</span>, con lo cual la <a href="#eq-viterbi-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.16</span></a> se reformula aditivamente como:</p>
@@ -1024,7 +1024,11 @@ Figura&nbsp;4.2: Modelo Oculto de Markov para un píxel con dos estados ocultos 
 <p>Partiendo de una inicialización <span class="math inline">\(\lambda^{(0)} \in \Lambda\)</span>, cada iteración <span class="math inline">\(n \to n + 1\)</span> del algoritmo alterna dos etapas (véase la <a href="#fig-ME" class="quarto-xref">Figura&nbsp;<span>4.3</span></a>):</p>
 <ul>
 <li><p><strong>Paso <span class="math inline">\(E\)</span> (<em>Expectation</em>):</strong> con el parámetro vigente <span class="math inline">\(\lambda^{(n)}\)</span>, se ejecutan las recurrencias Forward (<a href="#eq-forward-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.12</span></a>) y Backward (<a href="#eq-backward-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.14</span></a>) para calcular las estadísticas suficientes esperadas <span class="math inline">\(\gamma_k^{(n)}(i)\)</span> y <span class="math inline">\(\xi_k^{(n)}(i, j)\)</span> y conformar la función auxiliar de log-verosimilitud completa esperada: <span class="math display">\[
-\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) := \mathbb{E}_{X \mid Y, \lambda^{(n)}}\bigl[\log \mathbb{P}(X, Y \mid \lambda)\bigr] = \sum_{x \in S^T} \mathbb{P}(X = x \mid Y, \lambda^{(n)}) \log \mathbb{P}(X = x, Y \mid \lambda).
+\begin{aligned}
+\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr)
+&amp; := \mathbb{E}_{X \mid Y, \lambda^{(n)}}\bigl[\log \mathbb{P}(X, Y \mid \lambda)\bigr] \\
+&amp; = \sum_{x \in S^T} \mathbb{P}(X = x \mid Y, \lambda^{(n)}) \log \mathbb{P}(X = x, Y \mid \lambda).
+\end{aligned}
 \]</span></p></li>
 <li><p><strong>Paso <span class="math inline">\(M\)</span> (<em>Maximization</em>):</strong> se actualiza el modelo resolviendo el problema de optimización cóncava restringida: <span class="math display">\[
 \lambda^{(n+1)} \in \arg\max_{\lambda \in \Lambda} \mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr).
@@ -1056,7 +1060,11 @@ Figura&nbsp;4.2: Modelo Oculto de Markov para un píxel con dos estados ocultos 
 \]</span></p>
 <p>El segundo sumando es precisamente la divergencia de Kullback-Leibler <span class="math inline">\(D_{\mathrm{KL}}\bigl(\mathbb{P}(\cdot \mid Y, \lambda^{(n)}) \,\|\, \mathbb{P}(\cdot \mid Y, \lambda)\bigr)\)</span>. Por la desigualdad de Jensen aplicada a la función estrictamente convexa <span class="math inline">\(-\log(\cdot)\)</span>:</p>
 <p><span class="math display">\[
-D_{\mathrm{KL}}\bigl(q^{(n)} \,\|\, \mathbb{P}(\cdot \mid Y, \lambda)\bigr) = \sum_{x : q^{(n)}(x) &gt; 0} q^{(n)}(x) \left(-\log \frac{\mathbb{P}(X = x \mid Y, \lambda)}{q^{(n)}(x)}\right) \ge -\log \sum_{x : q^{(n)}(x) &gt; 0} \mathbb{P}(X = x \mid Y, \lambda) \ge 0.
+\begin{aligned}
+D_{\mathrm{KL}}\bigl(q^{(n)} \,\|\, \mathbb{P}(\cdot \mid Y, \lambda)\bigr)
+&amp;= \sum_{x : q^{(n)}(x) &gt; 0} q^{(n)}(x) \left(-\log \frac{\mathbb{P}(X = x \mid Y, \lambda)}{q^{(n)}(x)}\right) \\
+&amp;\ge -\log \sum_{x : q^{(n)}(x) &gt; 0} \mathbb{P}(X = x \mid Y, \lambda) \ge 0.
+\end{aligned}
 \]</span></p>
 <p>Por consiguiente, <span class="math inline">\(\log \mathbb{P}(Y \mid \lambda) - \log \mathbb{P}(Y \mid \lambda^{(n)}) \ge \mathcal{Q}(\lambda, \lambda^{(n)}) - \mathcal{Q}(\lambda^{(n)}, \lambda^{(n)}) \ge 0\)</span>. Dado que <span class="math inline">\(\log \mathbb{P}(Y \mid \lambda^{(n)}) \le 0\)</span> para todo <span class="math inline">\(n\)</span>, la sucesión es monótona no decreciente y acotada superiormente, luego convergente en <span class="math inline">\(\mathbb{R}\)</span>.</p>
 </div>
@@ -1099,10 +1107,11 @@ e_{im}^{(n+1)} = \frac{\sum_{k=1}^{T} \gamma_k^{(n)}(i)\, \mathbf{1}_{\{y_k = v_
 <p>Sustituyendo <span class="math inline">\(\mu_i\)</span> se recupera exactamente la <a href="#eq-em-transicion" class="quarto-xref">Ecuación&nbsp;<span>4.18</span></a>. Como la función <span class="math inline">\(\sum_{j} \Xi_{ij} \log a_{ij}\)</span> es estrictamente cóncava sobre la cara positiva del símplice definida por <span class="math inline">\(\{j : \Xi_{ij} &gt; 0\}\)</span>, el punto estacionario hallado es el único maximizador global. Procediendo de modo idéntico con los multiplicadores de Lagrange para <span class="math inline">\(\pi \in \Delta^{N-1}\)</span> (usando <span class="math inline">\(\sum_{i \in S} \gamma_1^{(n)}(i) = 1\)</span>) y para cada fila <span class="math inline">\(e_{i\cdot} \in \Delta^{M-1}\)</span> (usando <span class="math inline">\(\sum_{m=1}^{M} \mathbf{1}_{\{y_k = v_m\}} = 1\)</span>) se obtienen las fórmulas de actualización de <span class="math inline">\(\pi_i^{(n+1)}\)</span> y la <a href="#eq-em-emision" class="quarto-xref">Ecuación&nbsp;<span>4.19</span></a>.</p>
 </div>
 <p>Cuando se dispone de un conjunto de <span class="math inline">\(R\)</span> secuencias de entrenamiento independientes <span class="math inline">\(\mathcal{D}_c = \{Y^{(1)}, \dots, Y^{(R)}\}\)</span>, la función auxiliar total es la suma <span class="math inline">\(\mathcal{Q}(\lambda, \lambda^{(n)}) = \sum_{r=1}^{R} \mathcal{Q}^{(r)}(\lambda, \lambda^{(n)})\)</span>, por lo que el mismo argumento de multiplicadores de Lagrange produce las ecuaciones de reestimación multimuestra:</p>
-<p><span id="eq-em-multimuestra"><span class="math display">\[
+<p><span class="math display">\[
 \pi_i^{(n+1)} = \frac{1}{R} \sum_{r=1}^{R} \gamma_1^{(r, n)}(i), \qquad
-a_{ij}^{(n+1)} = \frac{\sum_{r=1}^{R} \sum_{k=1}^{T_r - 1} \xi_k^{(r, n)}(i, j)}{\sum_{r=1}^{R} \sum_{k=1}^{T_r - 1} \gamma_k^{(r, n)}(i)}, \qquad
-e_{im}^{(n+1)} = \frac{\sum_{r=1}^{R} \sum_{k=1}^{T_r} \gamma_k^{(r, n)}(i)\, \mathbf{1}_{\{y_k^{(r)} = v_m\}}}{\sum_{r=1}^{R} \sum_{k=1}^{T_r} \gamma_k^{(r, n)}(i)}.
+a_{ij}^{(n+1)} = \frac{\sum_{r=1}^{R} \sum_{k=1}^{T_r - 1} \xi_k^{(r, n)}(i, j)}{\sum_{r=1}^{R} \sum_{k=1}^{T_r - 1} \gamma_k^{(r, n)}(i)},
+\]</span></p>
+<p><span id="eq-em-multimuestra"><span class="math display">\[e_{im}^{(n+1)} = \frac{\sum_{r=1}^{R} \sum_{k=1}^{T_r} \gamma_k^{(r, n)}(i)\, \mathbf{1}_{\{y_k^{(r)} = v_m\}}}{\sum_{r=1}^{R} \sum_{k=1}^{T_r} \gamma_k^{(r, n)}(i)}.
 \tag{4.20}\]</span></span></p>
 <p>En la extensión continua basada en la matriz generadora <span class="math inline">\(Q\)</span>, el estimador exacto por EM para procesos de salto observados discretamente requiere calcular las esperanzas condicionales del número de saltos instantáneos y de los tiempos de permanencia continuos dentro de cada intervalo <span class="math inline">\([t_k, t_{k+1}]\)</span> de longitud <span class="math inline">\(\Delta t_{k+1} = t_{k+1} - t_k\)</span> <span class="citation" data-cites="bladt2005">(<a href="referencias.html#ref-bladt2005" role="doc-biblioref">Bladt y Sørensen 2005</a>)</span>. En el régimen particular de muestreo fino donde <span class="math inline">\(\Delta t_{k+1}\|Q\|_\infty \ll 1\)</span> (de modo que la probabilidad de que ocurran dos o más saltos latentes dentro de <span class="math inline">\([t_k, t_{k+1}]\)</span> es de orden <span class="math inline">\(o(\Delta t_{k+1})\)</span>), la expansión de primer orden <span class="math inline">\(P(\Delta t_{k+1}) = I + Q\Delta t_{k+1} + o(\Delta t_{k+1})\)</span> motiva la aproximación de las tasas fuera de la diagonal:</p>
 <p><span class="math display">\[
