@@ -1148,7 +1148,12 @@ Figura&nbsp;5.8: Gráficas y formulaciones de funciones de activación comunes (
 <div class="proof">
 <p><span class="proof-title"><em>Demostración</em>. </span>Para la función sigmoide <span class="math inline">\(\sigma_{\text{sig}}(x) = (1 + e^{-x})^{-1}\)</span>, aplicando la regla de la cadena:</p>
 <p><span class="math display">\[
-\sigma_{\text{sig}}'(x) = -(1 + e^{-x})^{-2}(-e^{-x}) = \frac{1}{1 + e^{-x}} \cdot \frac{e^{-x}}{1 + e^{-x}} = \frac{1}{1 + e^{-x}} \left(\frac{1 + e^{-x} - 1}{1 + e^{-x}}\right) = \sigma_{\text{sig}}(x)\big(1 - \sigma_{\text{sig}}(x)\big).
+\begin{aligned}
+\sigma_{\text{sig}}'(x) = &amp; -(1 + e^{-x})^{-2}(-e^{-x}) \\
+&amp; = \frac{1}{1 + e^{-x}} \cdot \frac{e^{-x}}{1 + e^{-x}} \\
+&amp; = \frac{1}{1 + e^{-x}} \left(\frac{1 + e^{-x} - 1}{1 + e^{-x}}\right) \\
+&amp; = \sigma_{\text{sig}}(x)\big(1 - \sigma_{\text{sig}}(x)\big).
+\end{aligned}
 \]</span></p>
 <p>Para <span class="math inline">\(\tanh(x) = \dfrac{\sinh(x)}{\cosh(x)}\)</span>, aplicando la regla del cociente y la identidad hiperbólica fundamental <span class="math inline">\(\cosh^2(x) - \sinh^2(x) = 1\)</span>:</p>
 <p><span class="math display">\[

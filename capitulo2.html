@@ -739,14 +739,14 @@ e^{Qt} = e^{(M - \nu I)t} = e^{-\nu t I}\, e^{Mt} = e^{-\nu t} \sum_{n=0}^{\inft
 </ul></li>
 </ol>
 </div>
-<section id="discretización-espacial-hacia-el-esqueleto-discreto" class="level4" data-number="4.2.4.1">
-<h4 data-number="4.2.4.1" class="anchored" data-anchor-id="discretización-espacial-hacia-el-esqueleto-discreto"><span class="header-section-number">4.2.4.1</span> Discretización espacial hacia el esqueleto discreto</h4>
+<section id="discretización-espacial-hacia-la-estructura-discreta" class="level4" data-number="4.2.4.1">
+<h4 data-number="4.2.4.1" class="anchored" data-anchor-id="discretización-espacial-hacia-la-estructura-discreta"><span class="header-section-number">4.2.4.1</span> Discretización espacial hacia la estructura discreta</h4>
 <p>Aunque el trazo manuscrito de un glifo evoluciona sobre un dominio espacial continuo, en el análisis computacional de imágenes digitales dicho dominio se muestrea sobre una malla fija mediante una ventana deslizante vertical a desplazamientos constantes <span class="math inline">\(\Delta t &gt; 0\)</span> (correspondientes al paso horizontal o <em>stride</em> del barrido). Evaluando la CTMC en los nodos <span class="math inline">\(t_k = (k - 1)\Delta t\)</span> para <span class="math inline">\(k = 1, 2, \dots, T\)</span>, se define el proceso muestreado <span class="math inline">\(X_k := X(t_k)\)</span>.</p>
 <p>Por la <a href="#eq-propiedad-markov" class="quarto-xref">Ecuación&nbsp;<span>4.2</span></a> y la homogeneidad temporal, para todo <span class="math inline">\(k \in \{1, \dots, T-1\}\)</span> y cualesquiera <span class="math inline">\(i_1, \dots, i_k, j \in S\)</span> con probabilidad conjunta positiva:</p>
 <p><span class="math display">\[
 \mathbb{P}(X_{k+1} = j \mid X_1 = i_1, \dots, X_k = i_k) = \mathbb{P}\bigl(X(t_k + \Delta t) = j \mid X(t_k) = i_k\bigr) = p_{i_k j}(\Delta t).
 \]</span></p>
-<p>Así, <span class="math inline">\(\{X_k\}_{k=1}^T\)</span> conforma una <strong>Cadena de Markov a Tiempo Discreto (DTMC)</strong> homogénea denominada <strong>esqueleto discreto</strong> (<span class="math inline">\(\Delta t\)</span>-<em>skeleton</em>) de la CTMC <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span> —distinta de la cadena de saltos embebida evaluada únicamente en los instantes aleatorios de transición—, cuya matriz de transición de un paso queda determinada unívocamente por el semigrupo exponencial:</p>
+<p>Así, <span class="math inline">\(\{X_k\}_{k=1}^T\)</span> conforma una <strong>Cadena de Markov a Tiempo Discreto (DTMC)</strong> homogénea denominada <strong>esqueleto discreto</strong> (<span class="math inline">\(\Delta t\)</span>-<em>skeleton</em>) de la CTMC <span class="citation" data-cites="norris1998">(<a href="referencias.html#ref-norris1998" role="doc-biblioref">Norris 1998</a>)</span> (distinta de la cadena de saltos embebida evaluada únicamente en los instantes aleatorios de transición), cuya matriz de transición de un paso queda determinada unívocamente por el semigrupo exponencial:</p>
 <p><span id="eq-discretizacion-cadena"><span class="math display">\[
 A := P(\Delta t) = e^{Q\Delta t} = [a_{ij}]_{i,j \in S}, \qquad \text{donde } a_{ij} = \mathbb{P}(X_{k+1} = j \mid X_k = i).
 \tag{4.9}\]</span></span></p>
