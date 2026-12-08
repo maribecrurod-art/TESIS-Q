@@ -51,14 +51,13 @@ ul.task-list li input[type="checkbox"] {
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "start",
-  "type": "textbox",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -111,6 +110,14 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="8&nbsp; Conclusiones y Trabajo Futuro – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta property="og:description" content="">
+<meta property="og:image" content="LOGOunach.png">
+<meta property="og:site_name" content="Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta name="twitter:title" content="8&nbsp; Conclusiones y Trabajo Futuro – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="LOGOunach.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar floating quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
@@ -303,27 +310,11 @@ window.Quarto = {
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos</a> 
         <div class="sidebar-tools-main tools-wide">
-    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+    <a href="./Tesis_MBCR.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
     <div class="dropdown">
-      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <a href="" title="Compartir" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Compartir"><i class="bi bi-share"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Tesis_MBCR.pdf">
-              <i class="bi bi-file-pdf pe-1"></i>
-            Download PDF
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Tesis_MBCR.epub">
-              <i class="bi bi-journal pe-1"></i>
-            Download ePub
-            </a>
-          </li>
-      </ul>
-    </div>
-    <div class="dropdown">
-      <a href="" title="Share" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
-      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
           <li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
               <i class="bi bi-twitter pe-1"></i>
@@ -393,13 +384,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de Datos y Preprocesamiento</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de estudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de Estudio</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -455,32 +446,32 @@ window.Quarto = {
 
 <section id="síntesis-de-resultados-y-validación-de-la-hipótesis" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="síntesis-de-resultados-y-validación-de-la-hipótesis"><span class="header-section-number">8.1</span> Síntesis de Resultados y Validación de la Hipótesis</h2>
-<p>El presente trabajo de tesis abordó el problema del reconocimiento óptico de caracteres (OCR) aplicado a los <span class="math inline">\(18\)</span> glifos del alfabeto náhuatl mediante el contraste matemático, algorítmico y empírico de dos paradigmas fundamentales: un modelo generativo secuencial basado en <strong>Modelos Ocultos de Markov Categóricos con topología de Bakis (<code>CategoricalHMM</code>)</strong> y un modelo discriminativo profundo basado en <strong>Redes Neuronales Convolucionales (<code>CNN</code>)</strong>.</p>
-<p>A partir de la evidencia experimental obtenida bajo condiciones estrictamente equiparables (<span class="math inline">\(45{,}000\)</span> muestras monocromáticas de <span class="math inline">\(28 \times 28\)</span> píxeles, partición estratificada idéntica <span class="math inline">\(80\% / 20\%\)</span> y remuestreo <em>bootstrap</em> no paramétrico con <span class="math inline">\(B = 200\)</span> réplicas), se <strong>confirma plenamente la hipótesis planteada</strong>:</p>
+<p>El presente trabajo de tesis abordó el problema del reconocimiento óptico de caracteres (OCR) aplicado a los <span class="math inline">\(18\)</span> glifos del <em>Abecedario Provisional Náhuatl</em> mediante el contraste matemático, algorítmico y empírico de dos paradigmas fundamentales: un modelo generativo secuencial basado en <strong>Modelos Ocultos de Markov Categóricos con topología de Bakis (<code>CategoricalHMM</code>)</strong> y un modelo discriminativo profundo basado en <strong>Redes Neuronales Convolucionales (<code>CNN</code>)</strong>.</p>
+<p>A partir de la evidencia experimental obtenida sobre el mismo entorno de cómputo en CPU, el mismo conjunto de datos balanceado de <span class="math inline">\(45{,}000\)</span> muestras monocromáticas de <span class="math inline">\(28 \times 28\)</span> píxeles, una partición estratificada compartida <span class="math inline">\(80\% / 20\%\)</span> y remuestreo <em>bootstrap</em> no paramétrico con <span class="math inline">\(B = 200\)</span> réplicas, los resultados <strong>respaldan de forma concluyente la superioridad discriminativa del enfoque convolucional</strong> dentro del protocolo evaluado:</p>
 <ol type="1">
-<li><strong>Superioridad discriminativa y preservación topológica bidimensional:</strong> La arquitectura CNN alcanzó una exactitud global de <span class="math inline">\(99.38\%\)</span> (<span class="math inline">\(\text{IC } 95\%: [99.23\%, 99.54\%]\)</span>) y un <span class="math inline">\(\text{Macro F1-Score} = 0.99\)</span>, superando por <span class="math inline">\(+49.35\)</span> puntos porcentuales al <code>CategoricalHMM</code> de Bakis, el cual obtuvo una exactitud global de <span class="math inline">\(50.03\%\)</span> (<span class="math inline">\(\text{IC } 95\%: [48.93\%, 51.02\%]\)</span>). Al ser completamente disjuntos los intervalos de confianza <em>bootstrap</em> al <span class="math inline">\(95\%\)</span>, la diferencia de desempeño es estadísticamente significativa.</li>
-<li><strong>El costo de la proyección dimensional en modelos secuenciales:</strong> El análisis de la entropía de Shannon sobre el alfabeto discretizado de <span class="math inline">\(256\)</span> símbolos (<span class="math inline">\(H(Y) = 4.3121 \text{ bits}\)</span>) y las matrices de confusión demostraron que proyectar una cuadrícula bidimensional <span class="math inline">\(\mathbb{R}^{28 \times 28}\)</span> hacia una secuencia unidimensional de ventanas deslizantes verticales <span class="math inline">\(O^{13}\)</span> conlleva una pérdida irreversible de conectividad espacial. Si bien el HMM de Bakis modela con alta eficacia glifos de envolvente horizontal asimétrica (<code>O</code> con <span class="math inline">\(92\%\)</span> de <em>recall</em>, <code>HJ</code> con <span class="math inline">\(89\%\)</span>), colapsa ante caracteres compuestos cuyos perfiles verticales agregados se solapan (<code>A</code>, <code>Ch</code>, <code>E</code> y <code>P</code>, o el par <code>I</code> vs.&nbsp;<code>UW</code>). Por el contrario, los filtros convolucionales bidimensionales operan directamente sobre vecindades locales en ambos ejes, preservando simultáneamente curvaturas, intersecciones y puntos diacríticos.</li>
-<li><strong>Compromiso entre parsimonia paramétrica, interpretabilidad y eficiencia:</strong> Desde una perspectiva matemática, el HMM ofrece una estructura altamente interpretable y compacta (<span class="math inline">\(27{,}810\)</span> parámetros totales distribuidos en <span class="math inline">\(18\)</span> modelos independientes, <span class="math inline">\(14.1\)</span> veces menos que los <span class="math inline">\(392{,}914\)</span> parámetros entrenables de la CNN), donde las matrices de transición <span class="math inline">\(A_c\)</span> y emisión <span class="math inline">\(E_c\)</span> admiten una lectura probabilística directa de las fases izquierda-derecha del glifo. No obstante, en términos computacionales prácticos, la paralelización tensorial en GPU permite que la CNN entrene <span class="math inline">\(4.9\)</span> veces más rápido (<span class="math inline">\(419.29\text{ s}\)</span> frente a <span class="math inline">\(2{,}061.18\text{ s}\)</span>) y ejecute la inferencia <span class="math inline">\(27.6\)</span> veces más rápido (<span class="math inline">\(0.194\text{ ms/glifo}\)</span> frente a <span class="math inline">\(5.37\text{ ms/glifo}\)</span>).</li>
+<li><strong>Superioridad discriminativa y preservación topológica bidimensional:</strong> la arquitectura CNN con normalización por lotes alcanzó una exactitud global de <span class="math inline">\(99.03\%\)</span> (<span class="math inline">\(\text{IC } 95\%: [98.82\%, 99.20\%]\)</span>, <span class="math inline">\(\text{EE} = 0.11\%\)</span>) y un <span class="math inline">\(\text{Macro F1-Score} = 0.99\)</span>, superando por <span class="math inline">\(+48.65\)</span> puntos porcentuales al <code>CategoricalHMM</code> de Bakis, el cual obtuvo una exactitud global de <span class="math inline">\(50.38\%\)</span> (<span class="math inline">\(\text{IC } 95\%: [49.34\%, 51.35\%]\)</span>, <span class="math inline">\(\text{EE} = 0.54\%\)</span>). Al resultar completamente disjuntos los intervalos de confianza <em>bootstrap</em> al <span class="math inline">\(95\%\)</span>, la diferencia de desempeño es estadísticamente significativa.</li>
+<li><strong>El costo de la proyección dimensional en modelos secuenciales:</strong> la entropía de Shannon sobre el alfabeto discretizado de <span class="math inline">\(256\)</span> símbolos en entrenamiento (<span class="math inline">\(H(Y_{\text{train}}) = 4.3122 \text{ bits}\)</span>) y las métricas detalladas por clase evidenciaron que proyectar una cuadrícula bidimensional <span class="math inline">\(\mathbb{R}^{28 \times 28}\)</span> hacia una secuencia unidimensional de ventanas deslizantes verticales <span class="math inline">\(O^{13}\)</span> conlleva una pérdida irreversible de conectividad espacial. Si bien el HMM de Bakis modela con eficacia aceptable glifos de perfil horizontal distintivo (<code>O</code> con <span class="math inline">\(\text{F1} = 0.79\)</span>, <code>N</code> con <span class="math inline">\(\text{F1} = 0.68\)</span> y <code>T</code> con <span class="math inline">\(\text{F1} = 0.67\)</span>), se degrada marcadamente ante grafemas compuestos cuyos perfiles verticales agregados se solapan (<code>A</code> con <span class="math inline">\(\text{F1} = 0.18\)</span>, <code>Ch</code> con <span class="math inline">\(\text{F1} = 0.26\)</span>, <code>E</code> con <span class="math inline">\(\text{F1} = 0.33\)</span> y <code>S</code> con <span class="math inline">\(\text{F1} = 0.35\)</span>). Por el contrario, los filtros convolucionales bidimensionales operan directamente sobre vecindades locales en ambos ejes, alcanzando <span class="math inline">\(\text{F1} \ge 0.97\)</span> en las <span class="math inline">\(18\)</span> clases (incluidos seis grafemas con <span class="math inline">\(\text{F1} = 1.00\)</span>).</li>
+<li><strong>Compromiso entre parsimonia paramétrica, interpretabilidad y costo computacional:</strong> desde el punto de vista estructural, el ensamble HMM ofrece una representación compacta e interpretable (<span class="math inline">\(27{,}702\)</span> parámetros libres distribuidos en <span class="math inline">\(18\)</span> modelos independientes, <span class="math inline">\(14.2\)</span> veces menos que los <span class="math inline">\(392{,}690\)</span> parámetros entrenables de la CNN), donde las matrices de transición <span class="math inline">\(A_c\)</span> y emisión <span class="math inline">\(E_c\)</span> admiten una lectura probabilística directa de las fases izquierda-derecha del glifo. En igualdad estricta de hardware sobre CPU, el HMM requiere <span class="math inline">\(2.1\)</span> veces menos tiempo total de entrenamiento (<span class="math inline">\(2{,}671.18\text{ s}\)</span> frente a <span class="math inline">\(5{,}592.48\text{ s}\)</span> en <span class="math inline">\(44\)</span> épocas de la CNN); no obstante, en etapa de inferencia la CNN resulta <span class="math inline">\(9.9\)</span> veces más rápida (<span class="math inline">\(0.701\text{ ms/glifo}\)</span> frente a <span class="math inline">\(6.96\text{ ms/glifo}\)</span>), consolidando su ventaja operativa en despliegue.</li>
 </ol>
 </section>
 <section id="cumplimiento-de-los-objetivos-específicos" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="cumplimiento-de-los-objetivos-específicos"><span class="header-section-number">8.2</span> Cumplimiento de los Objetivos Específicos</h2>
-<p>A lo largo del desarrollo de esta investigación se satisficieron de manera íntegra los objetivos establecidos:</p>
+<p>A lo largo de la investigación se cumplieron los objetivos técnicos planteados:</p>
 <ul>
-<li><strong>Construcción del repositorio digital:</strong> Ante la ausencia de bases de datos abiertas para la escritura náhuatl, se diseñó y generó un conjunto de datos sintético controlado y perfectamente balanceado de <span class="math inline">\(45{,}000\)</span> imágenes (<span class="math inline">\(2{,}500\)</span> por clase), incorporando transformaciones del grupo afín <span class="math inline">\(\mathrm{Aff}(2)\)</span> y perturbaciones de ruido para emular condiciones documentales reales.</li>
-<li><strong>Formalización matemática:</strong> Se establecieron con rigor los fundamentos de ambos enfoques, desde los espacios de probabilidad filtrados, las ecuaciones de Kolmogorov y el semigrupo <span class="math inline">\(P(t) = e^{Qt}\)</span> que sustentan la discretización hacia los algoritmos de Baum-Welch, Viterbi y la topología de Bakis, hasta la formulación tensorial de la convolución, la equivarianza por traslación y la regularización estocástica (<em>SpatialDropout2D</em> y <em>Adam</em>) en las CNN.</li>
-<li><strong>Evaluación comparativa reproducible:</strong> Se implementaron ambos pipelines en Python bajo una partición determinista compartida, cuantificando tanto la incertidumbre estadística (<em>bootstrap</em>) como las métricas detalladas por clase y los tiempos de cómputo.</li>
+<li><strong>Construcción del conjunto de datos digital:</strong> ante la ausencia de bases de datos abiertas para el repertorio gráfico náhuatl, se generó un conjunto de datos sintético controlado y balanceado de <span class="math inline">\(45{,}000\)</span> imágenes (<span class="math inline">\(2{,}500\)</span> por clase), incorporando transformaciones del grupo afín <span class="math inline">\(\mathrm{Aff}(2)\)</span> y perturbaciones de ruido y degradación de tinta.</li>
+<li><strong>Formalización matemática:</strong> se desarrollaron de forma axiomática los fundamentos de ambos enfoques, desde los espacios de probabilidad filtrados, las ecuaciones diferenciales de Kolmogorov y el semigrupo <span class="math inline">\(P(t) = e^{Qt}\)</span> que sustentan el esqueleto discreto, el algoritmo Baum-Welch, Viterbi, el suavizado de Laplace y la topología de Bakis, hasta la estructura euclidiana de los tensores de imagen, la equivarianza por traslación, la optimización estocástica con Adam, la normalización por lotes (<em>Batch Normalization</em>) y la regularización con <em>Dropout</em> y <em>SpatialDropout2D</em> en las CNN.</li>
+<li><strong>Evaluación comparativa reproducible:</strong> se implementaron ambos flujos de procesamiento en Python bajo una partición determinista compartida y el mismo hardware CPU, cuantificando la incertidumbre estadística (<em>bootstrap</em>), las métricas completas por clase, el conteo exacto de parámetros y los tiempos de entrenamiento e inferencia.</li>
 </ul>
 </section>
 <section id="limitaciones-del-estudio-y-trabajo-futuro" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="limitaciones-del-estudio-y-trabajo-futuro"><span class="header-section-number">8.3</span> Limitaciones del Estudio y Trabajo Futuro</h2>
-<p>Si bien los resultados demuestran que las redes neuronales convolucionales constituyen el estándar óptimo para la clasificación de glifos náhuatl aislados, el análisis realizado abre tres líneas naturales de investigación futura:</p>
+<p>Si bien la evidencia empírica demuestra que las redes neuronales convolucionales constituyen una herramienta altamente eficaz para clasificar glifos del náhuatl aislados, el análisis crítico del protocolo experimental señala tres limitaciones y líneas prioritarias de trabajo futuro:</p>
 <ol type="1">
-<li><strong>Arquitecturas Híbridas CNN-HMM para transcripción de líneas completas:</strong> Mientras que la CNN sobresale en el reconocimiento de caracteres previamente segmentados, los Modelos Ocultos de Markov poseen una ventaja estructural insustituible para la alineación temporal de secuencias de longitud variable sin segmentación previa. Como extensión directa de esta tesis, se propone acoplar ambos paradigmas en un esquema híbrido <strong>CNN-HMM</strong> (o redes convolucionales-recurrentes con pérdida CTC), donde la CNN actúe como extractor de características espaciales 2D que alimente las verosimilitudes de emisión de una cadena de Bakis para transcribir palabras y códices completos de forma continua.</li>
-<li><strong>Evaluación sobre manuscritos históricos reales y aprendizaje por transferencia:</strong> Validar y calibrar los modelos entrenados sobre fotografías de códices coloniales y documentos históricos digitalizados, empleando técnicas de adaptación de dominio (<em>Domain Adaptation</em>) y <em>Fine-Tuning</em> para absorber variaciones paleográficas no contempladas en las plantillas sintéticas.</li>
-<li><strong>Partición agrupada por plantilla base (<em>GroupKFold</em>):</strong> En futuras expansiones del dataset sintético, implementar esquemas de validación cruzada agrupados por plantilla madre para medir de forma aún más estricta la capacidad de generalización frente a estilos caligráficos completamente inéditos.</li>
+<li><strong>Partición agrupada por plantilla base (<em>GroupKFold</em>) y control de aumentación:</strong> debido a que la partición aleatoria estratificada distribuye variantes sintéticas derivadas de las mismas <span class="math inline">\(25\)</span> plantillas manuales entre entrenamiento y validación —y a que la CNN empleó aumentación ligera adicional en línea—, los resultados miden la generalización dentro del espectro de estilos modelado. En futuras iteraciones del conjunto de datos, resulta prioritario implementar validación cruzada agrupada por plantilla madre (<em>GroupKFold</em>) para evaluar de manera más estricta la generalización hacia estilos caligráficos completamente inéditos.</li>
+<li><strong>Arquitecturas híbridas CNN-HMM para transcripción continua:</strong> mientras la CNN sobresale en el reconocimiento de grafemas previamente segmentados, los Modelos Ocultos de Markov conservan una ventaja estructural relevante para alinear secuencias de longitud variable sin segmentación explícita. Como extensión natural, se propone acoplar ambos paradigmas en esquemas híbridos <strong>CNN-HMM</strong> —o redes convolucionales-recurrentes con pérdida CTC—, donde los bloques convolucionales actúen como extractores bidimensionales de características que alimenten las emisiones de una cadena izquierda-derecha para transcribir palabras y líneas completas.</li>
+<li><strong>Validación sobre documentos históricos reales y adaptación de dominio:</strong> calibrar y evaluar los modelos sobre fotografías de códices y manuscritos reales mediante aprendizaje por transferencia (<em>fine-tuning</em>) y adaptación de dominio (<em>domain adaptation</em>) para absorber degradaciones físicas y variantes paleográficas ausentes en el conjunto sintético.</li>
 </ol>
-<p>En síntesis, aunque los Modelos Ocultos de Markov sentaron las bases probabilísticas del reconocimiento de patrones secuenciales y conservan su valor por su transparencia estructural y bajo número de parámetros, las Redes Neuronales Convolucionales se consolidan como la herramienta idónea para la preservación digital y el procesamiento automatizado de sistemas de escritura indígenas como el náhuatl, combinando rigor geométrico, escalabilidad y precisión casi perfecta.</p>
+<p>En síntesis, aunque los Modelos Ocultos de Markov proporcionan una base probabilística transparente, compacta y rápida de entrenar en CPU, las Redes Neuronales Convolucionales regularizadas con normalización por lotes se consolidan como la alternativa más sólida para la clasificación automatizada de los glifos del alfabeto náhuatl, combinando preservación geométrica bidimensional, alta velocidad de inferencia y una precisión superior al <span class="math inline">\(99\%\)</span>.</p>
 
 
 </section>
@@ -901,8 +892,8 @@ window.Quarto = {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./capitulo5.html" class="pagination-link" aria-label="Caso de estudio">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de estudio</span></span>
+      <a href="./capitulo5.html" class="pagination-link" aria-label="Caso de Estudio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de Estudio</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

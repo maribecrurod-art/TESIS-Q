@@ -71,14 +71,13 @@ div.csl-indent {
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "start",
-  "type": "textbox",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -131,6 +130,14 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="4&nbsp; Fundamentos Matemáticos de los Modelos Probabilísticos (HMM) – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta property="og:description" content="">
+<meta property="og:image" content="Imagenes_tesis/chapman-k.png">
+<meta property="og:site_name" content="Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta name="twitter:title" content="4&nbsp; Fundamentos Matemáticos de los Modelos Probabilísticos (HMM) – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="Imagenes_tesis/chapman-k.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar floating quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
@@ -323,27 +330,11 @@ window.Quarto = {
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos</a> 
         <div class="sidebar-tools-main tools-wide">
-    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+    <a href="./Tesis_MBCR.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
     <div class="dropdown">
-      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <a href="" title="Compartir" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Compartir"><i class="bi bi-share"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Tesis_MBCR.pdf">
-              <i class="bi bi-file-pdf pe-1"></i>
-            Download PDF
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Tesis_MBCR.epub">
-              <i class="bi bi-journal pe-1"></i>
-            Download ePub
-            </a>
-          </li>
-      </ul>
-    </div>
-    <div class="dropdown">
-      <a href="" title="Share" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
-      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
           <li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
               <i class="bi bi-twitter pe-1"></i>
@@ -413,13 +404,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de Datos y Preprocesamiento</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de estudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de Estudio</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -988,9 +979,9 @@ Figura&nbsp;4.2: Modelo Oculto de Markov para un píxel con dos estados ocultos 
 <p><span class="math display">\[
 \begin{aligned}
 \delta_k(j)
-&amp;= \max_{i \in S} \max_{x_{1:k-2} \in S^{k-2}} \Bigl[ \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda)\, p_{ij}(\Delta t_k)\, e_{j, y_k} \Bigr] \\
+&amp;= \max_{i \in S} \max_{x_{1:k-2} \in S^{k-2}} \left[ \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda)\, p_{ij}(\Delta t_k)\, e_{j, y_k} \right] \\
 &amp;= \left( \max_{i \in S} \left[ \left( \max_{x_{1:k-2} \in S^{k-2}} \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda) \right) p_{ij}(\Delta t_k) \right] \right) e_{j, y_k} \\
-&amp;= \left( \max_{i \in S} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr] \right) e_{j, y_k}.
+&amp;= \left( \max_{i \in S} \left[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\right] \right) e_{j, y_k}.
 \end{aligned}
 \]</span></p>
 <p>En particular, para <span class="math inline">\(k = T\)</span> se cumple <span class="math inline">\(\max_{x_{1:T} \in S^T} \mathbb{P}(X_{1:T} = x_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda) = \max_{i \in S} \delta_T(i) = \delta_T(\hat{x}_T)\)</span>. Desplegando recursivamente la igualdad <span class="math inline">\(\delta_{k+1}(\hat{x}_{k+1}) = \delta_k(\hat{x}_k)\, p_{\hat{x}_k, \hat{x}_{k+1}}(\Delta t_{k+1})\, e_{\hat{x}_{k+1}, y_{k+1}}\)</span> desde <span class="math inline">\(k = T - 1\)</span> hasta <span class="math inline">\(k = 1\)</span> se verifica que <span class="math inline">\(\mathbb{P}(X_{1:T} = \hat{x}_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda) = \delta_T(\hat{x}_T)\)</span>, lo que prueba la optimalidad global de <span class="math inline">\(\hat{X}\)</span>.</p>
@@ -1047,7 +1038,7 @@ Figura&nbsp;4.2: Modelo Oculto de Markov para un píxel con dos estados ocultos 
 <p><span class="math display">\[
 \begin{aligned}
 \log \mathbb{P}(Y \mid \lambda) - \log \mathbb{P}(Y \mid \lambda^{(n)})
-&amp;= \Bigl[\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) - \mathcal{Q}\bigl(\lambda^{(n)}, \lambda^{(n)}\bigr)\Bigr] \\
+&amp;= \left[\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) - \mathcal{Q}\bigl(\lambda^{(n)}, \lambda^{(n)}\bigr)\right] \\
 &amp;\quad + \sum_{x \in S^T} q^{(n)}(x) \log \frac{\mathbb{P}(X = x \mid Y, \lambda^{(n)})}{\mathbb{P}(X = x \mid Y, \lambda)}.
 \end{aligned}
 \]</span></p>

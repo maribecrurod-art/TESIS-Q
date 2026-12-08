@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Base de datos – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos</title>
+<title>6&nbsp; Base de Datos y Preprocesamiento – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -71,14 +71,13 @@ div.csl-indent {
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "start",
-  "type": "textbox",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -131,6 +130,14 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="6&nbsp; Base de Datos y Preprocesamiento – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta property="og:description" content="">
+<meta property="og:image" content="capitulo4_files/figure-html/fig-plantillas-output-1.png">
+<meta property="og:site_name" content="Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta name="twitter:title" content="6&nbsp; Base de Datos y Preprocesamiento – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="capitulo4_files/figure-html/fig-plantillas-output-1.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar floating quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
@@ -302,7 +309,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./capitulo4.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de datos</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./capitulo4.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de Datos y Preprocesamiento</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -323,27 +330,11 @@ window.Quarto = {
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos</a> 
         <div class="sidebar-tools-main tools-wide">
-    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+    <a href="./Tesis_MBCR.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
     <div class="dropdown">
-      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <a href="" title="Compartir" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Compartir"><i class="bi bi-share"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Tesis_MBCR.pdf">
-              <i class="bi bi-file-pdf pe-1"></i>
-            Download PDF
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Tesis_MBCR.epub">
-              <i class="bi bi-journal pe-1"></i>
-            Download ePub
-            </a>
-          </li>
-      </ul>
-    </div>
-    <div class="dropdown">
-      <a href="" title="Share" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
-      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
           <li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
               <i class="bi bi-twitter pe-1"></i>
@@ -413,13 +404,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo4.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de Datos y Preprocesamiento</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de estudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de Estudio</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -446,28 +437,20 @@ window.Quarto = {
   <ul>
   <li><a href="#generación-y-caracterización-del-conjunto-de-datos" id="toc-generación-y-caracterización-del-conjunto-de-datos" class="nav-link active" data-scroll-target="#generación-y-caracterización-del-conjunto-de-datos"><span class="header-section-number">6.1</span> Generación y Caracterización del Conjunto de Datos</a>
   <ul class="collapse">
-  <li><a href="#inexistencia-de-datasets-públicos-y-justificación" id="toc-inexistencia-de-datasets-públicos-y-justificación" class="nav-link" data-scroll-target="#inexistencia-de-datasets-públicos-y-justificación"><span class="header-section-number">6.1.1</span> Inexistencia de datasets públicos y justificación</a></li>
+  <li><a href="#inexistencia-de-conjuntos-de-datos-públicos-y-justificación" id="toc-inexistencia-de-conjuntos-de-datos-públicos-y-justificación" class="nav-link" data-scroll-target="#inexistencia-de-conjuntos-de-datos-públicos-y-justificación"><span class="header-section-number">6.1.1</span> Inexistencia de conjuntos de datos públicos y justificación</a></li>
   <li><a href="#diseño-de-las-plantillas-base-y-morfología-del-glifo-náhuatl" id="toc-diseño-de-las-plantillas-base-y-morfología-del-glifo-náhuatl" class="nav-link" data-scroll-target="#diseño-de-las-plantillas-base-y-morfología-del-glifo-náhuatl"><span class="header-section-number">6.1.2</span> Diseño de las plantillas base y morfología del glifo náhuatl</a></li>
   </ul></li>
-  <li><a href="#transformaciones-geométricas-y-estocásticas-data-augmentation" id="toc-transformaciones-geométricas-y-estocásticas-data-augmentation" class="nav-link" data-scroll-target="#transformaciones-geométricas-y-estocásticas-data-augmentation"><span class="header-section-number">6.2</span> Transformaciones Geométricas y Estocásticas (Data Augmentation)</a>
+  <li><a href="#transformaciones-geométricas-y-estocásticas-data-augmentation" id="toc-transformaciones-geométricas-y-estocásticas-data-augmentation" class="nav-link" data-scroll-target="#transformaciones-geométricas-y-estocásticas-data-augmentation"><span class="header-section-number">6.2</span> Transformaciones Geométricas y Estocásticas (<em>Data Augmentation</em>)</a>
   <ul class="collapse">
-  <li><a href="#aplicación-de-grupos-de-lie-en-transformaciones-afines" id="toc-aplicación-de-grupos-de-lie-en-transformaciones-afines" class="nav-link" data-scroll-target="#aplicación-de-grupos-de-lie-en-transformaciones-afines"><span class="header-section-number">6.2.1</span> Aplicación de grupos de Lie en transformaciones afines</a></li>
-  <li><a href="#modelado-de-ruido-y-degradación" id="toc-modelado-de-ruido-y-degradación" class="nav-link" data-scroll-target="#modelado-de-ruido-y-degradación"><span class="header-section-number">6.2.2</span> Modelado de ruido y degradación</a></li>
-  <li><a href="#análisis-estadístico-del-dataset-resultante" id="toc-análisis-estadístico-del-dataset-resultante" class="nav-link" data-scroll-target="#análisis-estadístico-del-dataset-resultante"><span class="header-section-number">6.2.3</span> Análisis estadístico del dataset resultante</a></li>
+  <li><a href="#transformaciones-afines-en-mathrmaff2-y-distorsiones-locales" id="toc-transformaciones-afines-en-mathrmaff2-y-distorsiones-locales" class="nav-link" data-scroll-target="#transformaciones-afines-en-mathrmaff2-y-distorsiones-locales"><span class="header-section-number">6.2.1</span> Transformaciones afines en <span class="math inline">\(\mathrm{Aff}(2)\)</span> y distorsiones locales</a></li>
+  <li><a href="#modelado-de-ruido-y-degradación-documental" id="toc-modelado-de-ruido-y-degradación-documental" class="nav-link" data-scroll-target="#modelado-de-ruido-y-degradación-documental"><span class="header-section-number">6.2.2</span> Modelado de ruido y degradación documental</a></li>
+  <li><a href="#composición-y-balance-estadístico-del-conjunto-de-datos-resultante" id="toc-composición-y-balance-estadístico-del-conjunto-de-datos-resultante" class="nav-link" data-scroll-target="#composición-y-balance-estadístico-del-conjunto-de-datos-resultante"><span class="header-section-number">6.2.3</span> Composición y balance estadístico del conjunto de datos resultante</a></li>
   </ul></li>
-  <li><a href="#carga-y-organización-de-los-datos-pipeline-cnn" id="toc-carga-y-organización-de-los-datos-pipeline-cnn" class="nav-link" data-scroll-target="#carga-y-organización-de-los-datos-pipeline-cnn"><span class="header-section-number">6.3</span> Carga y Organización de los Datos (Pipeline CNN)</a></li>
-  <li><a href="#mapeo-dimensional-de-mathbbr28-times-28-a-ot-pipeline-hmm" id="toc-mapeo-dimensional-de-mathbbr28-times-28-a-ot-pipeline-hmm" class="nav-link" data-scroll-target="#mapeo-dimensional-de-mathbbr28-times-28-a-ot-pipeline-hmm"><span class="header-section-number">6.4</span> Mapeo Dimensional: De <span class="math inline">\(\mathbb{R}^{28 \times 28}\)</span> a <span class="math inline">\(O^T\)</span> (Pipeline HMM)</a></li>
-  <li><a href="#extracción-matemática-de-rasgos-estructurales-feature-engineering" id="toc-extracción-matemática-de-rasgos-estructurales-feature-engineering" class="nav-link" data-scroll-target="#extracción-matemática-de-rasgos-estructurales-feature-engineering"><span class="header-section-number">6.5</span> Extracción Matemática de Rasgos Estructurales (Feature Engineering)</a>
+  <li><a href="#carga-y-organización-de-los-datos-flujo-cnn" id="toc-carga-y-organización-de-los-datos-flujo-cnn" class="nav-link" data-scroll-target="#carga-y-organización-de-los-datos-flujo-cnn"><span class="header-section-number">6.3</span> Carga y Organización de los Datos (Flujo CNN)</a></li>
+  <li><a href="#mapeo-dimensional-de-mathbbr28-times-28-a-ot-flujo-hmm" id="toc-mapeo-dimensional-de-mathbbr28-times-28-a-ot-flujo-hmm" class="nav-link" data-scroll-target="#mapeo-dimensional-de-mathbbr28-times-28-a-ot-flujo-hmm"><span class="header-section-number">6.4</span> Mapeo Dimensional: De <span class="math inline">\(\mathbb{R}^{28 \times 28}\)</span> a <span class="math inline">\(O^T\)</span> (Flujo HMM)</a>
   <ul class="collapse">
-  <li><a href="#cálculo-del-centro-de-gravedad-vertical" id="toc-cálculo-del-centro-de-gravedad-vertical" class="nav-link" data-scroll-target="#cálculo-del-centro-de-gravedad-vertical"><span class="header-section-number">6.5.1</span> Cálculo del Centro de Gravedad Vertical</a></li>
-  <li><a href="#transiciones-de-estado-y-cruces-por-cero" id="toc-transiciones-de-estado-y-cruces-por-cero" class="nav-link" data-scroll-target="#transiciones-de-estado-y-cruces-por-cero"><span class="header-section-number">6.5.2</span> Transiciones de estado y cruces por cero</a></li>
-  <li><a href="#perfiles-superior-e-inferior-envoltura-convexa" id="toc-perfiles-superior-e-inferior-envoltura-convexa" class="nav-link" data-scroll-target="#perfiles-superior-e-inferior-envoltura-convexa"><span class="header-section-number">6.5.3</span> Perfiles superior e inferior (envoltura convexa)</a></li>
-  </ul></li>
-  <li><a href="#cuantificación-y-discretización-del-espacio-de-observaciones" id="toc-cuantificación-y-discretización-del-espacio-de-observaciones" class="nav-link" data-scroll-target="#cuantificación-y-discretización-del-espacio-de-observaciones"><span class="header-section-number">6.6</span> Cuantificación y Discretización del Espacio de Observaciones</a>
-  <ul class="collapse">
-  <li><a href="#función-de-cuantificación-uniforme-binning" id="toc-función-de-cuantificación-uniforme-binning" class="nav-link" data-scroll-target="#función-de-cuantificación-uniforme-binning"><span class="header-section-number">6.6.1</span> Función de cuantificación uniforme (Binning)</a></li>
-  <li><a href="#codificación-binaria-y-construcción-del-alfabeto-de-256-símbolos-observables" id="toc-codificación-binaria-y-construcción-del-alfabeto-de-256-símbolos-observables" class="nav-link" data-scroll-target="#codificación-binaria-y-construcción-del-alfabeto-de-256-símbolos-observables"><span class="header-section-number">6.6.2</span> Codificación binaria y construcción del alfabeto de 256 símbolos observables</a></li>
-  <li><a href="#análisis-de-la-entropía-de-shannon-de-las-secuencias-generadas" id="toc-análisis-de-la-entropía-de-shannon-de-las-secuencias-generadas" class="nav-link" data-scroll-target="#análisis-de-la-entropía-de-shannon-de-las-secuencias-generadas"><span class="header-section-number">6.6.3</span> Análisis de la entropía de Shannon de las secuencias generadas</a></li>
+  <li><a href="#extracción-matemática-de-rasgos-estructurales" id="toc-extracción-matemática-de-rasgos-estructurales" class="nav-link" data-scroll-target="#extracción-matemática-de-rasgos-estructurales"><span class="header-section-number">6.4.1</span> Extracción Matemática de Rasgos Estructurales</a></li>
+  <li><a href="#cuantificación-y-discretización-del-espacio-de-observaciones" id="toc-cuantificación-y-discretización-del-espacio-de-observaciones" class="nav-link" data-scroll-target="#cuantificación-y-discretización-del-espacio-de-observaciones"><span class="header-section-number">6.4.2</span> Cuantificación y Discretización del Espacio de Observaciones</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/maribecrurod-art/TESIS-Q/edit/main/capitulo4.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/maribecrurod-art/TESIS-Q/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/maribecrurod-art/TESIS-Q/blob/main/capitulo4.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></nav>
@@ -478,7 +461,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de datos</span></h1>
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de Datos y Preprocesamiento</span></h1>
 </div>
 
 
@@ -495,31 +478,25 @@ window.Quarto = {
 </header>
 
 
-<p>bibliography: Referencias.bib execute: freeze: false language: crossref-nte-title: “Definición” crossref-nte-prefix: “Definición” crossref-imp-title: “Propiedad” crossref-imp-prefix: “Propiedad” —</p>
 <section id="generación-y-caracterización-del-conjunto-de-datos" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="generación-y-caracterización-del-conjunto-de-datos"><span class="header-section-number">6.1</span> Generación y Caracterización del Conjunto de Datos</h2>
-<section id="inexistencia-de-datasets-públicos-y-justificación" class="level3" data-number="6.1.1">
-<h3 data-number="6.1.1" class="anchored" data-anchor-id="inexistencia-de-datasets-públicos-y-justificación"><span class="header-section-number">6.1.1</span> Inexistencia de datasets públicos y justificación</h3>
-<p>El reconocimiento óptico de caracteres para sistemas de escritura indígenas, particularmente para el alfabeto náhuatl (<a href="#fig-alfabeto-nahuatl" class="quarto-xref">Figura&nbsp;<span>6.1</span></a>), presenta una limitación inicial crítica: la inexistencia de un conjunto de datos público, estandarizado y etiquetado que permita entrenar modelos estadísticos y de aprendizaje profundo. A diferencia de alfabetos latinos o asiáticos, que cuentan con repositorios ampliamente documentados —como MNIST o EMNIST <span class="citation" data-cites="cohen2017">(<a href="referencias.html#ref-cohen2017" role="doc-biblioref">Cohen et&nbsp;al. 2017</a>)</span>—, el dominio de los glifos náhuatl carece de recursos computacionales de código abierto.</p>
-<div id="fig-alfabeto-nahuatl" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-alfabeto-nahuatl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/Alfabeto nahuatl.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="520">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alfabeto-nahuatl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6.1: Glifos del alfabeto náhuatl. Este alfabeto consta de 18 caracteres, para los cuales se emplean etiquetas del alfabeto latino para su manipulación computacional. Adaptado de Kanakue (s.f.).
-</figcaption>
-</figure>
-</div>
-<p>Ante esta carencia, fue necesario construir un conjunto de datos propio. La decisión de generar un dataset sintético controlado se fundamenta en dos razones principales:</p>
+<section id="inexistencia-de-conjuntos-de-datos-públicos-y-justificación" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="inexistencia-de-conjuntos-de-datos-públicos-y-justificación"><span class="header-section-number">6.1.1</span> Inexistencia de conjuntos de datos públicos y justificación</h3>
+<p>El reconocimiento óptico de caracteres aplicado a sistemas de escritura indígenas, y en particular a los 18 grafemas del <em>Abecedario Provisional Náhuatl</em> presentados en la <a href="capitulo1.html#fig-abcnauatl" class="quarto-xref">Figura&nbsp;<span>3.2</span></a>, enfrenta una limitación inicial crítica: la inexistencia de un conjunto de datos público, estandarizado y etiquetado que permita entrenar y evaluar modelos probabilísticos y de aprendizaje profundo <span class="citation" data-cites="can2018">(<a href="referencias.html#ref-can2018" role="doc-biblioref">Can, Odobez, y Gatica-Perez 2018</a>)</span>. A diferencia de los alfabetos latinos o de los dígitos arábigos, que cuentan con repositorios ampliamente documentados —como MNIST <span class="citation" data-cites="lecun1998">(<a href="referencias.html#ref-lecun1998" role="doc-biblioref">LeCun et&nbsp;al. 1998</a>)</span> o EMNIST <span class="citation" data-cites="cohen2017">(<a href="referencias.html#ref-cohen2017" role="doc-biblioref">Cohen et&nbsp;al. 2017</a>)</span>—, el repertorio glífico náhuatl carece de colecciones digitales de código abierto.</p>
+<p>Ante esta carencia, fue necesario construir un conjunto de datos propio. La decisión de generar un conjunto sintético controlado (<em>data augmentation</em> sistemático) <span class="citation" data-cites="shorten2019">(<a href="referencias.html#ref-shorten2019" role="doc-biblioref">Shorten y Khoshgoftaar 2019</a>)</span> se fundamenta en dos razones principales:</p>
 <ol type="1">
-<li><strong>Volumen de datos:</strong> proporcionar un número suficiente de ejemplos por clase para evitar el sobreajuste en arquitecturas de alta capacidad como las redes neuronales convolucionales.</li>
-<li><strong>Variabilidad controlada:</strong> introducir deformaciones geométricas y perturbaciones estocásticas que permitan evaluar la capacidad de generalización ante las irregularidades presentes en documentos históricos reales (desalineación, degradación de tinta y variabilidad del trazo).</li>
+<li><strong>Volumen y balance muestral:</strong> proporcionar un número suficiente y equilibrado de instancias por clase para mitigar el sobreajuste en arquitecturas de alta capacidad paramétrica como las redes neuronales convolucionales.</li>
+<li><strong>Variabilidad morfológica controlada:</strong> introducir transformaciones geométricas y perturbaciones estocásticas que emulen las irregularidades presentes en documentos manuscritos e históricos (desalineación, variaciones de escala, difusión de tinta y ruido de digitalización).</li>
 </ol>
 </section>
 <section id="diseño-de-las-plantillas-base-y-morfología-del-glifo-náhuatl" class="level3" data-number="6.1.2">
 <h3 data-number="6.1.2" class="anchored" data-anchor-id="diseño-de-las-plantillas-base-y-morfología-del-glifo-náhuatl"><span class="header-section-number">6.1.2</span> Diseño de las plantillas base y morfología del glifo náhuatl</h3>
-<p>Inicialmente, se diseñaron de forma manual y vectorial 25 plantillas base por cada uno de los 18 caracteres. Este diseño se fundamentó en el análisis morfológico de los glifos, los cuales combinan trazos curvos, segmentos rectos, puntos diacríticos aislados y bucles cerrados. La representación base se normalizó a una cuadrícula monocromática de <span class="math inline">\(28 \times 28\)</span> píxeles, preservando la proporción y densidad de tinta característica, estableciendo así un punto de partida topológicamente válido para la posterior aumentación de datos.</p>
+<p>Para capturar tanto la forma canónica de cada carácter como la dispersión caligráfica propia del trazo manual, el conjunto de datos se construyó a partir de dos fuentes complementarias de plantillas base por cada una de las 18 clases:</p>
+<ul>
+<li><strong>Plantillas ideales canónicas (<span class="math inline">\(1\)</span> por clase, <span class="math inline">\(18\)</span> en total):</strong> versiones vectoriales limpias y de alta regularidad geométrica correspondientes a cada grafema del repertorio de la <a href="capitulo1.html#fig-abcnauatl" class="quarto-xref">Figura&nbsp;<span>3.2</span></a>.</li>
+<li><strong>Plantillas manuales (<span class="math inline">\(25\)</span> por clase, <span class="math inline">\(450\)</span> en total):</strong> trazos diseñados manualmente incorporando variaciones naturales en curvatura, proporción, bucles cerrados y ubicación de puntos diacríticos.</li>
+</ul>
+<p>Todas las plantillas base se discretizaron y normalizaron sobre una cuadrícula monocromática de <span class="math inline">\(28 \times 28\)</span> píxeles preservando la relación de aspecto y la densidad de tinta característica, tal como se ilustra en la <a href="#fig-plantillas" class="quarto-xref">Figura&nbsp;<span>6.1</span></a> para el grafema asociado al fonema <span class="math inline">\(/e/\)</span> (<em>etl</em>).</p>
 <div id="cell-fig-plantillas" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div id="fig-plantillas" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -528,7 +505,7 @@ Figura&nbsp;6.1: Glifos del alfabeto náhuatl. Este alfabeto consta de 18 caract
 <img src="capitulo4_files/figure-html/fig-plantillas-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="452" height="314">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-plantillas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6.2: Del lado izquierdo se muestra el glifo correspondiente al fonema /e/ (etl) original y del lado derecho su discretización normalizada a 28 × 28 píxeles utilizada como plantilla base.
+Figura&nbsp;6.1: Del lado izquierdo se muestra el glifo correspondiente al fonema /e/ (etl) original y del lado derecho su discretización normalizada a 28 × 28 píxeles utilizada como plantilla base.
 </figcaption>
 </figure>
 </div>
@@ -537,136 +514,174 @@ Figura&nbsp;6.2: Del lado izquierdo se muestra el glifo correspondiente al fonem
 </section>
 </section>
 <section id="transformaciones-geométricas-y-estocásticas-data-augmentation" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="transformaciones-geométricas-y-estocásticas-data-augmentation"><span class="header-section-number">6.2</span> Transformaciones Geométricas y Estocásticas (Data Augmentation)</h2>
-<p>Para emular las condiciones de documentos históricos y variaciones caligráficas, se aplicaron transformaciones estocásticas a las plantillas base. A cada una de las 25 muestras iniciales se le generaron 90 variantes, conformando un conjunto diverso y balanceado.</p>
+<h2 data-number="6.2" class="anchored" data-anchor-id="transformaciones-geométricas-y-estocásticas-data-augmentation"><span class="header-section-number">6.2</span> Transformaciones Geométricas y Estocásticas (<em>Data Augmentation</em>)</h2>
+<p>Para emular las condiciones de documentos históricos y la variabilidad caligráfica sin alterar la identidad semántica de los grafemas, se aplicó un esquema controlado de aumentación sintética sobre ambas fuentes de plantillas <span class="citation" data-cites="shorten2019">(<a href="referencias.html#ref-shorten2019" role="doc-biblioref">Shorten y Khoshgoftaar 2019</a>)</span>. En el caso de las <span class="math inline">\(25\)</span> plantillas manuales por clase, se generaron <span class="math inline">\(90\)</span> variantes estocásticas por plantilla, como se esquematiza en la <a href="#fig-dataset-augmentation" class="quarto-xref">Figura&nbsp;<span>6.2</span></a>.</p>
 <div id="fig-dataset-augmentation" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dataset-augmentation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="Imagenes_tesis\Imagen_corregida_data_augmentation.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="520">
+<img src="Imagenes_tesis/Imagen_corregida_data_augmentation.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="520">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dataset-augmentation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6.3: Proceso de aumentación de datos aplicado a cada una de las 25 plantillas por clase para generar 90 variantes mediante rotación, traslación, distorsión elástica, cambio de escala y ruido aditivo.
+Figura&nbsp;6.2: Proceso de aumentación de datos aplicado a cada una de las 25 plantillas manuales por clase para generar 90 variantes mediante rotación, traslación, distorsión elástica, cambio de escala y ruido aditivo.
 </figcaption>
 </figure>
 </div>
-<section id="aplicación-de-grupos-de-lie-en-transformaciones-afines" class="level3" data-number="6.2.1">
-<h3 data-number="6.2.1" class="anchored" data-anchor-id="aplicación-de-grupos-de-lie-en-transformaciones-afines"><span class="header-section-number">6.2.1</span> Aplicación de grupos de Lie en transformaciones afines</h3>
-<p>Las transformaciones geométricas aplicadas (rotación, traslación y escalamiento) se formalizan como acciones del grupo afín <span class="math inline">\(\mathrm{Aff}(2)\)</span> sobre el dominio bidimensional de la imagen. Una transformación afín se expresa como:</p>
-<p><span id="eq-transformacion-afin"><span class="math display">\[\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} s_x \cos\theta &amp; -s_y \sin\theta \\ s_x \sin\theta &amp; s_y \cos\theta \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} t_x \\ t_y \end{pmatrix}, \tag{6.1}\]</span></span></p>
-<p>donde <span class="math inline">\(\theta\)</span> representa el ángulo de rotación, <span class="math inline">\((t_x, t_y)\)</span> el vector de traslación y <span class="math inline">\((s_x, s_y)\)</span> los factores de escalamiento. En la implementación práctica se emplearon parámetros aleatorios acotados —por ejemplo, <span class="math inline">\(\theta \sim \mathcal{U}(-\pi/12, \pi/12)\)</span>— para preservar la identidad topológica y semántica de cada glifo.</p>
+<section id="transformaciones-afines-en-mathrmaff2-y-distorsiones-locales" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="transformaciones-afines-en-mathrmaff2-y-distorsiones-locales"><span class="header-section-number">6.2.1</span> Transformaciones afines en <span class="math inline">\(\mathrm{Aff}(2)\)</span> y distorsiones locales</h3>
+<p>Las transformaciones geométricas rígidas y de escala aplicadas sobre el dominio bidimensional de la imagen (rotación, escalamiento y traslación) corresponden a acciones del grupo afín bidimensional <span class="math inline">\(\mathrm{Aff}(2)\)</span>:</p>
+<p><span id="eq-transformacion-afin"><span class="math display">\[
+\begin{pmatrix}
+x' \\
+y'
+\end{pmatrix}
+=
+\begin{pmatrix}
+s_x \cos\theta &amp; -s_y \sin\theta \\
+s_x \sin\theta &amp; s_y \cos\theta
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
++
+\begin{pmatrix}
+t_x \\
+t_y
+\end{pmatrix},
+\tag{6.1}\]</span></span></p>
+<p>donde <span class="math inline">\(\theta\)</span> representa el ángulo de rotación, <span class="math inline">\((t_x, t_y)\)</span> el vector de traslación y <span class="math inline">\((s_x, s_y)\)</span> los factores de escalamiento. En la generación práctica se muestrearon parámetros aleatorios acotados en la <a href="#eq-transformacion-afin" class="quarto-xref">Ecuación&nbsp;<span>6.1</span></a> (por ejemplo, <span class="math inline">\(\theta \sim \mathcal{U}(-\pi/12, \pi/12)\)</span>) evitando reflexiones especulares para preservar la orientación y validez semántica de cada glifo. De forma complementaria, se incorporaron pequeñas distorsiones elásticas no lineales (campos de desplazamiento suaves) para reproducir curvaturas locales irregulares propias de la escritura manual.</p>
 </section>
-<section id="modelado-de-ruido-y-degradación" class="level3" data-number="6.2.2">
-<h3 data-number="6.2.2" class="anchored" data-anchor-id="modelado-de-ruido-y-degradación"><span class="header-section-number">6.2.2</span> Modelado de ruido y degradación</h3>
-<p>Para simular la naturaleza física del papel histórico y la tinta, se inyectaron perturbaciones estocásticas adicionales:</p>
+<section id="modelado-de-ruido-y-degradación-documental" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="modelado-de-ruido-y-degradación-documental"><span class="header-section-number">6.2.2</span> Modelado de ruido y degradación documental</h3>
+<p>Con el propósito de reproducir las condiciones físicas del papel histórico y del proceso de digitalización, se inyectaron perturbaciones estocásticas adicionales sobre las imágenes transformadas:</p>
 <ul>
 <li><strong>Ruido aditivo:</strong> modelado mediante ruido blanco gaussiano <span class="math inline">\(\varepsilon \sim \mathcal{N}(0, \sigma^2)\)</span> para emular imperfecciones del sensor óptico de escaneo.</li>
-<li><strong>Degradación de bordes:</strong> aplicación de un filtro de suavizado gaussiano leve para simular la difusión o “sangrado” de la tinta sobre soporte poroso.</li>
+<li><strong>Degradación y engrosamiento de bordes:</strong> aplicación aleatoria de suavizado gaussiano leve y operaciones morfológicas (como dilatación) para simular variaciones en la presión del instrumento de escritura y la difusión («sangrado») de tinta sobre soporte poroso.</li>
 </ul>
 </section>
-<section id="análisis-estadístico-del-dataset-resultante" class="level3" data-number="6.2.3">
-<h3 data-number="6.2.3" class="anchored" data-anchor-id="análisis-estadístico-del-dataset-resultante"><span class="header-section-number">6.2.3</span> Análisis estadístico del dataset resultante</h3>
-<p>El conjunto de datos final (<code>dataset_hibrido_final</code>) se conformó integrando dos fuentes sintéticas complementarias para cada una de las 18 clases:</p>
+<section id="composición-y-balance-estadístico-del-conjunto-de-datos-resultante" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="composición-y-balance-estadístico-del-conjunto-de-datos-resultante"><span class="header-section-number">6.2.3</span> Composición y balance estadístico del conjunto de datos resultante</h3>
+<p>El conjunto de datos consolidado (<code>dataset_hibrido_final</code>) integra las dos subcolecciones sintéticas para cada una de las <span class="math inline">\(18\)</span> clases:</p>
 <ul>
-<li><strong>Perturbaciones morfológicas sobre plantillas ideales (250 imágenes por clase):</strong> generadas a partir de 18 imágenes base limpias de los glifos mediante combinaciones aleatorias de degradación, dilatación y ruido gaussiano.</li>
-<li><strong>Aumentación sobre dibujos manuales (2,250 imágenes por clase):</strong> obtenidas al generar 90 variantes afines y estocásticas a partir de las 25 plantillas trazadas a mano (<span class="math inline">\(25 \times 90 = 2{,}250\)</span>).</li>
+<li><strong>Perturbaciones morfológicas sobre plantillas ideales (<span class="math inline">\(250\)</span> imágenes por clase):</strong> generadas a partir de la plantilla canónica limpia de cada glifo mediante combinaciones aleatorias de suavizado, dilatación y ruido gaussiano.</li>
+<li><strong>Aumentación sobre plantillas manuales (<span class="math inline">\(2{,}250\)</span> imágenes por clase):</strong> obtenidas al generar <span class="math inline">\(90\)</span> variantes geométricas y estocásticas a partir de cada una de las <span class="math inline">\(25\)</span> plantillas trazadas a mano (<span class="math inline">\(25 \times 90 = 2{,}250\)</span>).</li>
 </ul>
-<p>La integración de ambos subconjuntos produce un total de <span class="math inline">\(18 \times 2{,}500 = 45{,}000\)</span> imágenes monocromáticas normalizadas a <span class="math inline">\(28 \times 28\)</span> píxeles (<span class="math inline">\(36{,}000\)</span> para entrenamiento y <span class="math inline">\(9{,}000\)</span> para validación bajo la partición <span class="math inline">\(80\% - 20\%\)</span>). Este balance exacto entre clases evita sesgos hacia categorías mayoritarias y obliga tanto al HMM como a la CNN a aprender las invariantes morfológicas de cada glifo. Los <em>scripts</em> completos de generación y preprocesamiento se encuentran disponibles en el repositorio de GitHub del proyecto.</p>
+<p>La integración de ambos subconjuntos produce exactamente <span class="math inline">\(18 \times 2{,}500 = 45{,}000\)</span> imágenes monocromáticas normalizadas a <span class="math inline">\(28 \times 28\)</span> píxeles (<span class="math inline">\(36{,}000\)</span> para entrenamiento y <span class="math inline">\(9{,}000\)</span> para validación bajo la partición estratificada <span class="math inline">\(80\%/20\%\)</span>, con <span class="math inline">\(500\)</span> instancias de validación por clase). Este balance exacto evita sesgos hacia categorías mayoritarias. Los <em>scripts</em> completos de generación y preprocesamiento se encuentran disponibles en el repositorio del proyecto (<a href="https://github.com/maribecrurod-art/TESIS-Q" class="uri">https://github.com/maribecrurod-art/TESIS-Q</a>).</p>
 </section>
 </section>
-<section id="carga-y-organización-de-los-datos-pipeline-cnn" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="carga-y-organización-de-los-datos-pipeline-cnn"><span class="header-section-number">6.3</span> Carga y Organización de los Datos (Pipeline CNN)</h2>
-<p>Para garantizar una comparación experimental estrictamente equitativa, tanto la CNN como el HMM operan exactamente sobre las mismas rutas de archivos, a una resolución unificada de <span class="math inline">\(28 \times 28\)</span> píxeles en escala de grises y con inversión de polaridad (fondo negro, tinta blanca normalizada en <span class="math inline">\([0, 1]\)</span>).</p>
-<p>La partición entrenamiento-validación (<span class="math inline">\(80\% - 20\%\)</span>, equivalente a <span class="math inline">\(36{,}000\)</span> y <span class="math inline">\(9{,}000\)</span> imágenes) se realiza de forma estratificada y reproducible sobre la lista ordenada de rutas mediante <code>train_test_split</code> (<code>random_state=123</code>). Posteriormente, el flujo de la CNN construye los conjuntos mediante <code>tf.data.Dataset.from_tensor_slices</code>, aplicando almacenamiento en caché (<code>cache</code>) y precarga (<code>prefetch</code>) para acelerar el entrenamiento en GPU, además de aumentación <em>en línea</em> (rotación, escala y traslación ligeras) exclusivamente sobre el conjunto de entrenamiento. La implementación completa se detalla en la Sección 7.2.</p>
-<p>Dado que los glifos del alfabeto náhuatl se distinguen por su geometría estructural y no por información cromática, el uso de un único canal (<span class="math inline">\(C = 1\)</span>) reduce la dimensionalidad de entrada sin pérdida de información discriminativa.</p>
+<section id="carga-y-organización-de-los-datos-flujo-cnn" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="carga-y-organización-de-los-datos-flujo-cnn"><span class="header-section-number">6.3</span> Carga y Organización de los Datos (Flujo CNN)</h2>
+<p>Para asegurar la consistencia experimental entre paradigmas, tanto la CNN como el HMM operan sobre la misma lista ordenada determinísticamente de archivos, con resolución unificada de <span class="math inline">\(28 \times 28\)</span> píxeles en escala de grises (redimensionados mediante interpolación por área), normalización de intensidades en <span class="math inline">\([0, 1]\)</span> e inversión automática de polaridad cuando la intensidad media excede <span class="math inline">\(0.5\)</span> (garantizando fondo próximo a <span class="math inline">\(0\)</span> y trazo activo próximo a <span class="math inline">\(1\)</span>).</p>
+<p>La partición entrenamiento-validación (<span class="math inline">\(80\%/20\%\)</span>, equivalente a <span class="math inline">\(36{,}000\)</span> y <span class="math inline">\(9{,}000\)</span> imágenes) se efectúa de forma estratificada y reproducible mediante <code>train_test_split</code> de <code>scikit-learn</code> <span class="citation" data-cites="pedregosa2011">(<a href="referencias.html#ref-pedregosa2011" role="doc-biblioref">Pedregosa et&nbsp;al. 2011</a>)</span> con semilla <code>random_state = 123</code>. A partir de esas listas compartidas, el flujo de datos de la CNN construye objetos <code>tf.data.Dataset</code> en TensorFlow <span class="citation" data-cites="abadi2016">(<a href="referencias.html#ref-abadi2016" role="doc-biblioref">Abadi et&nbsp;al. 2016</a>)</span>, aplicando almacenamiento en caché (<code>cache</code>), mezclado completo en entrenamiento (<code>shuffle</code>), agrupamiento por lotes (<code>batch</code>) y precarga (<code>prefetch</code>), además de una etapa ligera de aumentación en línea (rotación <span class="math inline">\(\pm 5\%\)</span>, escalamiento <span class="math inline">\(\pm 10\%\)</span> y traslación <span class="math inline">\(\pm 5\%\)</span>) exclusivamente sobre el conjunto de entrenamiento. La implementación completa del flujo convolucional se detalla en la <a href="capitulo5.html#sec-implementacion-cnn" class="quarto-xref"><span>Sección 7.2</span></a>.</p>
+<p>Dado que los glifos del alfabeto náhuatl se discriminan por su estructura geométrica y no por información cromática, el uso de un único canal (<span class="math inline">\(C = 1\)</span>) reduce la dimensionalidad del tensor de entrada (<span class="math inline">\(X \in [0, 1]^{28 \times 28 \times 1}\)</span>) sin pérdida de información relevante.</p>
 </section>
-<section id="mapeo-dimensional-de-mathbbr28-times-28-a-ot-pipeline-hmm" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="mapeo-dimensional-de-mathbbr28-times-28-a-ot-pipeline-hmm"><span class="header-section-number">6.4</span> Mapeo Dimensional: De <span class="math inline">\(\mathbb{R}^{28 \times 28}\)</span> a <span class="math inline">\(O^T\)</span> (Pipeline HMM)</h2>
-<p>Para abordar el reconocimiento mediante un Modelo Oculto de Markov Categórico con topología de Bakis, cada imagen bidimensional <span class="math inline">\(X \in \mathbb{R}^{H \times W}\)</span> (<span class="math inline">\(H = W = 28\)</span>) debe proyectarse en una secuencia unidimensional ordenada de observaciones discretas <span class="math inline">\(Y = (y_1, y_2, \dots, y_T) \in O^T\)</span> <span class="citation" data-cites="plotz2009">(<a href="referencias.html#ref-plotz2009" role="doc-biblioref">Plötz y Fink 2009</a>)</span>. Dado que esta proyección conlleva una reducción dimensional que sacrifica vecindades bidimensionales simultáneas, la transición se realiza mediante extracción de rasgos estructurales sobre ventanas deslizantes verticales.</p>
+<section id="mapeo-dimensional-de-mathbbr28-times-28-a-ot-flujo-hmm" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="mapeo-dimensional-de-mathbbr28-times-28-a-ot-flujo-hmm"><span class="header-section-number">6.4</span> Mapeo Dimensional: De <span class="math inline">\(\mathbb{R}^{28 \times 28}\)</span> a <span class="math inline">\(O^T\)</span> (Flujo HMM)</h2>
+<p>Para abordar el reconocimiento mediante el <strong>Modelo Oculto de Markov Categórico</strong> con topología de Bakis formalizado en el Capítulo 2, cada imagen bidimensional normalizada <span class="math inline">\(X \in [0, 1]^{H \times W}\)</span> (<span class="math inline">\(H = W = 28\)</span>) debe proyectarse en una secuencia unidimensional ordenada de observaciones discretas <span class="math inline">\(Y = (y_1, y_2, \dots, y_T) \in O^T\)</span> <span class="citation" data-cites="plotz2009">(<a href="referencias.html#ref-plotz2009" role="doc-biblioref">Plötz y Fink 2009</a>)</span>. Puesto que esta reducción dimensional sacrifica vecindades bidimensionales simultáneas, la proyección se realiza extrayendo descriptores estructurales sobre ventanas deslizantes verticales (cuya implementación completa se presenta en la <a href="capitulo5.html#sec-implementacion-hmm" class="quarto-xref"><span>Sección 7.1</span></a>).</p>
 <div id="def-ventana-deslizante" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 6.1 (Operador de ventana deslizante vertical)</strong></span> Sea <span class="math inline">\(X \in [0, 1]^{H \times W}\)</span> una imagen normalizada con trazo activo (donde los píxeles de tinta tienen valores positivos tras invertir el fondo). El <strong>operador de ventana deslizante vertical</strong> recorre la imagen de izquierda a derecha extrayendo <span class="math inline">\(T\)</span> submatrices (rebanadas verticales) de altura <span class="math inline">\(H\)</span> y ancho <span class="math inline">\(w\)</span> con paso (<em>stride</em>) <span class="math inline">\(s\)</span>:</p>
+<p><span class="theorem-title"><strong>Definición 6.1 (Operador de ventana deslizante vertical)</strong></span> Sea <span class="math inline">\(X \in [0, 1]^{H \times W}\)</span> una imagen normalizada con polaridad de trazo activo (píxeles de tinta con intensidad positiva sobre fondo nulo), indexada con base cero en <span class="math inline">\(\{0, \dots, H-1\} \times \{0, \dots, W-1\}\)</span>. El <strong>operador de ventana deslizante vertical</strong> recorre la imagen de izquierda a derecha extrayendo <span class="math inline">\(T\)</span> submatrices (rebanadas verticales) de altura <span class="math inline">\(H\)</span> y ancho <span class="math inline">\(w \le W\)</span> con desplazamiento (<em>stride</em>) <span class="math inline">\(s \in \mathbb{N}\)</span>:</p>
 <p><span id="eq-longitud-secuencia"><span class="math display">\[
 T = \left\lfloor \frac{W - w}{s} \right\rfloor + 1.
 \tag{6.2}\]</span></span></p>
-<p>Cada ventana <span class="math inline">\(S_t \in [0, 1]^{H \times w}\)</span>, para <span class="math inline">\(t \in \{1, \dots, T\}\)</span>, captura la distribución vertical del trazo en la <span class="math inline">\(t\)</span>-ésima posición horizontal. Por ejemplo, para <span class="math inline">\(W = 28\)</span>, <span class="math inline">\(w = 4\)</span> y <span class="math inline">\(s = 2\)</span>, se obtiene una secuencia de longitud <span class="math inline">\(T = 13\)</span> pasos espaciales.</p>
+<p>Cada ventana <span class="math inline">\(S_t \in [0, 1]^{H \times w}\)</span>, para <span class="math inline">\(t \in \{1, \dots, T\}\)</span>, captura la distribución vertical de tinta en la <span class="math inline">\(t\)</span>-ésima posición horizontal.</p>
 </div>
-</section>
-<section id="extracción-matemática-de-rasgos-estructurales-feature-engineering" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="extracción-matemática-de-rasgos-estructurales-feature-engineering"><span class="header-section-number">6.5</span> Extracción Matemática de Rasgos Estructurales (Feature Engineering)</h2>
-<p>Con el fin de preservar la geometría vertical del glifo dentro de cada ventana <span class="math inline">\(S_t\)</span>, se extraen tres descriptores morfológicos complementarios:</p>
-<section id="cálculo-del-centro-de-gravedad-vertical" class="level3" data-number="6.5.1">
-<h3 data-number="6.5.1" class="anchored" data-anchor-id="cálculo-del-centro-de-gravedad-vertical"><span class="header-section-number">6.5.1</span> Cálculo del Centro de Gravedad Vertical</h3>
-<p>El primer momento de la distribución de masa de tinta proporciona el centroide vertical <span class="math inline">\(\mu_y(t)\)</span> dentro de la ventana <span class="math inline">\(S_t\)</span>. Denotando por <span class="math inline">\(M_t = \sum_{i=0}^{H-1} \sum_{j=0}^{w-1} S_t(i,j)\)</span> la masa total de tinta en la ventana, el centroide vertical normalizado se define como:</p>
+<p>En el protocolo experimental (<span class="math inline">\(W = 28\)</span>, <span class="math inline">\(w = 4\)</span> y <span class="math inline">\(s = 2\)</span>), la <a href="#eq-longitud-secuencia" class="quarto-xref">Ecuación&nbsp;<span>6.2</span></a> produce secuencias de longitud exactamente <span class="math inline">\(T = 13\)</span> pasos espaciales con un <span class="math inline">\(50\%\)</span> de solapamiento entre ventanas consecutivas.</p>
+<section id="extracción-matemática-de-rasgos-estructurales" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="extracción-matemática-de-rasgos-estructurales"><span class="header-section-number">6.4.1</span> Extracción Matemática de Rasgos Estructurales</h3>
+<p>Para cada ventana <span class="math inline">\(S_t\)</span>, se define su masa total de tinta <span class="math inline">\(M_t = \sum_{i=0}^{H-1} \sum_{j=0}^{w-1} S_t(i, j)\)</span>, su perfil de proyección horizontal promediado por fila:</p>
+<p><span class="math display">\[
+h_t(i) = \frac{1}{w} \sum_{j=0}^{w-1} S_t(i, j), \qquad i \in \{0, \dots, H-1\},
+\]</span></p>
+<p>y el conjunto de filas activas que superan un umbral de tinta <span class="math inline">\(\tau &gt; 0\)</span> (<span class="math inline">\(\tau = 0.25\)</span> en la implementación):</p>
+<p><span class="math display">\[
+\mathcal{A}_t := \bigl\{ i \in \{0, \dots, H-1\} : h_t(i) &gt; \tau \bigr\}.
+\]</span></p>
+<p>Fijado un umbral numérico de masa <span class="math inline">\(\epsilon &gt; 0\)</span> (<span class="math inline">\(\epsilon = 10^{-4}\)</span>), una ventana se considera activa si <span class="math inline">\(M_t &gt; \epsilon\)</span> y <span class="math inline">\(\mathcal{A}_t \neq \emptyset\)</span>, y vacía (fondo sin trazo) en caso contrario. Con base en esta partición, se extraen tres descriptores morfológicos complementarios:</p>
+<section id="centro-de-gravedad-vertical" class="level4" data-number="6.4.1.1">
+<h4 data-number="6.4.1.1" class="anchored" data-anchor-id="centro-de-gravedad-vertical"><span class="header-section-number">6.4.1.1</span> Centro de gravedad vertical</h4>
+<p>El primer momento normalizado de la distribución vertical de masa de tinta proporciona el centroide vertical <span class="math inline">\(\mu_y(t) \in [0, 1]\)</span> dentro de la ventana <span class="math inline">\(S_t\)</span>:</p>
 <p><span id="eq-centroide-vertical"><span class="math display">\[
 \mu_y(t) =
 \begin{cases}
-\dfrac{1}{H - 1} \dfrac{\sum_{i=0}^{H-1} \sum_{j=0}^{w-1} i \cdot S_t(i,j)}{M_t}, &amp; \text{si } M_t &gt; \epsilon, \\[10pt]
-0.5, &amp; \text{si } M_t \le \epsilon,
+\dfrac{1}{H - 1} \dfrac{\sum_{i=0}^{H-1} \sum_{j=0}^{w-1} i \cdot S_t(i, j)}{M_t}, &amp; \text{si } M_t &gt; \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0.5, &amp; \text{en otro caso.}
 \end{cases}
 \tag{6.3}\]</span></span></p>
-<p>donde <span class="math inline">\(\epsilon &gt; 0\)</span> es un umbral numérico para ventanas vacías (fondo sin trazo). Este descriptor captura la altura relativa del trazo a lo largo del eje horizontal.</p>
+<p>El descriptor de la <a href="#eq-centroide-vertical" class="quarto-xref">Ecuación&nbsp;<span>6.3</span></a> captura la altura relativa promedio del trazo conforme la ventana avanza horizontalmente sobre el glifo.</p>
 </section>
-<section id="transiciones-de-estado-y-cruces-por-cero" class="level3" data-number="6.5.2">
-<h3 data-number="6.5.2" class="anchored" data-anchor-id="transiciones-de-estado-y-cruces-por-cero"><span class="header-section-number">6.5.2</span> Transiciones de estado y cruces por cero</h3>
-<p>Se proyecta horizontalmente la ventana <span class="math inline">\(S_t\)</span> sumando sus intensidades por fila para obtener el perfil vertical <span class="math display">\[
-h_t(i) = \frac{1}{w} \sum_{j=0}^{w-1} S_t(i, j), \qquad i = 0, \dots, H-1,
-\]</span></p>
-<p>y se binariza mediante un umbral <span class="math inline">\(\tau\)</span>. El número de transiciones fondo-tinta <span class="math inline">\(z(t)\)</span> se calcula contando los cambios de estado entre filas adyacentes:</p>
-<p><span id="eq-transiciones-tinta"><span class="math display">\[
-z(t) = \sum_{i=0}^{H-2} \left| \mathbb{I}(h_t(i+1) &gt; \tau) - \mathbb{I}(h_t(i) &gt; \tau) \right|.
-\tag{6.4}\]</span></span></p>
-<p>Este rasgo permite distinguir trazos simples de estructuras con bucles cerrados o trazos horizontales superpuestos (como en los glifos <em>A</em>, <em>Ch</em>, <em>S</em> o <em>Ts</em>).</p>
-</section>
-<section id="perfiles-superior-e-inferior-envoltura-convexa" class="level3" data-number="6.5.3">
-<h3 data-number="6.5.3" class="anchored" data-anchor-id="perfiles-superior-e-inferior-envoltura-convexa"><span class="header-section-number">6.5.3</span> Perfiles superior e inferior (envoltura convexa)</h3>
-<p>Para cada ventana <span class="math inline">\(S_t\)</span> con tinta activa (<span class="math inline">\(M_t &gt; \epsilon\)</span>), se definen el <strong>perfil superior</strong> <span class="math inline">\(P_{\text{sup}}(t)\)</span> y el <strong>perfil inferior</strong> <span class="math inline">\(P_{\text{inf}}(t)\)</span> como los índices de fila mínimo y máximo donde la intensidad supera el umbral <span class="math inline">\(\tau\)</span>:</p>
-<p><span class="math display">\[
-P_{\text{sup}}(t) = \min \{ i : h_t(i) &gt; \tau \}, \qquad P_{\text{inf}}(t) = \max \{ i : h_t(i) &gt; \tau \}.
-\]</span></p>
-<p>Dado que el índice de fila crece de arriba hacia abajo (<span class="math inline">\(0 \le P_{\text{sup}}(t) \le P_{\text{inf}}(t) \le H - 1\)</span>), el <strong>espesor local de la envoltura</strong> del carácter en el paso <span class="math inline">\(t\)</span> queda definido de forma no negativa como:</p>
+<section id="envolvente-vertical-perfiles-superior-e-inferior" class="level4" data-number="6.4.1.2">
+<h4 data-number="6.4.1.2" class="anchored" data-anchor-id="envolvente-vertical-perfiles-superior-e-inferior"><span class="header-section-number">6.4.1.2</span> Envolvente vertical (perfiles superior e inferior)</h4>
+<p>Para caracterizar la extensión vertical local del trazo en cada paso <span class="math inline">\(t\)</span>, cuando la ventana es activa (<span class="math inline">\(\mathcal{A}_t \neq \emptyset\)</span>) se definen el <strong>perfil superior</strong> <span class="math inline">\(P_{\text{sup}}(t) := \min \mathcal{A}_t\)</span> y el <strong>perfil inferior</strong> <span class="math inline">\(P_{\text{inf}}(t) := \max \mathcal{A}_t\)</span>. Dado que el índice de fila crece de arriba hacia abajo (<span class="math inline">\(0 \le P_{\text{sup}}(t) \le P_{\text{inf}}(t) \le H - 1\)</span>), el <strong>espesor normalizado de la envolvente vertical</strong> <span class="math inline">\(\Delta P(t) \in [0, 1]\)</span> se define como:</p>
 <p><span id="eq-espesor-envoltura"><span class="math display">\[
-\Delta P(t) = \frac{P_{\text{inf}}(t) - P_{\text{sup}}(t) + 1}{H} \in (0, 1].
+\Delta P(t) =
+\begin{cases}
+\dfrac{P_{\text{inf}}(t) - P_{\text{sup}}(t) + 1}{H}, &amp; \text{si } M_t &gt; \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0, &amp; \text{en otro caso.}
+\end{cases}
+\tag{6.4}\]</span></span></p>
+<p>La <a href="#eq-espesor-envoltura" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a> distingue franjas vacías (<span class="math inline">\(\Delta P(t) = 0\)</span>) de trazos compactos y de estructuras abiertas que abarcan gran parte de la altura de la cuadrícula.</p>
+</section>
+<section id="transiciones-de-estado-fondo-tinta" class="level4" data-number="6.4.1.3">
+<h4 data-number="6.4.1.3" class="anchored" data-anchor-id="transiciones-de-estado-fondo-tinta"><span class="header-section-number">6.4.1.3</span> Transiciones de estado fondo-tinta</h4>
+<p>Binarizando el perfil vertical <span class="math inline">\(h_t(i)\)</span> mediante el umbral <span class="math inline">\(\tau\)</span>, el número de transiciones fondo-tinta <span class="math inline">\(z(t) \in \mathbb{Z}_{\ge 0}\)</span> contabiliza los cambios de estado entre filas adyacentes:</p>
+<p><span id="eq-transiciones-tinta"><span class="math display">\[
+z(t) =
+\begin{cases}
+\displaystyle\sum_{i=0}^{H-2} \left| \mathbf{1}_{\{h_t(i+1) &gt; \tau\}} - \mathbf{1}_{\{h_t(i) &gt; \tau\}} \right|, &amp; \text{si } M_t &gt; \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0, &amp; \text{en otro caso,}
+\end{cases}
 \tag{6.5}\]</span></span></p>
+<p>donde <span class="math inline">\(\mathbf{1}_{\{\cdot\}}\)</span> denota la función indicadora. El conteo de la <a href="#eq-transiciones-tinta" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a> aporta información sobre la complejidad vertical del trazo, separando segmentos simples (<span class="math inline">\(z(t) \le 2\)</span>) de configuraciones con múltiples cruces verticales, bucles o trazos superpuestos (<span class="math inline">\(z(t) \ge 3\)</span>).</p>
 </section>
 </section>
-<section id="cuantificación-y-discretización-del-espacio-de-observaciones" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="cuantificación-y-discretización-del-espacio-de-observaciones"><span class="header-section-number">6.6</span> Cuantificación y Discretización del Espacio de Observaciones</h2>
-<p>Para alimentar el <strong>Modelo Oculto de Markov Categórico</strong> desarrollado en el capítulo teórico, el vector continuo de rasgos extraído en cada paso <span class="math inline">\(t\)</span> debe mapearse a un alfabeto finito de símbolos observables <span class="math inline">\(O\)</span>.</p>
-<section id="función-de-cuantificación-uniforme-binning" class="level3" data-number="6.6.1">
-<h3 data-number="6.6.1" class="anchored" data-anchor-id="función-de-cuantificación-uniforme-binning"><span class="header-section-number">6.6.1</span> Función de cuantificación uniforme (Binning)</h3>
-<p>Dado un rasgo continuo acotado <span class="math inline">\(v \in [v_{\min}, v_{\max}]\)</span>, se aplica una función de cuantificación uniforme que lo asigna a uno de <span class="math inline">\(N_b\)</span> intervalos discretos <span class="math inline">\(\{0, 1, \dots, N_b - 1\}\)</span>:</p>
+<section id="cuantificación-y-discretización-del-espacio-de-observaciones" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="cuantificación-y-discretización-del-espacio-de-observaciones"><span class="header-section-number">6.4.2</span> Cuantificación y Discretización del Espacio de Observaciones</h3>
+<p>Para alimentar el <strong>Modelo Oculto de Markov Categórico</strong>, el vector de descriptores <span class="math inline">\(\bigl(\mu_y(t), \Delta P(t), z(t)\bigr)\)</span> extraído en cada paso <span class="math inline">\(t\)</span> debe mapearse a un alfabeto finito de símbolos observables <span class="math inline">\(O\)</span>.</p>
+<section id="función-de-cuantificación-uniforme-binning" class="level4" data-number="6.4.2.1">
+<h4 data-number="6.4.2.1" class="anchored" data-anchor-id="función-de-cuantificación-uniforme-binning"><span class="header-section-number">6.4.2.1</span> Función de cuantificación uniforme (<em>binning</em>)</h4>
+<p>Dado un rasgo continuo acotado <span class="math inline">\(v \in [v_{\min}, v_{\max}]\)</span>, se aplica la función de cuantificación uniforme <span class="math inline">\(q_{N_b}: [v_{\min}, v_{\max}] \to \{0, 1, \dots, N_b - 1\}\)</span> con <span class="math inline">\(N_b\)</span> niveles discretos:</p>
 <p><span id="eq-binning"><span class="math display">\[
-q(v) = \min\left( \left\lfloor \frac{v - v_{\min}}{v_{\max} - v_{\min}} \times N_b \right\rfloor,\; N_b - 1 \right).
+q_{N_b}(v) = \min\!\left( \left\lfloor \frac{v - v_{\min}}{v_{\max} - v_{\min}} \cdot N_b \right\rfloor,\; N_b - 1 \right).
 \tag{6.6}\]</span></span></p>
 </section>
-<section id="codificación-binaria-y-construcción-del-alfabeto-de-256-símbolos-observables" class="level3" data-number="6.6.2">
-<h3 data-number="6.6.2" class="anchored" data-anchor-id="codificación-binaria-y-construcción-del-alfabeto-de-256-símbolos-observables"><span class="header-section-number">6.6.2</span> Codificación binaria y construcción del alfabeto de 256 símbolos observables</h3>
-<p>Para cada ventana <span class="math inline">\(S_t\)</span>, los rasgos estructurales se cuantifican asignando una resolución de bits específica a cada descriptor:</p>
+<section id="codificación-en-8-bits-y-construcción-del-alfabeto-de-256-símbolos" class="level4" data-number="6.4.2.2">
+<h4 data-number="6.4.2.2" class="anchored" data-anchor-id="codificación-en-8-bits-y-construcción-del-alfabeto-de-256-símbolos"><span class="header-section-number">6.4.2.2</span> Codificación en 8 bits y construcción del alfabeto de 256 símbolos</h4>
+<p>Aplicando la <a href="#eq-binning" class="quarto-xref">Ecuación&nbsp;<span>6.6</span></a> sobre <span class="math inline">\([0, 1]\)</span> a los dos rasgos continuos y una cota entera de saturación al conteo de transiciones, se asigna una resolución binaria fija a cada componente:</p>
 <ul>
-<li><strong>Centroide vertical <span class="math inline">\(\mu_y(t)\)</span>:</strong> cuantificado uniformemente en <span class="math inline">\(N_b = 8\)</span> niveles (<span class="math inline">\(3\)</span> bits) mediante la ecuación de <em>binning</em> sobre <span class="math inline">\([0, 1]\)</span>.</li>
-<li><strong>Espesor de la envoltura <span class="math inline">\(\Delta P(t)\)</span>:</strong> cuantificado uniformemente en <span class="math inline">\(N_b = 8\)</span> niveles (<span class="math inline">\(3\)</span> bits) sobre <span class="math inline">\([0, 1]\)</span>.</li>
-<li><strong>Número de transiciones <span class="math inline">\(z(t)\)</span>:</strong> al tratarse de un conteo entero, se acota directamente a <span class="math inline">\(N_b = 4\)</span> niveles (<span class="math inline">\(2\)</span> bits) mediante:</li>
+<li><strong>Centroide vertical <span class="math inline">\(\mu_y(t)\)</span>:</strong> cuantificado en <span class="math inline">\(N_b = 8\)</span> niveles (<span class="math inline">\(3\)</span> bits) mediante <span class="math inline">\(q_{\mu}(t) := q_8\bigl(\mu_y(t)\bigr) \in \{0, \dots, 7\}\)</span>.</li>
+<li><strong>Espesor de la envolvente vertical <span class="math inline">\(\Delta P(t)\)</span>:</strong> cuantificado en <span class="math inline">\(N_b = 8\)</span> niveles (<span class="math inline">\(3\)</span> bits) mediante <span class="math inline">\(q_{\Delta P}(t) := q_8\bigl(\Delta P(t)\bigr) \in \{0, \dots, 7\}\)</span>.</li>
+<li><strong>Número de transiciones <span class="math inline">\(z(t)\)</span>:</strong> codificado en <span class="math inline">\(4\)</span> niveles (<span class="math inline">\(2\)</span> bits) mediante <span class="math inline">\(q_z(t) := \min\bigl(z(t), 3\bigr) \in \{0, 1, 2, 3\}\)</span>. <em>(Nótese que esta saturación agrupa los cortes con <span class="math inline">\(z(t) \ge 3\)</span> en el nivel superior, decisión de compromiso necesaria para mantener un alfabeto de tamaño compacto sin incrementar la dispersión en las matrices de emisión <span class="math inline">\(E\)</span>.)</em></li>
 </ul>
-<p><span class="math display">\[
-q(z(t)) = \min\bigl(z(t),\, 3\bigr) \in \{0, 1, 2, 3\}.
-\]</span></p>
-<p>Concatenando estas tres representaciones binarias (<span class="math inline">\(3 + 3 + 2 = 8\)</span> bits), se obtiene un entero único <span class="math inline">\(y_t \in \{0, 1, \dots, 255\}\)</span> mediante:</p>
+<p>Concatenando las tres representaciones binarias (<span class="math inline">\(3 + 3 + 2 = 8\)</span> bits), se obtiene un símbolo entero único <span class="math inline">\(y_t \in O = \{0, 1, \dots, 255\}\)</span> mediante:</p>
 <p><span id="eq-codificacion-8bits"><span class="math display">\[
-y_t = 32 \cdot q\bigl(\mu_y(t)\bigr) + 4 \cdot q\bigl(\Delta P(t)\bigr) + q\bigl(z(t)\bigr).
+y_t = 32 \cdot q_{\mu}(t) + 4 \cdot q_{\Delta P}(t) + q_z(t).
 \tag{6.7}\]</span></span></p>
-<p>De este modo, se construye un alfabeto discreto de exactamente <span class="math inline">\(M = 2^8 = 256\)</span> símbolos observables, donde cada símbolo codifica una configuración morfológica local de la ventana deslizante.</p>
+<p>La codificación de la <a href="#eq-codificacion-8bits" class="quarto-xref">Ecuación&nbsp;<span>6.7</span></a> genera un alfabeto discreto de exactamente <span class="math inline">\(M = 2^8 = 256\)</span> símbolos observables que sintetiza la morfología vertical de cada ventana deslizante.</p>
 </section>
-<section id="análisis-de-la-entropía-de-shannon-de-las-secuencias-generadas" class="level3" data-number="6.6.3">
-<h3 data-number="6.6.3" class="anchored" data-anchor-id="análisis-de-la-entropía-de-shannon-de-las-secuencias-generadas"><span class="header-section-number">6.6.3</span> Análisis de la entropía de Shannon de las secuencias generadas</h3>
-<p>Para verificar que la discretización no colapsa la variabilidad morfológica de los glifos en unos pocos símbolos triviales, se evalúa la <strong>entropía de Shannon</strong> <span class="math inline">\(H(Y)\)</span> sobre la distribución empírica de los 256 símbolos en el conjunto de entrenamiento <span class="citation" data-cites="shannon1948">(<a href="referencias.html#ref-shannon1948" role="doc-biblioref">Shannon 1948</a>)</span>:</p>
+<section id="evaluación-de-la-entropía-de-shannon-de-las-secuencias-generadas" class="level4" data-number="6.4.2.3">
+<h4 data-number="6.4.2.3" class="anchored" data-anchor-id="evaluación-de-la-entropía-de-shannon-de-las-secuencias-generadas"><span class="header-section-number">6.4.2.3</span> Evaluación de la entropía de Shannon de las secuencias generadas</h4>
+<p>Para verificar que la discretización no colapsa la variabilidad morfológica de los glifos en unos pocos símbolos triviales, se evalúa la <strong>entropía de Shannon</strong> <span class="math inline">\(H(Y_{\text{train}})\)</span> sobre la distribución empírica <span class="math inline">\(\{p(v_m)\}_{m=0}^{255}\)</span> de los símbolos observados en el conjunto de entrenamiento <span class="citation" data-cites="shannon1948">(<a href="referencias.html#ref-shannon1948" role="doc-biblioref">Shannon 1948</a>)</span>:</p>
 <p><span id="eq-entropia-shannon"><span class="math display">\[
-H(Y) = - \sum_{m=0}^{255} p(v_m) \log_2 p(v_m) \in [0, 8] \text{ bits}.
+H(Y_{\text{train}}) = - \sum_{m=0}^{255} p(v_m) \log_2 p(v_m) \in [0, 8] \text{ bits}.
 \tag{6.8}\]</span></span></p>
-<p>Un valor elevado de <span class="math inline">\(H(Y)\)</span> confirma que el esquema de cuantificación preserva una alta diversidad informativa a lo largo de las secuencias, condición indispensable para que las matrices de emisión <span class="math inline">\(E\)</span> del HMM discriminen eficazmente entre las 18 clases del alfabeto náhuatl.</p>
+<p>Un valor moderado o elevado de la <a href="#eq-entropia-shannon" class="quarto-xref">Ecuación&nbsp;<span>6.8</span></a> confirma que el alfabeto discretizado preserva diversidad informativa suficiente para entrenar las matrices de emisión <span class="math inline">\(E_c\)</span> del HMM; el valor empírico obtenido sobre el conjunto de entrenamiento (<span class="math inline">\(H(Y_{\text{train}}) = 4.3122\text{ bits}\)</span>) y su impacto sobre la discriminabilidad entre clases se analizan en el Capítulo 5.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-abadi2016" class="csl-entry" role="listitem">
+Abadi, Martı́n, Paul Barham, Jianmin Chen, Zhifeng Chen, Andy Davis, Jeffrey Dean, Matthieu Devin, et&nbsp;al. 2016. <span>«<span>TensorFlow</span>: A System for Large-Scale Machine Learning»</span>. En <em>12th USENIX Symposium on Operating Systems Design and Implementation (OSDI 16)</em>, 265-83. USENIX Association. <a href="https://doi.org/10.48550/arXiv.1605.08695">https://doi.org/10.48550/arXiv.1605.08695</a>.
+</div>
+<div id="ref-can2018" class="csl-entry" role="listitem">
+Can, Gülcan, Jean-Marc Odobez, y Daniel Gatica-Perez. 2018. <span>«Maya Codex Glyph Segmentation: A Crowdsourcing Approach»</span>. <em>IEEE Transactions on Multimedia</em> 20 (3): 711-25. <a href="https://doi.org/10.1109/TMM.2017.2751145">https://doi.org/10.1109/TMM.2017.2751145</a>.
+</div>
 <div id="ref-cohen2017" class="csl-entry" role="listitem">
 Cohen, Gregory, Saeed Afshar, Jonathan Tapson, y André van Schaik. 2017. <span>«<span>EMNIST</span>: Extending <span>MNIST</span> to handwritten letters»</span>. En <em>2017 International Joint Conference on Neural Networks (IJCNN)</em>, 2921-26. <a href="https://doi.org/10.1109/IJCNN.2017.7966217">https://doi.org/10.1109/IJCNN.2017.7966217</a>.
+</div>
+<div id="ref-lecun1998" class="csl-entry" role="listitem">
+LeCun, Yann, Léon Bottou, Yoshua Bengio, y Patrick Haffner. 1998. <span>«Gradient-based learning applied to document recognition»</span>. <em>Proceedings of the IEEE</em> 86 (11): 2278-2324. <a href="https://doi.org/10.1109/5.726791">https://doi.org/10.1109/5.726791</a>.
+</div>
+<div id="ref-pedregosa2011" class="csl-entry" role="listitem">
+Pedregosa, Fabian, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel, Bertrand Thirion, Olivier Grisel, Mathieu Blondel, et&nbsp;al. 2011. <span>«Scikit-learn: Machine Learning in <span>Python</span>»</span>. <em>Journal of Machine Learning Research</em> 12 (85): 2825-30. <a href="https://doi.org/10.5555/1953048.2078195">https://doi.org/10.5555/1953048.2078195</a>.
 </div>
 <div id="ref-plotz2009" class="csl-entry" role="listitem">
 Plötz, Thomas, y Gernot A. Fink. 2009. <span>«Markov models for offline handwriting recognition: a survey»</span>. <em>International Journal on Document Analysis and Recognition (IJDAR)</em> 12 (4): 269-98. <a href="https://doi.org/10.1007/s10032-009-0098-4">https://doi.org/10.1007/s10032-009-0098-4</a>.
@@ -674,7 +689,11 @@ Plötz, Thomas, y Gernot A. Fink. 2009. <span>«Markov models for offline handwr
 <div id="ref-shannon1948" class="csl-entry" role="listitem">
 Shannon, Claude E. 1948. <span>«A Mathematical Theory of Communication»</span>. <em>Bell System Technical Journal</em> 27 (3): 379-423. <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a>.
 </div>
+<div id="ref-shorten2019" class="csl-entry" role="listitem">
+Shorten, Connor, y Taghi M. Khoshgoftaar. 2019. <span>«A survey on Image Data Augmentation for <span>Deep Learning</span>»</span>. <em>Journal of Big Data</em> 6: 1-48. <a href="https://doi.org/10.1186/s40537-019-0197-0">https://doi.org/10.1186/s40537-019-0197-0</a>.
 </div>
+</div>
+</section>
 </section>
 </section>
 
@@ -1099,8 +1118,8 @@ Shannon, Claude E. 1948. <span>«A Mathematical Theory of Communication»</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./capitulo5.html" class="pagination-link" aria-label="Caso de estudio">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de estudio</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./capitulo5.html" class="pagination-link" aria-label="Caso de Estudio">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de Estudio</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -71,14 +71,13 @@ div.csl-indent {
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "start",
-  "type": "textbox",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -131,6 +130,14 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="5&nbsp; Fundamentos Matemáticos de las Redes Neuronales Convolucionales – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta property="og:description" content="">
+<meta property="og:image" content="Imagenes_tesis/Imagen flor 1 corregida.png">
+<meta property="og:site_name" content="Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta name="twitter:title" content="5&nbsp; Fundamentos Matemáticos de las Redes Neuronales Convolucionales – Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="Imagenes_tesis/Imagen flor 1 corregida.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar floating quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
@@ -323,27 +330,11 @@ window.Quarto = {
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos</a> 
         <div class="sidebar-tools-main tools-wide">
-    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/maribecrurod-art/TESIS-Q" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+    <a href="./Tesis_MBCR.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
     <div class="dropdown">
-      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <a href="" title="Compartir" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Compartir"><i class="bi bi-share"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Tesis_MBCR.pdf">
-              <i class="bi bi-file-pdf pe-1"></i>
-            Download PDF
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Tesis_MBCR.epub">
-              <i class="bi bi-journal pe-1"></i>
-            Download ePub
-            </a>
-          </li>
-      </ul>
-    </div>
-    <div class="dropdown">
-      <a href="" title="Share" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
-      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
           <li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
               <i class="bi bi-twitter pe-1"></i>
@@ -413,13 +404,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de Datos y Preprocesamiento</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./capitulo5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de estudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Caso de Estudio</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -1565,7 +1556,7 @@ J_{\text{reg}}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}\big(f_\theta(x_i
 <p><span id="eq-bn-stats"><span class="math display">\[
 \mu_{\mathcal{B}, f} = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} Z^{(n)}(i, j, f),
 \qquad
-\sigma_{\mathcal{B}, f}^2 = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} \Bigl(Z^{(n)}(i, j, f) - \mu_{\mathcal{B}, f}\Bigr)^2.
+\sigma_{\mathcal{B}, f}^2 = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} \left(Z^{(n)}(i, j, f) - \mu_{\mathcal{B}, f}\right)^2.
 \tag{5.74}\]</span></span></p>
 <p>La preactivación normalizada y su transformación afín aprendible quedan definidas por:</p>
 <p><span id="eq-bn-transform"><span class="math display">\[
@@ -2119,8 +2110,8 @@ Wager, Stefan, Sida Wang, y Percy Liang. 2013. <span>«Dropout Training as Adapt
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./capitulo4.html" class="pagination-link" aria-label="Base de datos">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de datos</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./capitulo4.html" class="pagination-link" aria-label="Base de Datos y Preprocesamiento">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Base de Datos y Preprocesamiento</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
