@@ -632,9 +632,12 @@ Figura&nbsp;4.1: La probabilidad de transición <span class="math inline">\(p_{i
 \]</span></p>
 <p>Como <span class="math inline">\(S\)</span> es finito y <span class="math inline">\(\{P(t)\}_{t \ge 0}\)</span> es estándar, <span class="math inline">\(\lim_{h \to 0^+} p_{ii}(h) = 1\)</span> para cada <span class="math inline">\(i \in S\)</span>, lo cual implica <span class="math inline">\(\lim_{h \to 0^+} \|P(h) - I\|_\infty = 0\)</span>. Ahora bien, para cualesquiera <span class="math inline">\(s, t \ge 0\)</span> con <span class="math inline">\(s \le t\)</span>, sea <span class="math inline">\(h = t - s \ge 0\)</span>. Por la <a href="#eq-chapman" class="quarto-xref">Ecuación&nbsp;<span>4.3</span></a> y la submultiplicatividad de la norma:</p>
 <p><span class="math display">\[
-\|P(t) - P(s)\|_\infty = \|P(s + h) - P(s)\|_\infty =
-\\
-\bigl\|P(s)\bigl(P(h) - I\bigr)\bigr\|_\infty \le \|P(s)\|_\infty \|P(h) - I\|_\infty = \|P(h) - I\|_\infty.
+\begin{aligned}
+\|P(t) - P(s)\|_\infty &amp; = \|P(s + h) - P(s)\|_\infty\\
+&amp; = \bigl\|P(s)\bigl(P(h) - I\bigr)\bigr\|_\infty \\
+&amp; \le \|P(s)\|_\infty \|P(h) - I\|_\infty \\
+&amp; = \|P(h) - I\|_\infty.
+\end{aligned}
 \]</span></p>
 <p>Dado que la cota superior depende únicamente de <span class="math inline">\(h = |t - s|\)</span> y converge a <span class="math inline">\(0\)</span> cuando <span class="math inline">\(h \to 0^+\)</span>, la aplicación <span class="math inline">\(t \mapsto P(t)\)</span> es uniformemente continua sobre <span class="math inline">\([0, \infty)\)</span>.</p>
 </div>
@@ -718,7 +721,12 @@ e^{Qt} := \sum_{n=0}^{\infty} \frac{(Qt)^n}{n!} = I + Qt + \frac{Q^2 t^2}{2!} + 
 F'(t) = M'(t)e^{-Qt} + M(t)\bigl(-Q e^{-Qt}\bigr) = \bigl(M(t)Q - M(t)Q\bigr)e^{-Qt} = 0 \qquad \forall\, t \ge 0.
 \]</span> Por tanto, <span class="math inline">\(F(t)\)</span> es constante e igual a <span class="math inline">\(F(0) = M(0)e^{0} = I\)</span>. Multiplicando a la derecha por <span class="math inline">\(e^{Qt}\)</span> (y utilizando el inciso 3 con <span class="math inline">\(s = -t\)</span>, de modo que <span class="math inline">\(e^{-Qt}e^{Qt} = e^{0} = I\)</span>), se concluye <span class="math inline">\(M(t) = e^{Qt}\)</span>.</p></li>
 <li><p><strong>Propiedad de semigrupo:</strong> Como las matrices <span class="math inline">\(Qt\)</span> y <span class="math inline">\(Qs\)</span> conmutan y las series que definen <span class="math inline">\(e^{Qt}\)</span> y <span class="math inline">\(e^{Qs}\)</span> convergen absolutamente, el producto de Cauchy de ambas series converge absolutamente y produce: <span class="math display">\[
-e^{Qt} e^{Qs} = \sum_{n=0}^{\infty} \sum_{r=0}^{n} \frac{(Qt)^r}{r!} \frac{(Qs)^{n-r}}{(n-r)!} = \sum_{n=0}^{\infty} \frac{Q^n}{n!} \sum_{r=0}^{n} \binom{n}{r} t^r s^{n-r} = \sum_{n=0}^{\infty} \frac{\bigl(Q(t+s)\bigr)^n}{n!} = e^{Q(t+s)}.
+\begin{aligned}
+e^{Qt} e^{Qs} \\
+&amp; = \sum_{n=0}^{\infty} \sum_{r=0}^{n} \frac{(Qt)^r}{r!} \frac{(Qs)^{n-r}}{(n-r)!} \\
+&amp; = \sum_{n=0}^{\infty} \frac{Q^n}{n!} \sum_{r=0}^{n} \binom{n}{r} t^r s^{n-r} \\
+&amp; = \sum_{n=0}^{\infty} \frac{\bigl(Q(t+s)\bigr)^n}{n!} = e^{Q(t+s)}.
+\end{aligned}
 \]</span></p></li>
 <li><p><strong>Conservación de la estocasticidad para <span class="math inline">\(t \ge 0\)</span>:</strong></p>
 <ul>
@@ -978,6 +986,7 @@ Figura&nbsp;4.2: Modelo Oculto de Markov para un píxel con dos estados ocultos 
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Demostración</em>. </span>El caso <span class="math inline">\(k = 1\)</span> es inmediato a partir de la <a href="#prp-factorizacion-conjunta" class="quarto-xref">Proposición&nbsp;<span>4.3</span></a>. Para <span class="math inline">\(2 \le k \le T\)</span>, descomponiendo el máximo sobre <span class="math inline">\(x_{1:k-1} \in S^{k-1}\)</span> en un máximo externo sobre <span class="math inline">\(x_{k-1} = i \in S\)</span> y un máximo interno sobre <span class="math inline">\(x_{1:k-2} \in S^{k-2}\)</span>, y utilizando la no negatividad de <span class="math inline">\(p_{ij}(\Delta t_k)\)</span> y <span class="math inline">\(e_{j, y_k}\)</span> junto con la <a href="#eq-factorizacion-conjunta" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a>:</p>
+<div style="font-size: 75%;">
 <p><span class="math display">\[
 \begin{aligned}
 \delta_k(j)
@@ -986,6 +995,7 @@ Figura&nbsp;4.2: Modelo Oculto de Markov para un píxel con dos estados ocultos 
 &amp;= \left( \max_{i \in S} \left[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\right] \right) e_{j, y_k}.
 \end{aligned}
 \]</span></p>
+</div>
 <p>En particular, para <span class="math inline">\(k = T\)</span> se cumple <span class="math inline">\(\max_{x_{1:T} \in S^T} \mathbb{P}(X_{1:T} = x_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda) = \max_{i \in S} \delta_T(i) = \delta_T(\hat{x}_T)\)</span>. Desplegando recursivamente la igualdad <span class="math inline">\(\delta_{k+1}(\hat{x}_{k+1}) = \delta_k(\hat{x}_k)\, p_{\hat{x}_k, \hat{x}_{k+1}}(\Delta t_{k+1})\, e_{\hat{x}_{k+1}, y_{k+1}}\)</span> desde <span class="math inline">\(k = T - 1\)</span> hasta <span class="math inline">\(k = 1\)</span> se verifica que <span class="math inline">\(\mathbb{P}(X_{1:T} = \hat{x}_{1:T}, Y_{1:T} = y_{1:T} \mid \lambda) = \delta_T(\hat{x}_T)\)</span>, lo que prueba la optimalidad global de <span class="math inline">\(\hat{X}\)</span>.</p>
 </div>
 <p>En la práctica computacional, para prevenir el subdesbordamiento numérico en secuencias extensas, se aprovecha la estricta monotonía creciente de la función logaritmo definiendo <span class="math inline">\(\tilde{\delta}_k(j) := \log \delta_k(j)\)</span>, con lo cual la <a href="#eq-viterbi-recursion" class="quarto-xref">Ecuación&nbsp;<span>4.16</span></a> se reformula aditivamente como:</p>
