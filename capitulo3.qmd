@@ -1296,7 +1296,7 @@ Considérese un mini-lote de $B$ tensores de preactivación $\mathcal{B} = \{Z^{
 $$
 \mu_{\mathcal{B}, f} = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} Z^{(n)}(i, j, f),
 \qquad
-\sigma_{\mathcal{B}, f}^2 = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} \Bigl(Z^{(n)}(i, j, f) - \mu_{\mathcal{B}, f}\Bigr)^2.
+\sigma_{\mathcal{B}, f}^2 = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} \left(Z^{(n)}(i, j, f) - \mu_{\mathcal{B}, f}\right)^2.
 $$ {#eq-bn-stats}
 
 La preactivación normalizada y su transformación afín aprendible quedan definidas por:

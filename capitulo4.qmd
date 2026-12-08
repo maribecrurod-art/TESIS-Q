@@ -1,35 +1,28 @@
 ---
-title: "Base de datos"
-format: html
-lang: es
-bibliography: Referencias.bib
+title: "Base de Datos y Preprocesamiento"
 execute:
   freeze: false
-language:
-  crossref-nte-title: "Definición"
-  crossref-nte-prefix: "Definición"
-  crossref-imp-title: "Propiedad"
-  crossref-imp-prefix: "Propiedad"
 ---
-
-bibliography: Referencias.bib execute: freeze: false language: crossref-nte-title: "Definición" crossref-nte-prefix: "Definición" crossref-imp-title: "Propiedad" crossref-imp-prefix: "Propiedad" ---
 
 ## Generación y Caracterización del Conjunto de Datos
 
-### Inexistencia de datasets públicos y justificación
+### Inexistencia de conjuntos de datos públicos y justificación
 
-El reconocimiento óptico de caracteres para sistemas de escritura indígenas, particularmente para el alfabeto náhuatl (@fig-alfabeto-nahuatl), presenta una limitación inicial crítica: la inexistencia de un conjunto de datos público, estandarizado y etiquetado que permita entrenar modelos estadísticos y de aprendizaje profundo. A diferencia de alfabetos latinos o asiáticos, que cuentan con repositorios ampliamente documentados —como MNIST o EMNIST [@cohen2017]—, el dominio de los glifos náhuatl carece de recursos computacionales de código abierto.
+El reconocimiento óptico de caracteres aplicado a sistemas de escritura indígenas, y en particular a los 18 grafemas del *Abecedario Provisional Náhuatl* presentados en la @fig-abcnauatl, enfrenta una limitación inicial crítica: la inexistencia de un conjunto de datos público, estandarizado y etiquetado que permita entrenar y evaluar modelos probabilísticos y de aprendizaje profundo [@can2018]. A diferencia de los alfabetos latinos o de los dígitos arábigos, que cuentan con repositorios ampliamente documentados —como MNIST [@lecun1998] o EMNIST [@cohen2017]—, el repertorio glífico náhuatl carece de colecciones digitales de código abierto.
 
-![Glifos del alfabeto náhuatl. Este alfabeto consta de 18 caracteres, para los cuales se emplean etiquetas del alfabeto latino para su manipulación computacional. Adaptado de Kanakue (s.f.).](images/Alfabeto%20nahuatl.png){#fig-alfabeto-nahuatl fig-align="center" width="520"}
+Ante esta carencia, fue necesario construir un conjunto de datos propio. La decisión de generar un conjunto sintético controlado (*data augmentation* sistemático) [@shorten2019] se fundamenta en dos razones principales:
 
-Ante esta carencia, fue necesario construir un conjunto de datos propio. La decisión de generar un dataset sintético controlado se fundamenta en dos razones principales:
-
-1.  **Volumen de datos:** proporcionar un número suficiente de ejemplos por clase para evitar el sobreajuste en arquitecturas de alta capacidad como las redes neuronales convolucionales.
-2.  **Variabilidad controlada:** introducir deformaciones geométricas y perturbaciones estocásticas que permitan evaluar la capacidad de generalización ante las irregularidades presentes en documentos históricos reales (desalineación, degradación de tinta y variabilidad del trazo).
+1.  **Volumen y balance muestral:** proporcionar un número suficiente y equilibrado de instancias por clase para mitigar el sobreajuste en arquitecturas de alta capacidad paramétrica como las redes neuronales convolucionales.
+2.  **Variabilidad morfológica controlada:** introducir transformaciones geométricas y perturbaciones estocásticas que emulen las irregularidades presentes en documentos manuscritos e históricos (desalineación, variaciones de escala, difusión de tinta y ruido de digitalización).
 
 ### Diseño de las plantillas base y morfología del glifo náhuatl
 
-Inicialmente, se diseñaron de forma manual y vectorial 25 plantillas base por cada uno de los 18 caracteres. Este diseño se fundamentó en el análisis morfológico de los glifos, los cuales combinan trazos curvos, segmentos rectos, puntos diacríticos aislados y bucles cerrados. La representación base se normalizó a una cuadrícula monocromática de $28 \times 28$ píxeles, preservando la proporción y densidad de tinta característica, estableciendo así un punto de partida topológicamente válido para la posterior aumentación de datos.
+Para capturar tanto la forma canónica de cada carácter como la dispersión caligráfica propia del trazo manual, el conjunto de datos se construyó a partir de dos fuentes complementarias de plantillas base por cada una de las 18 clases:
+
+-   **Plantillas ideales canónicas ($1$ por clase, $18$ en total):** versiones vectoriales limpias y de alta regularidad geométrica correspondientes a cada grafema del repertorio de la @fig-abcnauatl.
+-   **Plantillas manuales ($25$ por clase, $450$ en total):** trazos diseñados manualmente incorporando variaciones naturales en curvatura, proporción, bucles cerrados y ubicación de puntos diacríticos.
+
+Todas las plantillas base se discretizaron y normalizaron sobre una cuadrícula monocromática de $28 \times 28$ píxeles preservando la relación de aspecto y la densidad de tinta característica, tal como se ilustra en la @fig-plantillas para el grafema asociado al fonema $/e/$ (*etl*).
 
 ```{python}
 #| label: fig-plantillas
@@ -55,146 +48,173 @@ plt.subplots_adjust(wspace=0.15, left=0.02, right=0.98, top=0.98, bottom=0.02)
 plt.show()
 ```
 
-## Transformaciones Geométricas y Estocásticas (Data Augmentation)
+## Transformaciones Geométricas y Estocásticas (*Data Augmentation*)
 
-Para emular las condiciones de documentos históricos y variaciones caligráficas, se aplicaron transformaciones estocásticas a las plantillas base. A cada una de las 25 muestras iniciales se le generaron 90 variantes, conformando un conjunto diverso y balanceado.
+Para emular las condiciones de documentos históricos y la variabilidad caligráfica sin alterar la identidad semántica de los grafemas, se aplicó un esquema controlado de aumentación sintética sobre ambas fuentes de plantillas [@shorten2019]. En el caso de las $25$ plantillas manuales por clase, se generaron $90$ variantes estocásticas por plantilla, como se esquematiza en la @fig-dataset-augmentation.
 
-![Proceso de aumentación de datos aplicado a cada una de las 25 plantillas por clase para generar 90 variantes mediante rotación, traslación, distorsión elástica, cambio de escala y ruido aditivo.](Imagenes_tesis\Imagen_corregida_data_augmentation.jpg){#fig-dataset-augmentation fig-align="center" width="520"}
+![Proceso de aumentación de datos aplicado a cada una de las 25 plantillas manuales por clase para generar 90 variantes mediante rotación, traslación, distorsión elástica, cambio de escala y ruido aditivo.](Imagenes_tesis/Imagen_corregida_data_augmentation.jpg){#fig-dataset-augmentation fig-align="center" width="520"}
 
-### Aplicación de grupos de Lie en transformaciones afines
+### Transformaciones afines en $\mathrm{Aff}(2)$ y distorsiones locales
 
-Las transformaciones geométricas aplicadas (rotación, traslación y escalamiento) se formalizan como acciones del grupo afín $\mathrm{Aff}(2)$ sobre el dominio bidimensional de la imagen. Una transformación afín se expresa como:
+Las transformaciones geométricas rígidas y de escala aplicadas sobre el dominio bidimensional de la imagen (rotación, escalamiento y traslación) corresponden a acciones del grupo afín bidimensional $\mathrm{Aff}(2)$:
 
-$$\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} s_x \cos\theta & -s_y \sin\theta \\ s_x \sin\theta & s_y \cos\theta \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} t_x \\ t_y \end{pmatrix},$$ {#eq-transformacion-afin}
+$$
+\begin{pmatrix}
+x' \\
+y'
+\end{pmatrix}
+=
+\begin{pmatrix}
+s_x \cos\theta & -s_y \sin\theta \\
+s_x \sin\theta & s_y \cos\theta
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
++
+\begin{pmatrix}
+t_x \\
+t_y
+\end{pmatrix},
+$$ {#eq-transformacion-afin}
 
-donde $\theta$ representa el ángulo de rotación, $(t_x, t_y)$ el vector de traslación y $(s_x, s_y)$ los factores de escalamiento. En la implementación práctica se emplearon parámetros aleatorios acotados —por ejemplo, $\theta \sim \mathcal{U}(-\pi/12, \pi/12)$— para preservar la identidad topológica y semántica de cada glifo.
+donde $\theta$ representa el ángulo de rotación, $(t_x, t_y)$ el vector de traslación y $(s_x, s_y)$ los factores de escalamiento. En la generación práctica se muestrearon parámetros aleatorios acotados en la @eq-transformacion-afin (por ejemplo, $\theta \sim \mathcal{U}(-\pi/12, \pi/12)$) evitando reflexiones especulares para preservar la orientación y validez semántica de cada glifo. De forma complementaria, se incorporaron pequeñas distorsiones elásticas no lineales (campos de desplazamiento suaves) para reproducir curvaturas locales irregulares propias de la escritura manual.
 
-### Modelado de ruido y degradación
+### Modelado de ruido y degradación documental
 
-Para simular la naturaleza física del papel histórico y la tinta, se inyectaron perturbaciones estocásticas adicionales:
+Con el propósito de reproducir las condiciones físicas del papel histórico y del proceso de digitalización, se inyectaron perturbaciones estocásticas adicionales sobre las imágenes transformadas:
 
 -   **Ruido aditivo:** modelado mediante ruido blanco gaussiano $\varepsilon \sim \mathcal{N}(0, \sigma^2)$ para emular imperfecciones del sensor óptico de escaneo.
--   **Degradación de bordes:** aplicación de un filtro de suavizado gaussiano leve para simular la difusión o "sangrado" de la tinta sobre soporte poroso.
+-   **Degradación y engrosamiento de bordes:** aplicación aleatoria de suavizado gaussiano leve y operaciones morfológicas (como dilatación) para simular variaciones en la presión del instrumento de escritura y la difusión («sangrado») de tinta sobre soporte poroso.
 
-### Análisis estadístico del dataset resultante
+### Composición y balance estadístico del conjunto de datos resultante
 
-El conjunto de datos final (`dataset_hibrido_final`) se conformó integrando dos fuentes sintéticas complementarias para cada una de las 18 clases:
+El conjunto de datos consolidado (`dataset_hibrido_final`) integra las dos subcolecciones sintéticas para cada una de las $18$ clases:
 
-- **Perturbaciones morfológicas sobre plantillas ideales (250 imágenes por clase):** generadas a partir de 18 imágenes base limpias de los glifos mediante combinaciones aleatorias de degradación, dilatación y ruido gaussiano.
-- **Aumentación sobre dibujos manuales (2,250 imágenes por clase):** obtenidas al generar 90 variantes afines y estocásticas a partir de las 25 plantillas trazadas a mano ($25 \times 90 = 2{,}250$).
+-   **Perturbaciones morfológicas sobre plantillas ideales ($250$ imágenes por clase):** generadas a partir de la plantilla canónica limpia de cada glifo mediante combinaciones aleatorias de suavizado, dilatación y ruido gaussiano.
+-   **Aumentación sobre plantillas manuales ($2{,}250$ imágenes por clase):** obtenidas al generar $90$ variantes geométricas y estocásticas a partir de cada una de las $25$ plantillas trazadas a mano ($25 \times 90 = 2{,}250$).
 
-La integración de ambos subconjuntos produce un total de $18 \times 2{,}500 = 45{,}000$ imágenes monocromáticas normalizadas a $28 \times 28$ píxeles ($36{,}000$ para entrenamiento y $9{,}000$ para validación bajo la partición $80\% - 20\%$). Este balance exacto entre clases evita sesgos hacia categorías mayoritarias y obliga tanto al HMM como a la CNN a aprender las invariantes morfológicas de cada glifo. Los *scripts* completos de generación y preprocesamiento se encuentran disponibles en el repositorio de GitHub del proyecto.
+La integración de ambos subconjuntos produce exactamente $18 \times 2{,}500 = 45{,}000$ imágenes monocromáticas normalizadas a $28 \times 28$ píxeles ($36{,}000$ para entrenamiento y $9{,}000$ para validación bajo la partición estratificada $80\%/20\%$, con $500$ instancias de validación por clase). Este balance exacto evita sesgos hacia categorías mayoritarias. Los *scripts* completos de generación y preprocesamiento se encuentran disponibles en el repositorio del proyecto (<https://github.com/maribecrurod-art/TESIS-Q>).
 
+## Carga y Organización de los Datos (Flujo CNN)
 
-## Carga y Organización de los Datos (Pipeline CNN)
+Para asegurar la consistencia experimental entre paradigmas, tanto la CNN como el HMM operan sobre la misma lista ordenada determinísticamente de archivos, con resolución unificada de $28 \times 28$ píxeles en escala de grises (redimensionados mediante interpolación por área), normalización de intensidades en $[0, 1]$ e inversión automática de polaridad cuando la intensidad media excede $0.5$ (garantizando fondo próximo a $0$ y trazo activo próximo a $1$).
 
-Para garantizar una comparación experimental estrictamente equitativa, tanto la CNN como el HMM operan exactamente sobre las mismas rutas de archivos, a una resolución unificada de $28 \times 28$ píxeles en escala de grises y con inversión de polaridad (fondo negro, tinta blanca normalizada en $[0, 1]$).
+La partición entrenamiento-validación ($80\%/20\%$, equivalente a $36{,}000$ y $9{,}000$ imágenes) se efectúa de forma estratificada y reproducible mediante `train_test_split` de `scikit-learn` [@pedregosa2011] con semilla `random_state = 123`. A partir de esas listas compartidas, el flujo de datos de la CNN construye objetos `tf.data.Dataset` en TensorFlow [@abadi2016], aplicando almacenamiento en caché (`cache`), mezclado completo en entrenamiento (`shuffle`), agrupamiento por lotes (`batch`) y precarga (`prefetch`), además de una etapa ligera de aumentación en línea (rotación $\pm 5\%$, escalamiento $\pm 10\%$ y traslación $\pm 5\%$) exclusivamente sobre el conjunto de entrenamiento. La implementación completa del flujo convolucional se detalla en la @sec-implementacion-cnn.
 
-La partición entrenamiento-validación ($80\% - 20\%$, equivalente a $36{,}000$ y $9{,}000$ imágenes) se realiza de forma estratificada y reproducible sobre la lista ordenada de rutas mediante `train_test_split` (`random_state=123`). Posteriormente, el flujo de la CNN construye los conjuntos mediante `tf.data.Dataset.from_tensor_slices`, aplicando almacenamiento en caché (`cache`) y precarga (`prefetch`) para acelerar el entrenamiento en GPU, además de aumentación *en línea* (rotación, escala y traslación ligeras) exclusivamente sobre el conjunto de entrenamiento. La implementación completa se detalla en la Sección 7.2.
+Dado que los glifos del alfabeto náhuatl se discriminan por su estructura geométrica y no por información cromática, el uso de un único canal ($C = 1$) reduce la dimensionalidad del tensor de entrada ($X \in [0, 1]^{28 \times 28 \times 1}$) sin pérdida de información relevante.
 
-Dado que los glifos del alfabeto náhuatl se distinguen por su geometría estructural y no por información cromática, el uso de un único canal ($C = 1$) reduce la dimensionalidad de entrada sin pérdida de información discriminativa.
+## Mapeo Dimensional: De $\mathbb{R}^{28 \times 28}$ a $O^T$ (Flujo HMM)
 
-## Mapeo Dimensional: De $\mathbb{R}^{28 \times 28}$ a $O^T$ (Pipeline HMM)
-
-Para abordar el reconocimiento mediante un Modelo Oculto de Markov Categórico con topología de Bakis, cada imagen bidimensional $X \in \mathbb{R}^{H \times W}$ ($H = W = 28$) debe proyectarse en una secuencia unidimensional ordenada de observaciones discretas $Y = (y_1, y_2, \dots, y_T) \in O^T$ [@plotz2009]. Dado que esta proyección conlleva una reducción dimensional que sacrifica vecindades bidimensionales simultáneas, la transición se realiza mediante extracción de rasgos estructurales sobre ventanas deslizantes verticales.
+Para abordar el reconocimiento mediante el **Modelo Oculto de Markov Categórico** con topología de Bakis formalizado en el Capítulo 2, cada imagen bidimensional normalizada $X \in [0, 1]^{H \times W}$ ($H = W = 28$) debe proyectarse en una secuencia unidimensional ordenada de observaciones discretas $Y = (y_1, y_2, \dots, y_T) \in O^T$ [@plotz2009]. Puesto que esta reducción dimensional sacrifica vecindades bidimensionales simultáneas, la proyección se realiza extrayendo descriptores estructurales sobre ventanas deslizantes verticales (cuya implementación completa se presenta en la @sec-implementacion-hmm).
 
 ::: {#def-ventana-deslizante}
 ### Operador de ventana deslizante vertical
 
-Sea $X \in [0, 1]^{H \times W}$ una imagen normalizada con trazo activo (donde los píxeles de tinta tienen valores positivos tras invertir el fondo). El **operador de ventana deslizante vertical** recorre la imagen de izquierda a derecha extrayendo $T$ submatrices (rebanadas verticales) de altura $H$ y ancho $w$ con paso (*stride*) $s$:
+Sea $X \in [0, 1]^{H \times W}$ una imagen normalizada con polaridad de trazo activo (píxeles de tinta con intensidad positiva sobre fondo nulo), indexada con base cero en $\{0, \dots, H-1\} \times \{0, \dots, W-1\}$. El **operador de ventana deslizante vertical** recorre la imagen de izquierda a derecha extrayendo $T$ submatrices (rebanadas verticales) de altura $H$ y ancho $w \le W$ con desplazamiento (*stride*) $s \in \mathbb{N}$:
 
 $$
 T = \left\lfloor \frac{W - w}{s} \right\rfloor + 1.
 $$ {#eq-longitud-secuencia}
 
-Cada ventana $S_t \in [0, 1]^{H \times w}$, para $t \in \{1, \dots, T\}$, captura la distribución vertical del trazo en la $t$-ésima posición horizontal. Por ejemplo, para $W = 28$, $w = 4$ y $s = 2$, se obtiene una secuencia de longitud $T = 13$ pasos espaciales.
+Cada ventana $S_t \in [0, 1]^{H \times w}$, para $t \in \{1, \dots, T\}$, captura la distribución vertical de tinta en la $t$-ésima posición horizontal.
 :::
 
-## Extracción Matemática de Rasgos Estructurales (Feature Engineering)
+En el protocolo experimental ($W = 28$, $w = 4$ y $s = 2$), la @eq-longitud-secuencia produce secuencias de longitud exactamente $T = 13$ pasos espaciales con un $50\%$ de solapamiento entre ventanas consecutivas.
 
-Con el fin de preservar la geometría vertical del glifo dentro de cada ventana $S_t$, se extraen tres descriptores morfológicos complementarios:
+### Extracción Matemática de Rasgos Estructurales
 
-### Cálculo del Centro de Gravedad Vertical
+Para cada ventana $S_t$, se define su masa total de tinta $M_t = \sum_{i=0}^{H-1} \sum_{j=0}^{w-1} S_t(i, j)$, su perfil de proyección horizontal promediado por fila:
 
-El primer momento de la distribución de masa de tinta proporciona el centroide vertical $\mu_y(t)$ dentro de la ventana $S_t$. Denotando por $M_t = \sum_{i=0}^{H-1} \sum_{j=0}^{w-1} S_t(i,j)$ la masa total de tinta en la ventana, el centroide vertical normalizado se define como:
+$$
+h_t(i) = \frac{1}{w} \sum_{j=0}^{w-1} S_t(i, j), \qquad i \in \{0, \dots, H-1\},
+$$
+
+y el conjunto de filas activas que superan un umbral de tinta $\tau > 0$ ($\tau = 0.25$ en la implementación):
+
+$$
+\mathcal{A}_t := \bigl\{ i \in \{0, \dots, H-1\} : h_t(i) > \tau \bigr\}.
+$$
+
+Fijado un umbral numérico de masa $\epsilon > 0$ ($\epsilon = 10^{-4}$), una ventana se considera activa si $M_t > \epsilon$ y $\mathcal{A}_t \neq \emptyset$, y vacía (fondo sin trazo) en caso contrario. Con base en esta partición, se extraen tres descriptores morfológicos complementarios:
+
+#### Centro de gravedad vertical
+
+El primer momento normalizado de la distribución vertical de masa de tinta proporciona el centroide vertical $\mu_y(t) \in [0, 1]$ dentro de la ventana $S_t$:
 
 $$
 \mu_y(t) =
 \begin{cases}
-\dfrac{1}{H - 1} \dfrac{\sum_{i=0}^{H-1} \sum_{j=0}^{w-1} i \cdot S_t(i,j)}{M_t}, & \text{si } M_t > \epsilon, \\[10pt]
-0.5, & \text{si } M_t \le \epsilon,
+\dfrac{1}{H - 1} \dfrac{\sum_{i=0}^{H-1} \sum_{j=0}^{w-1} i \cdot S_t(i, j)}{M_t}, & \text{si } M_t > \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0.5, & \text{en otro caso.}
 \end{cases}
 $$ {#eq-centroide-vertical}
 
-donde $\epsilon > 0$ es un umbral numérico para ventanas vacías (fondo sin trazo). Este descriptor captura la altura relativa del trazo a lo largo del eje horizontal.
+El descriptor de la @eq-centroide-vertical captura la altura relativa promedio del trazo conforme la ventana avanza horizontalmente sobre el glifo.
 
-### Transiciones de estado y cruces por cero
+#### Envolvente vertical (perfiles superior e inferior)
 
-Se proyecta horizontalmente la ventana $S_t$ sumando sus intensidades por fila para obtener el perfil vertical 
-$$
-h_t(i) = \frac{1}{w} \sum_{j=0}^{w-1} S_t(i, j), \qquad i = 0, \dots, H-1,
-$$
-
-y se binariza mediante un umbral $\tau$. El número de transiciones fondo-tinta $z(t)$ se calcula contando los cambios de estado entre filas adyacentes:
+Para caracterizar la extensión vertical local del trazo en cada paso $t$, cuando la ventana es activa ($\mathcal{A}_t \neq \emptyset$) se definen el **perfil superior** $P_{\text{sup}}(t) := \min \mathcal{A}_t$ y el **perfil inferior** $P_{\text{inf}}(t) := \max \mathcal{A}_t$. Dado que el índice de fila crece de arriba hacia abajo ($0 \le P_{\text{sup}}(t) \le P_{\text{inf}}(t) \le H - 1$), el **espesor normalizado de la envolvente vertical** $\Delta P(t) \in [0, 1]$ se define como:
 
 $$
-z(t) = \sum_{i=0}^{H-2} \left| \mathbb{I}(h_t(i+1) > \tau) - \mathbb{I}(h_t(i) > \tau) \right|.
-$$ {#eq-transiciones-tinta}
-
-Este rasgo permite distinguir trazos simples de estructuras con bucles cerrados o trazos horizontales superpuestos (como en los glifos *A*, *Ch*, *S* o *Ts*).
-
-### Perfiles superior e inferior (envoltura convexa)
-
-Para cada ventana $S_t$ con tinta activa ($M_t > \epsilon$), se definen el **perfil superior** $P_{\text{sup}}(t)$ y el **perfil inferior** $P_{\text{inf}}(t)$ como los índices de fila mínimo y máximo donde la intensidad supera el umbral $\tau$:
-
-$$
-P_{\text{sup}}(t) = \min \{ i : h_t(i) > \tau \}, \qquad P_{\text{inf}}(t) = \max \{ i : h_t(i) > \tau \}.
-$$
-
-Dado que el índice de fila crece de arriba hacia abajo ($0 \le P_{\text{sup}}(t) \le P_{\text{inf}}(t) \le H - 1$), el **espesor local de la envoltura** del carácter en el paso $t$ queda definido de forma no negativa como:
-
-$$
-\Delta P(t) = \frac{P_{\text{inf}}(t) - P_{\text{sup}}(t) + 1}{H} \in (0, 1]. 
+\Delta P(t) =
+\begin{cases}
+\dfrac{P_{\text{inf}}(t) - P_{\text{sup}}(t) + 1}{H}, & \text{si } M_t > \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0, & \text{en otro caso.}
+\end{cases}
 $$ {#eq-espesor-envoltura}
 
-## Cuantificación y Discretización del Espacio de Observaciones
+La @eq-espesor-envoltura distingue franjas vacías ($\Delta P(t) = 0$) de trazos compactos y de estructuras abiertas que abarcan gran parte de la altura de la cuadrícula.
 
-Para alimentar el **Modelo Oculto de Markov Categórico** desarrollado en el capítulo teórico, el vector continuo de rasgos extraído en cada paso $t$ debe mapearse a un alfabeto finito de símbolos observables $O$.
+#### Transiciones de estado fondo-tinta
 
-### Función de cuantificación uniforme (Binning)
-
-Dado un rasgo continuo acotado $v \in [v_{\min}, v_{\max}]$, se aplica una función de cuantificación uniforme que lo asigna a uno de $N_b$ intervalos discretos $\{0, 1, \dots, N_b - 1\}$:
+Binarizando el perfil vertical $h_t(i)$ mediante el umbral $\tau$, el número de transiciones fondo-tinta $z(t) \in \mathbb{Z}_{\ge 0}$ contabiliza los cambios de estado entre filas adyacentes:
 
 $$
-q(v) = \min\left( \left\lfloor \frac{v - v_{\min}}{v_{\max} - v_{\min}} \times N_b \right\rfloor,\; N_b - 1 \right).
+z(t) =
+\begin{cases}
+\displaystyle\sum_{i=0}^{H-2} \left| \mathbf{1}_{\{h_t(i+1) > \tau\}} - \mathbf{1}_{\{h_t(i) > \tau\}} \right|, & \text{si } M_t > \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0, & \text{en otro caso,}
+\end{cases}
+$$ {#eq-transiciones-tinta}
+
+donde $\mathbf{1}_{\{\cdot\}}$ denota la función indicadora. El conteo de la @eq-transiciones-tinta aporta información sobre la complejidad vertical del trazo, separando segmentos simples ($z(t) \le 2$) de configuraciones con múltiples cruces verticales, bucles o trazos superpuestos ($z(t) \ge 3$).
+
+### Cuantificación y Discretización del Espacio de Observaciones
+
+Para alimentar el **Modelo Oculto de Markov Categórico**, el vector de descriptores $\bigl(\mu_y(t), \Delta P(t), z(t)\bigr)$ extraído en cada paso $t$ debe mapearse a un alfabeto finito de símbolos observables $O$.
+
+#### Función de cuantificación uniforme (*binning*)
+
+Dado un rasgo continuo acotado $v \in [v_{\min}, v_{\max}]$, se aplica la función de cuantificación uniforme $q_{N_b}: [v_{\min}, v_{\max}] \to \{0, 1, \dots, N_b - 1\}$ con $N_b$ niveles discretos:
+
+$$
+q_{N_b}(v) = \min\!\left( \left\lfloor \frac{v - v_{\min}}{v_{\max} - v_{\min}} \cdot N_b \right\rfloor,\; N_b - 1 \right).
 $$ {#eq-binning}
 
-### Codificación binaria y construcción del alfabeto de 256 símbolos observables
+#### Codificación en 8 bits y construcción del alfabeto de 256 símbolos
 
-Para cada ventana $S_t$, los rasgos estructurales se cuantifican asignando una resolución de bits específica a cada descriptor:
+Aplicando la @eq-binning sobre $[0, 1]$ a los dos rasgos continuos y una cota entera de saturación al conteo de transiciones, se asigna una resolución binaria fija a cada componente:
 
-- **Centroide vertical $\mu_y(t)$:** cuantificado uniformemente en $N_b = 8$ niveles ($3$ bits) mediante la ecuación de *binning* sobre $[0, 1]$.
-- **Espesor de la envoltura $\Delta P(t)$:** cuantificado uniformemente en $N_b = 8$ niveles ($3$ bits) sobre $[0, 1]$.
-- **Número de transiciones $z(t)$:** al tratarse de un conteo entero, se acota directamente a $N_b = 4$ niveles ($2$ bits) mediante:
+-   **Centroide vertical $\mu_y(t)$:** cuantificado en $N_b = 8$ niveles ($3$ bits) mediante $q_{\mu}(t) := q_8\bigl(\mu_y(t)\bigr) \in \{0, \dots, 7\}$.
+-   **Espesor de la envolvente vertical $\Delta P(t)$:** cuantificado en $N_b = 8$ niveles ($3$ bits) mediante $q_{\Delta P}(t) := q_8\bigl(\Delta P(t)\bigr) \in \{0, \dots, 7\}$.
+-   **Número de transiciones $z(t)$:** codificado en $4$ niveles ($2$ bits) mediante $q_z(t) := \min\bigl(z(t), 3\bigr) \in \{0, 1, 2, 3\}$. *(Nótese que esta saturación agrupa los cortes con $z(t) \ge 3$ en el nivel superior, decisión de compromiso necesaria para mantener un alfabeto de tamaño compacto sin incrementar la dispersión en las matrices de emisión $E$.)*
 
-$$
-q(z(t)) = \min\bigl(z(t),\, 3\bigr) \in \{0, 1, 2, 3\}.
-$$
-
-Concatenando estas tres representaciones binarias ($3 + 3 + 2 = 8$ bits), se obtiene un entero único $y_t \in \{0, 1, \dots, 255\}$ mediante:
+Concatenando las tres representaciones binarias ($3 + 3 + 2 = 8$ bits), se obtiene un símbolo entero único $y_t \in O = \{0, 1, \dots, 255\}$ mediante:
 
 $$
-y_t = 32 \cdot q\bigl(\mu_y(t)\bigr) + 4 \cdot q\bigl(\Delta P(t)\bigr) + q\bigl(z(t)\bigr).
+y_t = 32 \cdot q_{\mu}(t) + 4 \cdot q_{\Delta P}(t) + q_z(t).
 $$ {#eq-codificacion-8bits}
 
-De este modo, se construye un alfabeto discreto de exactamente $M = 2^8 = 256$ símbolos observables, donde cada símbolo codifica una configuración morfológica local de la ventana deslizante.
+La codificación de la @eq-codificacion-8bits genera un alfabeto discreto de exactamente $M = 2^8 = 256$ símbolos observables que sintetiza la morfología vertical de cada ventana deslizante.
 
-### Análisis de la entropía de Shannon de las secuencias generadas
+#### Evaluación de la entropía de Shannon de las secuencias generadas
 
-Para verificar que la discretización no colapsa la variabilidad morfológica de los glifos en unos pocos símbolos triviales, se evalúa la **entropía de Shannon** $H(Y)$ sobre la distribución empírica de los 256 símbolos en el conjunto de entrenamiento [@shannon1948]:
+Para verificar que la discretización no colapsa la variabilidad morfológica de los glifos en unos pocos símbolos triviales, se evalúa la **entropía de Shannon** $H(Y_{\text{train}})$ sobre la distribución empírica $\{p(v_m)\}_{m=0}^{255}$ de los símbolos observados en el conjunto de entrenamiento [@shannon1948]:
 
 $$
-H(Y) = - \sum_{m=0}^{255} p(v_m) \log_2 p(v_m) \in [0, 8] \text{ bits}.
+H(Y_{\text{train}}) = - \sum_{m=0}^{255} p(v_m) \log_2 p(v_m) \in [0, 8] \text{ bits}.
 $$ {#eq-entropia-shannon}
 
-Un valor elevado de $H(Y)$ confirma que el esquema de cuantificación preserva una alta diversidad informativa a lo largo de las secuencias, condición indispensable para que las matrices de emisión $E$ del HMM discriminen eficazmente entre las 18 clases del alfabeto náhuatl.
+Un valor moderado o elevado de la @eq-entropia-shannon confirma que el alfabeto discretizado preserva diversidad informativa suficiente para entrenar las matrices de emisión $E_c$ del HMM; el valor empírico obtenido sobre el conjunto de entrenamiento ($H(Y_{\text{train}}) = 4.3122\text{ bits}$) y su impacto sobre la discriminabilidad entre clases se analizan en el Capítulo 5.

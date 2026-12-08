@@ -2,13 +2,21 @@ project:
   type: book
   output-dir: _book
 
+lang: es
 bibliography: Referencias.bib
+link-citations: true
 
-website:
+book:
+  title: "Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos"
+  date: today
+  output-file: "Tesis_MBCR"
+  image: LOGOunach.png
   favicon: LOGOunach.png
   reader-mode: true
   open-graph: true
   twitter-card: true
+  sharing: [twitter, facebook]
+  downloads: [pdf]
   repo-url: https://github.com/maribecrurod-art/TESIS-Q
   repo-actions: [edit, issue, source]
   page-navigation: true
@@ -21,29 +29,7 @@ website:
     collapse-level: 2
     border: true
     search: true
-  comments:
-    hypothesis: true
-
-book:
-  title: "Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos."
-  reader-mode: true
-  language: es
-  date: today
-  output-file: "Tesis_MBCR"
-  image: LOGOunach.png
-  sharing: [twitter, facebook]
-  downloads: [pdf, epub]
-  repo-url: https://github.com/maribecrurod-art/TESIS-Q
-  repo-actions: [edit, issue, source]
-  page-navigation: true
-  sidebar:
-    logo: LOGOunach.png
-    style: floating
-    collapse-level: 2
-    border: true
-    search: true
-  favicon: LOGOunach.png
-  chapters: 
+  chapters:
     - index.qmd
     - introduccion.qmd
     - objetivos.qmd
@@ -65,7 +51,6 @@ format:
       light: cerulean
     css: styles.css
     highlight-style: a11y
-    lang: es
     html-math-method: mathjax
     grid:
       sidebar-width: 300px
@@ -78,10 +63,9 @@ format:
     toc-location: right
 
   pdf:
-    lang: es
-    include-in-header: 
+    include-in-header:
       - packa.tex
-    template-partials: 
+    template-partials:
       - before-body.tex
     documentclass: scrreprt
     papersize: us-letter
@@ -90,9 +74,10 @@ format:
     email: mariana.cruz68@unach.mx
     keep-tex: true
     toc: true
-    link-citations: true
-    code-fold: true
     fig-align: center
-    fig-cap-location: bottom 
+    fig-cap-location: bottom
+
+  epub:
+    toc: true
 
 editor: visual

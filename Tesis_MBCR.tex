@@ -239,14 +239,14 @@
 \floatname{codelisting}{Listado}
 \newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
 \usepackage{amsthm}
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[chapter]
 \theoremstyle{definition}
 \newtheorem{definition}{Definición}[chapter]
 \theoremstyle{plain}
-\newtheorem{lemma}{Lema}[chapter]
-\theoremstyle{plain}
 \newtheorem{proposition}{Proposición}[chapter]
 \theoremstyle{plain}
-\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{lemma}{Lema}[chapter]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Demostración}}
 \newtheorem*{remark}{Observación}
@@ -264,8 +264,8 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos.},
-  pdfauthor={Mariana Belén Cruz Rodríguez; Asesor: Dr.~Yofre Hernán García Gómez},
+  pdftitle={Modelación probabilística y optimización convolucional para la clasificación de glifos del alfabeto náhuatl bajo variabilidad morfológica y escasez de datos},
+  pdfauthor={Mariana Belén Cruz Rodríguez; Dr.~Yofre Hernán García Gómez},
   pdflang={es},
   colorlinks=true,
   linkcolor={blue},
@@ -277,9 +277,8 @@
 
 \title{Modelación probabilística y optimización convolucional para la
 clasificación de glifos del alfabeto náhuatl bajo variabilidad
-morfológica y escasez de datos.}
-\author{Mariana Belén Cruz Rodríguez \and Asesor: Dr.~Yofre Hernán
-García Gómez}
+morfológica y escasez de datos}
+\author{Mariana Belén Cruz Rodríguez \and Dr.~Yofre Hernán García Gómez}
 \date{2026-12-07}
 \begin{document}
 \begin{titlepage}
@@ -365,34 +364,40 @@ matemáticos rigurosos que superen la falta de datos etiquetados, la
 ausencia de una tipografía estandarizada y la alta variabilidad en la
 forma de los trazos. En este trabajo se formula, implementa y compara el
 desempeño de dos enfoques matemáticos opuestos (un modelo generativo
-secuencial basado en Modelos Ocultos de Markov Categóricos (HMM) con una
+secuencial basado en Modelos Ocultos de Markov Categóricos (HMM) con
 topología izquierda-derecha de Bakis y un modelo discriminativo profundo
-basado en Redes Neuronales Convolucionales (CNN)) para clasificar los 18
-grafemas monocromáticos del alfabeto náhuatl. Ante la falta de bases de
+basado en Redes Neuronales Convolucionales (CNN) con normalización por
+lotes) para clasificar los 18 grafemas monocromáticos del
+\emph{Abecedario Provisional Náhuatl}. Ante la inexistencia de bases de
 datos públicas, se construye un conjunto de datos sintético controlado y
-balanceado de 45,000 imágenes de \(28 \times 28\) píxeles mediante
-transformaciones del grupo afín \(Aff(2)\), junto con perturbaciones
-aleatorias de ruido y sangrado de tinta. Tras establecer la base teórica
-desde los espacios de probabilidad filtrados, las ecuaciones de
-Kolmogorov y el semigrupo \(P(t)=e^{Qt}\) hasta la optimización no
-lineal en espacios tensoriales, ambos modelos se evalúan bajo una misma
-partición estratificada (\(80\%/20\%\)) y mediante remuestreo
-estadístico no paramétrico Bootstrap (\(B=200\) réplicas). Para el
-enfoque probabilístico, cada imagen se transforma mediante ventanas
-deslizantes verticales en una secuencia unidimensional cuantificada en
-un alfabeto de 256 símbolos (\(H(Y)=4.3121\) bits), ajustando 18 cadenas
+balanceado de \(45{,}000\) imágenes de \(28 \times 28\) píxeles mediante
+transformaciones del grupo afín \(\mathrm{Aff}(2)\), junto con
+perturbaciones aleatorias de ruido y difusión de tinta. Tras establecer
+la base teórica desde los espacios de probabilidad filtrados, las
+ecuaciones de Kolmogorov y el semigrupo \(P(t) = e^{Qt}\) hasta la
+optimización no lineal y regularización en espacios tensoriales, ambos
+modelos se entrenan y evalúan sobre el mismo entorno CPU bajo una
+partición estratificada idéntica (\(80\% / 20\%\)) y mediante remuestreo
+estadístico no paramétrico \emph{bootstrap} (\(B = 200\) réplicas). Para
+el enfoque probabilístico, cada imagen se transforma mediante ventanas
+deslizantes verticales en una secuencia unidimensional cuantificada
+sobre un alfabeto de \(256\) símbolos
+(\(H(Y_{\text{train}}) = 4.3122\text{ bits}\)), ajustando \(18\) cadenas
 de Bakis con el algoritmo Baum-Welch. Los resultados muestran que, si
-bien el HMM requiere pocos parámetros y ofrece una interpretación clara
-de su estructura (\(50.03\%\) de exactitud global; IC \(95\%\):
-\([48.93\%, 51.02\%]\)), reducir la imagen a una secuencia lineal pierde
-la conexión espacial en glifos compuestos; en cambio, la CNN conserva la
-estructura bidimensional y alcanza una exactitud global de \(99.50\%\)
-(IC \(95\%\): \([99.38\%, 99.64\%]\)), consolidándose como la opción más
-adecuada para el procesamiento automatizado del alfabeto náhuatl.
+bien el HMM emplea \(14.2\) veces menos parámetros libres (\(27{,}702\)
+frente a \(392{,}690\)), entrena \(2.1\) veces más rápido en CPU y
+ofrece una interpretación probabilística directa de su estructura
+(\(50.38\%\) de exactitud global; IC \(95\%\): \([49.34\%, 51.35\%]\)),
+proyectar la imagen a una secuencia lineal conlleva pérdida de
+conectividad espacial en glifos compuestos; en cambio, la CNN preserva
+la geometría bidimensional, clasifica \(9.9\) veces más rápido en
+inferencia y alcanza una exactitud global de \(99.03\%\) (IC \(95\%\):
+\([98.82\%, 99.20\%]\)), consolidándose como la alternativa más adecuada
+para el reconocimiento automatizado de estos grafemas.
 
 \textbf{Palabras clave:} reconocimiento óptico de caracteres, alfabeto
 náhuatl, modelos ocultos de Markov, topología de Bakis, redes neuronales
-convolucionales, remuestreo Bootstrap.
+convolucionales, remuestreo \emph{bootstrap}.
 
 \bookmarksetup{startatroot}
 
@@ -406,30 +411,34 @@ Indigenous language writing systems require rigorous mathematical
 methods capable of overcoming the scarcity of labeled data, the lack of
 standardized typography, and high variability in stroke shapes. This
 work formulates, implements, and compares the performance of two
-contrasting mathematical approaches (a sequential generative model based
+contrasting mathematical paradigms (a sequential generative model based
 on Categorical Hidden Markov Models (HMMs) with a left-to-right Bakis
 topology and a deep discriminative model based on Convolutional Neural
-Networks (CNNs)) to classify the 18 monochromatic graphemes of the
-Nahuatl alphabet. Given the lack of public datasets, a controlled,
-balanced synthetic dataset of 45,000 images of \(28 \times 28\) pixels
-is constructed via transformations of the affine group \(Aff(2)\),
-combined with random noise and ink-bleed perturbations. After
-establishing the theoretical foundation (spanning filtered probability
-spaces, the Kolmogorov equations, and the semigroup \(P(t)=e^{Qt}\) to
-nonlinear optimization in tensor spaces) both models are evaluated under
-the same stratified split (\(80\%/20\%\)) and through nonparametric
-statistical bootstrap resampling (\(B=200\) replicates). For the
-probabilistic approach, each image is transformed via vertical sliding
-windows into a one-dimensional sequence quantized over a 256-symbol
-alphabet (\(H(Y)=4.3121\) bits), fitting 18 Bakis chains with the
-Baum-Welch algorithm. The results show that, although the HMM requires
-few parameters and offers clear structural interpretability (\(50.03\%\)
-overall accuracy; \(95\%\) CI: \([48.93\%, 51.02\%]\)), reducing the
-image to a linear sequence loses spatial connectivity in compound
-glyphs; in contrast, the CNN preserves the two-dimensional structure and
-achieves an overall accuracy of \(99.50\%\) (\(95\%\) CI:
-\([99.38\%, 99.64\%]\)), establishing itself as the most suitable option
-for the automated processing of the Nahuatl alphabet.
+Networks (CNNs) with batch normalization) to classify the 18
+monochromatic graphemes of the \emph{Abecedario Provisional Náhuatl}.
+Given the absence of public datasets, a controlled, balanced synthetic
+dataset of \(45{,}000\) images (\(28 \times 28\) pixels) is constructed
+via transformations of the affine group \(\mathrm{Aff}(2)\), combined
+with random noise and ink-bleed perturbations. After establishing the
+theoretical foundations---spanning filtered probability spaces, the
+Kolmogorov equations, and the semigroup \(P(t) = e^{Qt}\) through
+nonlinear optimization and regularization in tensor spaces---both models
+are trained and evaluated on the same CPU hardware under an identical
+stratified split (\(80\% / 20\%\)) and nonparametric bootstrap
+resampling (\(B = 200\) replicates). For the probabilistic approach,
+each image is mapped via vertical sliding windows into a one-dimensional
+sequence quantized over a 256-symbol alphabet
+(\(H(Y_{\text{train}}) = 4.3122\text{ bits}\)), fitting 18 Bakis chains
+with the Baum-Welch algorithm. The results show that, although the HMM
+uses \(14.2\times\) fewer free parameters (\(27{,}702\)
+vs.~\(392{,}690\)), trains \(2.1\times\) faster on CPU, and provides
+transparent structural interpretability (\(50.38\%\) overall accuracy;
+\(95\%\) CI: \([49.34\%, 51.35\%]\)), projecting the image into a linear
+sequence loses spatial connectivity in compound glyphs; in contrast, the
+CNN preserves two-dimensional geometry, runs \(9.9\times\) faster at
+inference, and achieves an overall accuracy of \(99.03\%\) (\(95\%\) CI:
+\([98.82\%, 99.20\%]\)), establishing itself as the most suitable
+approach for automated recognition of these graphemes.
 
 \textbf{Keywords:} optical character recognition, Nahuatl alphabet,
 hidden Markov models, Bakis topology, convolutional neural networks,
@@ -442,114 +451,134 @@ bootstrap resampling.
 La preservación digital y el procesamiento automatizado de sistemas de
 escritura pertenecientes a lenguas originarias constituyen un desafío
 prioritario para la conservación del patrimonio documental y la
-revitalización lingüística. En el caso del náhuatl (una de las lenguas
-originarias más relevantes de Mesoamérica), han surgido propuestas
-pedagógicas contemporáneas como el Abecedario Provisional Náhuatl
-\textbf{?@fig-nauatl}, que vincula la estética glífica ancestral con una
-correspondencia fonética moderna mediante 18 grafemas geométricos. Sin
-embargo, a diferencia de las lenguas mayoritarias con alfabetos latinos
-estandarizados donde el Reconocimiento Óptico de Caracteres (OCR) ha
-alcanzado una madurez notable (\citeproc{ref-lecun1998}{LeCun et~al.
-1998}), la digitalización automatizada de sistemas glíficos indígenas
-enfrenta obstáculos estructurales severos (\citeproc{ref-can2018}{Can,
-Odobez, y Gatica-Perez 2018}). La carencia de una fuente tipográfica
-oficial, la inexistencia de repositorios públicos etiquetados
-equivalentes a MNIST o EMNIST (\citeproc{ref-cohen2017}{Cohen et~al.
-2017}) y la elevada variabilidad morfológica de los trazos
-(caracterizados por curvas, bucles cerrados y puntos diacríticos
-aislados) generan distribuciones intra-clase altamente dispersas y
-multimodales que invalidan los algoritmos de OCR clásicos basados en
-plantillas rígidas.
+revitalización lingüística (\citeproc{ref-can2018}{Can, Odobez, y
+Gatica-Perez 2018}; \citeproc{ref-rosas2023}{Rosas Xelhuantzi 2023}). En
+el caso del náhuatl (una de las lenguas originarias más relevantes de
+Mesoamérica), han surgido propuestas pedagógicas contemporáneas como el
+\emph{Abecedario Provisional Náhuatl} (véase la
+Figura~\ref{fig-nahuatl}), el cual vincula la estética glífica ancestral
+con una correspondencia fonética moderna mediante 18 grafemas
+geométricos (\citeproc{ref-kanakue}{Kanakue, s.~f.}). Sin embargo, a
+diferencia de las lenguas mayoritarias con alfabetos latinos
+estandarizados donde el Reconocimiento Óptico de Caracteres (Optical
+Character Recognition, OCR) ha alcanzado una madurez notable
+(\citeproc{ref-lecun1998}{LeCun et~al. 1998};
+\citeproc{ref-memon2020}{Memon et~al. 2020}), la digitalización
+automatizada de sistemas glíficos indígenas enfrenta obstáculos
+estructurales severos (\citeproc{ref-can2018}{Can, Odobez, y
+Gatica-Perez 2018}). La carencia de una fuente tipográfica oficial, la
+inexistencia de repositorios públicos etiquetados equivalentes a MNIST
+(\citeproc{ref-lecun1998}{LeCun et~al. 1998}) o EMNIST
+(\citeproc{ref-cohen2017}{Cohen et~al. 2017}) y la elevada variabilidad
+morfológica de los trazos (caracterizados por curvas, bucles cerrados y
+puntos diacríticos aislados) generan distribuciones intraclase altamente
+dispersas y multimodales que degradan los algoritmos clásicos de OCR
+basados en plantillas rígidas (\citeproc{ref-memon2020}{Memon et~al.
+2020}).
 
 Para abordar el reconocimiento estadístico de patrones bajo
 incertidumbre y degradación documental, un primer paradigma fundamental
 proviene de la teoría de la probabilidad y los procesos estocásticos.
 Partiendo de una formulación axiomática sobre espacios de probabilidad
 filtrados (\citeproc{ref-rudin1987}{Rudin 1987}), la teoría de Cadenas
-de Markov a Tiempo Continuo (Continuous-time Markov chains, CTMC)
-describe la evolución de sistemas con memoria finita mediante la matriz
-generadora infinitesimal \(Q\), las ecuaciones diferenciales de
-Kolmogorov y el semigrupo de operadores \(P(t) = e^{Qt}\)
-(\citeproc{ref-norris1998}{Norris 1998}). Al discretizar esta dinámica
-espacial y acoplarla con un proceso de emisión observable, surgen los
-Modelos Ocultos de Markov (Hidden Markov Model, HMM), cuya inferencia y
+de Markov a Tiempo Continuo (\emph{Continuous-Time Markov Chains}, CTMC)
+describe la evolución de sistemas regidos por la propiedad de ausencia
+de memoria (markoviana) mediante la matriz generadora infinitesimal
+\(Q\), las ecuaciones diferenciales de Kolmogorov y el semigrupo de
+operadores \(P(t) = e^{Qt}\) (\citeproc{ref-norris1998}{Norris 1998}).
+Al discretizar esta dinámica espacial hacia su esqueleto discreto y
+acoplarla con un proceso de emisión observable, surgen los Modelos
+Ocultos de Markov (\emph{Hidden Markov Models}, HMM), cuya inferencia y
 calibración por máxima verosimilitud se resuelven eficientemente
-mediante los algoritmos Forward-Backward, Viterbi y
+mediante los algoritmos \emph{Forward-Backward}, Viterbi
+(\citeproc{ref-viterbi1967}{Viterbi 1967};
+\citeproc{ref-forney1973}{Forney 1973}) y
 \emph{Expectation-Maximization} (Baum-Welch)
-(\citeproc{ref-rabiner1989}{Rabiner 1989}). En el ámbito del
+(\citeproc{ref-baum1970}{Baum et~al. 1970};
+\citeproc{ref-dempster1977}{Dempster, Laird, y Rubin 1977};
+\citeproc{ref-rabiner1989}{Rabiner 1989}). En el ámbito del
 reconocimiento de escritura fuera de línea, Plötz y Fink
 (\citeproc{ref-plotz2009}{2009}) consolidaron el uso de ventanas
 deslizantes verticales combinadas con la topología unidireccional
-izquierda-derecha de Bakis, esquema que restringe las transiciones de
-estado para capturar la progresión del trazo y permite evaluar la
-riqueza informativa de las secuencias discretizadas mediante la entropía
-de Shannon (\citeproc{ref-shannon1948}{Shannon 1948}).
+izquierda-derecha de Bakis (\citeproc{ref-bakis1976}{Bakis 1976}),
+esquema que restringe las transiciones de estado para capturar la
+progresión del trazo y permite evaluar la riqueza informativa de las
+secuencias discretizadas mediante la entropía de Shannon
+(\citeproc{ref-shannon1948}{Shannon 1948}).
 
 En contraposición al enfoque generativo secuencial, el aprendizaje
 profundo plantea la clasificación de imágenes desde el análisis
 funcional, el álgebra multilineal y la optimización no lineal en
 espacios tensoriales (\citeproc{ref-goodfellow2016}{Goodfellow, Bengio,
-y Courville 2016}). Las Redes Neuronales Convolucionales (Convolutional
-Neural Networks, CNN), introducidas formalmente para el reconocimiento
-documental por LeCun et~al. (\citeproc{ref-lecun1998}{1998}),
-representan cada carácter como un tensor sobre el cual actúan bancos de
-filtros convolucionales (correlación cruzada) entrenados de extremo a
-extremo. Gracias a la compartición espacial de parámetros y a los
-operadores de submuestreo (\emph{pooling}), estas arquitecturas inducen
-equivarianza por traslación e invarianza local ante deformaciones
-elásticas sin requerir extracción heurística de rasgos. Su entrenamiento
-se formula como la minimización empírica de la entropía cruzada mediante
-el algoritmo de retropropagación
-(\citeproc{ref-rumelhart1986}{Rumelhart, Hinton, y Williams 1986}) y
-métodos de gradiente estocástico adaptativo como Adam
-(\citeproc{ref-kingma2015}{Kingma y Ba 2015}), incorporando técnicas
-estocásticas de regularización como \emph{Dropout} y su extensión
-espacial \emph{SpatialDropout2D} para prevenir la co-adaptación neuronal
-y mitigar el sobreajuste (\citeproc{ref-srivastava2014}{Srivastava
-et~al. 2014}).
+y Courville 2016}). Las Redes Neuronales Convolucionales
+(\emph{Convolutional Neural Networks}, CNN), introducidas formalmente
+para el reconocimiento documental por LeCun et~al.
+(\citeproc{ref-lecun1998}{1998}), representan cada carácter como un
+tensor sobre el cual actúan bancos de filtros convolucionales
+(correlación cruzada) entrenados de extremo a extremo. Gracias a la
+compartición espacial de parámetros y a los operadores de submuestreo
+(\emph{pooling}), estas arquitecturas inducen equivarianza por
+traslación e invarianza local aproximada ante deformaciones elásticas
+sin requerir extracción heurística de rasgos. Su entrenamiento se
+formula como la minimización empírica de la entropía cruzada mediante el
+algoritmo de retropropagación (\citeproc{ref-rumelhart1986}{Rumelhart,
+Hinton, y Williams 1986}) y métodos de gradiente estocástico adaptativo
+como Adam (\citeproc{ref-kingma2015}{Kingma y Ba 2015}), incorporando
+técnicas de estabilización y regularización como \emph{Batch
+Normalization} sobre las preactivaciones (\citeproc{ref-ioffe2015}{Ioffe
+y Szegedy 2015}), \emph{Dropout}
+(\citeproc{ref-srivastava2014}{Srivastava et~al. 2014}) y su extensión
+espacial \emph{SpatialDropout2D} (\citeproc{ref-tompson2015}{Tompson
+et~al. 2015}) para prevenir la co-adaptación neuronal y mitigar el
+sobreajuste.
 
 No obstante, en el dominio específico de los sistemas de escritura
-indígenas bajo escasez de datos, existe una dicotomía matemática abierta
-entre ambos enfoques. Por un lado, los HMM ofrecen una fundamentación
+indígenas bajo escasez de datos, persiste una dicotomía matemática entre
+ambos enfoques. Por un lado, los HMM ofrecen una fundamentación
 probabilística transparente, un espacio paramétrico compacto y una
-cuantificación explícita de la incertidumbre; sin embargo, proyectar una
-imagen bidimensional \(\mathbb{R}^{H \times W}\) hacia una secuencia
-unidimensional de observaciones conlleva una pérdida potencialmente
-irreversible de conectividad topológica en glifos compuestos. Por otro
-lado, las CNN preservan la geometría bidimensional a lo largo de toda su
-jerarquía de capas, pero operan como aproximadores universales de baja
-interpretabilidad cuyo elevado número de parámetros libres las vuelve
-susceptibles al sobreajuste cuando se carece de conjuntos de
-entrenamiento masivos. Asimismo, ante la ausencia de bases de datos
-abiertas para el náhuatl, resulta indispensable construir un entorno
-experimental sintético y balanceado mediante acciones del grupo afín
-\(Aff(2)\) y perturbaciones estocásticas de ruido y sangrado de tinta
-que emulen la variabilidad caligráfica y el deterioro físico de los
-documentos.
+lectura estructural directa; sin embargo, proyectar una imagen
+bidimensional \(\mathbb{R}^{H \times W}\) hacia una secuencia
+unidimensional de observaciones discretas \(O^T\) conlleva una pérdida
+potencialmente irreversible de conectividad topológica en glifos
+compuestos. Por otro lado, las CNN preservan la geometría bidimensional
+a lo largo de toda su jerarquía de capas, pero poseen cientos de miles
+de parámetros libres que las vuelven susceptibles al sobreajuste cuando
+los datos originales son escasos (\citeproc{ref-shorten2019}{Shorten y
+Khoshgoftaar 2019}). Ante la ausencia de bases de datos abiertas para el
+náhuatl, resulta indispensable construir un conjunto de datos sintético
+controlado y balanceado mediante acciones del grupo afín
+\(\mathrm{Aff}(2)\) y perturbaciones estocásticas de ruido y difusión de
+tinta que emulen la variabilidad caligráfica y el deterioro físico de
+los documentos.
 
-Por todo lo anterior, el presente trabajo tiene como objetivo formular,
-implementar y comparar rigurosamente el desempeño de dos enfoques
-matemáticos opuestos (un modelo generativo secuencial basado en Modelos
-Ocultos de Markov Categóricos con topología de Bakis y un modelo
-discriminativo profundo basado en Redes Neuronales Convolucionales) para
-la clasificación de los 18 grafemas monocromáticos del Abecedario
-Provisional Náhuatl. Tras establecer los fundamentos teóricos de ambos
-marcos y generar un conjunto de datos sintético balanceado de
-\(45{,}000\) imágenes de \(28 \times 28\) píxeles mediante
-transformaciones afines y degradación controlada, ambos modelos se
-entrenan y evalúan bajo una partición estratificada idéntica
-(\(80\%/20\%\)). Para el enfoque probabilístico, cada glifo se proyecta
-mediante ventanas deslizantes verticales en una secuencia discreta sobre
-un alfabeto de \(256\) símbolos, calibrando \(18\) cadenas de Bakis con
-el algoritmo Baum-Welch; paralelamente, se entrena una arquitectura
-convolucional regularizada mediante optimización estocástica Adam.
-Finalmente, mediante métricas de clasificación por clase, tiempos de
-cómputo y esquemas de remuestreo estadístico no paramétrico Bootstrap
-(\(B = 200\) réplicas) para estimar intervalos de confianza al \(95\%\)
-(\citeproc{ref-efron1994}{Efron y Tibshirani 1994}), se cuantifica el
-compromiso entre exactitud, estabilidad estadística, eficiencia
-computacional e interpretabilidad para sustentar futuras herramientas de
-preservación digital de la escritura náhuatl.
+En virtud de lo anterior, el presente trabajo formula, implementa y
+compara rigurosamente el desempeño de dos paradigmas matemáticos
+opuestos (un modelo generativo secuencial basado en Modelos Ocultos de
+Markov Categóricos con topología de Bakis y un modelo discriminativo
+profundo basado en Redes Neuronales Convolucionales con normalización
+por lotes) para la clasificación de los 18 grafemas monocromáticos del
+\emph{Abecedario Provisional Náhuatl}. Ambos modelos se entrenan y
+evalúan sobre el mismo entorno de cómputo en CPU y bajo una partición
+estratificada idéntica (\(80\%/20\%\)) del conjunto sintético generado
+(\(45{,}000\) imágenes de \(28 \times 28\) píxeles), cuantificando la
+incertidumbre estadística mediante remuestreo no paramétrico
+\emph{bootstrap} (\(B = 200\) réplicas) para construir intervalos de
+confianza al \(95\%\) (\citeproc{ref-efron1994}{Efron y Tibshirani
+1994}).
+
+El documento se organiza de la siguiente manera: a continuación se
+presentan los objetivos y la hipótesis de investigación; el
+\textbf{Capítulo 1} establece el marco contextual, delimita el
+repertorio gráfico y formula el problema desde las matemáticas
+aplicadas; los \textbf{Capítulos 2 y 3} desarrollan con rigor axiomático
+los fundamentos matemáticos de los Modelos Ocultos de Markov y de las
+Redes Neuronales Convolucionales, respectivamente; el \textbf{Capítulo
+4} documenta la construcción del conjunto de datos sintético, los flujos
+de preprocesamiento y el mapeo dimensional hacia secuencias discretas de
+\(8\) bits; el \textbf{Capítulo 5} detalla la implementación
+computacional y el análisis comparativo de resultados experimentales;
+finalmente, las \textbf{Conclusiones} sintetizan los hallazgos, las
+limitaciones metodológicas y las líneas de trabajo futuro.
 
 \bookmarksetup{startatroot}
 
@@ -1108,8 +1137,8 @@ admite dos niveles de interpretación física:
 \subsection{Definición formal de Procesos a Tiempo
 Continuo}\label{definiciuxf3n-formal-de-procesos-a-tiempo-continuo}
 
-\begin{definition}[Proceso estocástico a Tiempo
-Continuo]\protect\hypertarget{def-proceso-estocastico}{}\label{def-proceso-estocastico}
+\begin{definition}[Proceso estocástico a tiempo
+continuo]\protect\hypertarget{def-proceso-estocastico}{}\label{def-proceso-estocastico}
 
 Un \textbf{proceso estocástico a tiempo continuo} con espacio de estados
 \((S, \mathcal{P}(S))\) es una familia indexada de aplicaciones
@@ -1138,20 +1167,23 @@ trayectorias son continuas por la derecha con límites por la izquierda
 
 \end{definition}
 
-En nuestro planteamiento, la trayectoria \(X(t)\) describe la evolución
-del estado estructural ideal (exento de ruido) del glifo a lo largo de
-un parámetro continuo de recorrido \(t \in [0, T]\).
+En este planteamiento, la trayectoria \(X(t)\) describe la evolución del
+estado estructural ideal (exento de ruido) del glifo a lo largo de un
+parámetro continuo de recorrido espacial
+\(t \in [0, L_{\mathrm{dom}}]\), reservando la letra
+\(T \in \mathbb{N}\) para la longitud discreta de la secuencia
+muestreada.
 
 \section{Cadenas de Markov a Tiempo Continuo
 (CTMC)}\label{cadenas-de-markov-a-tiempo-continuo-ctmc}
 
 La especialización desde un proceso estocástico general hacia una Cadena
 de Markov a Tiempo Continuo (CTMC) se obtiene imponiendo una restricción
-de independencia condicional sobre la estructura de dependencia temporal
-del sistema (\citeproc{ref-norris1998}{Norris 1998}).
+de independencia condicional sobre la estructura de dependencia del
+sistema (\citeproc{ref-norris1998}{Norris 1998}).
 
-\subsection{La propiedad de amnesia
-(Markoviana)}\label{la-propiedad-de-amnesia-markoviana}
+\subsection{Propiedad de ausencia de memoria
+(markoviana)}\label{propiedad-de-ausencia-de-memoria-markoviana}
 
 La propiedad markoviana postula que, condicionado al estado presente del
 proceso, la distribución de su evolución futura es independiente de toda
@@ -1240,14 +1272,13 @@ orden \(N\).
 \subsection{Semigrupo de transición y Ecuaciones de
 Chapman-Kolmogorov}\label{semigrupo-de-transiciuxf3n-y-ecuaciones-de-chapman-kolmogorov}
 
-La evolución global de una CTMC homogénea sobre intervalos concatenados
-queda gobernada por la estructura algebraica de semigrupo dada por las
-ecuaciones de Chapman-Kolmogorov (\citeproc{ref-norris1998}{Norris
-1998}).
+Como desarrolla Norris (\citeproc{ref-norris1998}{1998}), la evolución
+global de una CTMC homogénea sobre intervalos concatenados queda
+gobernada por la estructura algebraica de semigrupo dada por las
+ecuaciones de Chapman-Kolmogorov.
 
-\phantomsection\label{imp-chapman-kolmogorov}
-\subsection{Ecuaciones de Chapman-Kolmogorov y propiedad de
-semigrupo}\label{ecuaciones-de-chapman-kolmogorov-y-propiedad-de-semigrupo}
+\begin{proposition}[Ecuaciones de Chapman-Kolmogorov y propiedad de
+semigrupo]\protect\hypertarget{prp-chapman-kolmogorov}{}\label{prp-chapman-kolmogorov}
 
 Sea \(\{P(t)\}_{t \ge 0}\) la familia de matrices de transición de una
 CTMC homogénea sobre un espacio de estados finito \(S\). Entonces, para
@@ -1264,6 +1295,8 @@ En notación matricial, la familia \(\{P(t)\}_{t \ge 0}\) constituye un
 \[
 P(t + s) = P(t)P(s) \qquad \forall\, s, t \ge 0, \qquad \text{con } P(0) = I.
 \]
+
+\end{proposition}
 
 \begin{proof}
 Sean \(s, t \ge 0\) e \(i, j \in S\) con \(\mathbb{P}(X(0) = i) > 0\).
@@ -1304,6 +1337,10 @@ matricial \(P(t)P(s)\). La condición \(P(0) = I\) es inmediata pues
 \(p_{ij}(0) = \mathbb{P}(X(0) = j \mid X(0) = i) = \delta_{ij}\).
 \end{proof}
 
+La descomposición sobre todos los posibles estados intermedios
+\(k \in S\) expresada en la Ecuación~\ref{eq-chapman} se ilustra
+esquemáticamente en la Figura~\ref{fig-chapman}.
+
 \begin{figure}
 
 \centering{
@@ -1318,8 +1355,8 @@ posibles estados intermedios \(k\).}
 
 \end{figure}%
 
-La propiedad de semigrupo junto con la condición de estándar garantizan
-la continuidad uniforme de toda la familia de transición sobre
+La propiedad de semigrupo, junto con la condición de ser estándar,
+garantiza la continuidad uniforme de toda la familia de transición sobre
 \(\mathbb{R}_{\ge 0}\), hecho indispensable para justificar su
 diferenciabilidad bilateral.
 
@@ -1403,8 +1440,9 @@ una matriz \(Q\) conservativa:
 q_{ij} \ge 0 \quad (i \neq j) \qquad \text{y} \qquad \sum_{j \in S} q_{ij} = 0 \quad \forall\, i \in S \quad \bigl(\text{es decir, } Q\mathbf{1} = \mathbf{0}\bigr),
 \]
 
-donde \(\mathbf{1} = (1, \dots, 1)^\top \in \mathbb{R}^N\).
-Equivalentemente, en forma matricial,
+donde \(\mathbf{1} = (1, \dots, 1)^\top \in \mathbb{R}^N\). Denótese por
+\(\mathcal{Q}_N\) el cono convexo de todas las matrices \(Q\)
+conservativas de orden \(N\). Equivalentemente, en forma matricial,
 \(Q = P'(0^+) = \lim_{h \to 0^+} h^{-1}(P(h) - I)\).
 
 \end{definition}
@@ -1415,16 +1453,16 @@ estados \(S\) es finito. A partir de \(Q\) y de la estructura de
 semigrupo se deriva el sistema de ecuaciones diferenciales ordinarias
 que rige \(P(t)\) para todo \(t > 0\).
 
-\phantomsection\label{imp-ecuaciones-kolmogorov}
-\subsection{Ecuaciones diferenciales de
-Kolmogorov}\label{ecuaciones-diferenciales-de-kolmogorov}
+\begin{theorem}[Ecuaciones diferenciales de
+Kolmogorov]\protect\hypertarget{thm-ecuaciones-kolmogorov}{}\label{thm-ecuaciones-kolmogorov}
 
 Sea \(\{P(t)\}_{t \ge 0}\) un semigrupo estándar de matrices de
 transición sobre un espacio de estados finito \(S\), diferenciable por
-la derecha en \(t = 0\) con generador infinitesimal \(Q\). Entonces
-\(t \mapsto P(t)\) es continuamente diferenciable en \((0, \infty)\) (y
-diferenciable por la derecha en \(t = 0\)) y satisface ambos sistemas
-diferenciales matriciales (\citeproc{ref-norris1998}{Norris 1998}):
+la derecha en \(t = 0\) con generador infinitesimal
+\(Q \in \mathcal{Q}_N\). Entonces \(t \mapsto P(t)\) es continuamente
+diferenciable en \((0, \infty)\) (y diferenciable por la derecha en
+\(t = 0\)) y satisface ambos sistemas diferenciales matriciales
+(\citeproc{ref-norris1998}{Norris 1998}):
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1442,6 +1480,8 @@ diferenciales matriciales (\citeproc{ref-norris1998}{Norris 1998}):
 
 Ambos problemas de valor inicial quedan sujetos a la condición
 \(P(0) = I\).
+
+\end{theorem}
 
 \begin{proof}
 Sea \(t > 0\). Para demostrar la diferenciabilidad bilateral y obtener
@@ -1504,10 +1544,9 @@ por la \textbf{exponencial matricial} (\citeproc{ref-norris1998}{Norris
 \begin{theorem}[Representación exponencial y conservación de la
 estocasticidad]\protect\hypertarget{thm-exponencial-matricial}{}\label{thm-exponencial-matricial}
 
-Sea \(Q \in \mathbb{R}^{N \times N}\) una matriz generadora
-infinitesimal conservativa (es decir, \(q_{ij} \ge 0\) para \(i \neq j\)
-y \(Q\mathbf{1} = \mathbf{0}\)). Defínase la serie de potencias
-matricial:
+Sea \(Q \in \mathcal{Q}_N\) una matriz generadora infinitesimal
+conservativa (es decir, \(q_{ij} \ge 0\) para \(i \neq j\) y
+\(Q\mathbf{1} = \mathbf{0}\)). Defínase la serie de potencias matricial:
 
 \begin{equation}\phantomsection\label{eq-exponencial-matricial}{
 e^{Qt} := \sum_{n=0}^{\infty} \frac{(Qt)^n}{n!} = I + Qt + \frac{Q^2 t^2}{2!} + \frac{Q^3 t^3}{3!} + \cdots \qquad (t \in \mathbb{R}).
@@ -1588,13 +1627,13 @@ Se establece cada afirmación en orden:
     \]
   \item
     \emph{No negatividad de las entradas:} Defínase
-    \(\lambda := \max_{i \in S} (-q_{ii}) \ge 0\) y la matriz auxiliar
-    de uniformización \(M := Q + \lambda I\). Por construcción, todas
-    las entradas de \(M\) son no negativas (\(m_{ij} = q_{ij} \ge 0\) si
-    \(i \neq j\), y \(m_{ii} = q_{ii} + \lambda \ge 0\)). Dado que \(M\)
-    y \(-\lambda I\) conmutan, la propiedad del inciso 3 implica: \[
-    e^{Qt} = e^{(M - \lambda I)t} = e^{-\lambda t I}\, e^{Mt} = e^{-\lambda t} \sum_{n=0}^{\infty} \frac{t^n}{n!} M^n.
-    \] Para todo \(t \ge 0\), se tiene \(e^{-\lambda t} > 0\),
+    \(\nu := \max_{i \in S} (-q_{ii}) \ge 0\) y la matriz auxiliar de
+    uniformización \(M := Q + \nu I\). Por construcción, todas las
+    entradas de \(M\) son no negativas (\(m_{ij} = q_{ij} \ge 0\) si
+    \(i \neq j\), y \(m_{ii} = q_{ii} + \nu \ge 0\)). Dado que \(M\) y
+    \(-\nu I\) conmutan, la propiedad del inciso 3 implica: \[
+    e^{Qt} = e^{(M - \nu I)t} = e^{-\nu t I}\, e^{Mt} = e^{-\nu t} \sum_{n=0}^{\infty} \frac{t^n}{n!} M^n.
+    \] Para todo \(t \ge 0\), se tiene \(e^{-\nu t} > 0\),
     \(t^n / n! \ge 0\), y todas las potencias \(M^n\) tienen entradas no
     negativas. Luego \([e^{Qt}]_{ij} \ge 0\) para todo \(i, j \in S\).
   \end{itemize}
@@ -1602,14 +1641,15 @@ Se establece cada afirmación en orden:
 
 \end{proof}
 
-\subsubsection{Discretización espacial hacia la cadena
-embebida}\label{discretizaciuxf3n-espacial-hacia-la-cadena-embebida}
+\subsubsection{Discretización espacial hacia el esqueleto
+discreto}\label{discretizaciuxf3n-espacial-hacia-el-esqueleto-discreto}
 
-En el análisis computacional de imágenes de glifos del alfabeto náhuatl,
-el dominio espacial continuo se muestrea mediante una ventana deslizante
-vertical a desplazamientos constantes \(\Delta t > 0\) (en particular
-\(\Delta t = 1\), correspondiente al \emph{stride} horizontal unitario).
-Evaluando la CTMC en la malla discreta \(t_k = (k - 1)\Delta t\) para
+Aunque el trazo manuscrito de un glifo evoluciona sobre un dominio
+espacial continuo, en el análisis computacional de imágenes digitales
+dicho dominio se muestrea sobre una malla fija mediante una ventana
+deslizante vertical a desplazamientos constantes \(\Delta t > 0\)
+(correspondientes al paso horizontal o \emph{stride} del barrido).
+Evaluando la CTMC en los nodos \(t_k = (k - 1)\Delta t\) para
 \(k = 1, 2, \dots, T\), se define el proceso muestreado
 \(X_k := X(t_k)\).
 
@@ -1622,16 +1662,26 @@ para todo \(k \in \{1, \dots, T-1\}\) y cualesquiera
 \]
 
 Así, \(\{X_k\}_{k=1}^T\) conforma una \textbf{Cadena de Markov a Tiempo
-Discreto (DTMC)} homogénea cuya matriz de transición de un paso viene
-determinada unívocamente por el semigrupo exponencial:
+Discreto (DTMC)} homogénea denominada \textbf{esqueleto discreto}
+(\(\Delta t\)-\emph{skeleton}) de la CTMC
+(\citeproc{ref-norris1998}{Norris 1998}) ---distinta de la cadena de
+saltos embebida evaluada únicamente en los instantes aleatorios de
+transición---, cuya matriz de transición de un paso queda determinada
+unívocamente por el semigrupo exponencial:
 
 \begin{equation}\phantomsection\label{eq-discretizacion-cadena}{
 A := P(\Delta t) = e^{Q\Delta t} = [a_{ij}]_{i,j \in S}, \qquad \text{donde } a_{ij} = \mathbb{P}(X_{k+1} = j \mid X_k = i).
 }\end{equation}
 
-Esta identidad establece el puente formal entre la formulación continua
-en términos de tasas infinitesimales \(Q\) y su implementación
-algorítmica sobre secuencias discretas de longitud finita \(T\).
+Esta identidad establece el puente formal entre la modelación continua
+del trazo en términos de tasas infinitesimales \(Q\) y su implementación
+algorítmica sobre secuencias discretas de longitud finita \(T\). En el
+caso de estudio de esta tesis, dado que las ventanas deslizantes se
+desplazan a paso espacial uniforme (normalizado a \(\Delta t = 1\)
+unidad de paso), el modelado e inferencia operan directamente sobre la
+parametrización discreta \(A\), mientras que la formulación mediante
+\(P(\Delta t_k) = e^{Q\Delta t_k}\) se mantiene como marco general
+aplicable a muestreos espaciales irregulares.
 
 \section{Modelos Ocultos de Markov
 Categóricos}\label{modelos-ocultos-de-markov-categuxf3ricos}
@@ -1642,9 +1692,10 @@ se observan mediciones discretas extraídas de imágenes afectadas por
 ruido de digitalización, variabilidad caligráfica y degradación
 documental. Para modelar esta incertidumbre observacional, se acopla la
 cadena de Markov latente con un proceso de emisión observable
-(\citeproc{ref-rabiner1989}{Rabiner 1989}).
+(\citeproc{ref-rabiner1989}{Rabiner 1989};
+\citeproc{ref-plotz2009}{Plötz y Fink 2009}).
 
-\subsection{Proceso latente vs.~Proceso de observación
+\subsection{Proceso latente vs.~proceso de observación
 empírica}\label{proceso-latente-vs.-proceso-de-observaciuxf3n-empuxedrica}
 
 La arquitectura de un Modelo Oculto de Markov (HMM) se formaliza
@@ -1656,24 +1707,24 @@ espacio producto
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{Proceso latente e inobservable:} Constituido por la cadena de
-  Markov muestreada \(X = \{X_k\}_{k=1}^T\) (subyacente a la CTMC
-  \(\{X(t)\}_{t \ge 0}\)) sobre el espacio finito de estados ocultos
-  \(S = \{1, \dots, N\}\), determinada por una distribución inicial
-  \(\pi = (\pi_1, \dots, \pi_N)^\top\) en el símplice de probabilidad
-  \(\Delta_{N-1} = \{u \in \mathbb{R}_{\ge 0}^N : \sum_{i=1}^N u_i = 1\}\),
+  \textbf{Proceso latente e inobservable:} constituido por la cadena de
+  Markov muestreada \(X = \{X_k\}_{k=1}^T\) sobre el espacio finito de
+  estados ocultos \(S = \{1, \dots, N\}\), determinada por una
+  distribución inicial \(\pi = (\pi_1, \dots, \pi_N)^\top\)
+  perteneciente al símplice de probabilidad
+  \(\Delta^{N-1} = \{u \in \mathbb{R}_{\ge 0}^N : \sum_{i=1}^N u_i = 1\}\),
   con \(\pi_i = \mathbb{P}(X_1 = i)\), y por la matriz de transición
-  \(A = e^{Q\Delta t}\) (o, más generalmente, por las matrices
-  \(P(\Delta t_k) = e^{Q\Delta t_k}\) ante pasos variables
-  \(\Delta t_k = t_k - t_{k-1}\)). Cada variable \(X_k\) representa la
-  fase morfológica latente del glifo en la \(k\)-ésima ventana espacial.
+  \(A\) (o, ante pasos irregulares \(\Delta t_k = t_k - t_{k-1} > 0\),
+  por las matrices \(P(\Delta t_k) = e^{Q\Delta t_k}\)). Cada variable
+  \(X_k\) representa la fase morfológica latente del glifo en la
+  \(k\)-ésima ventana espacial.
 \item
-  \textbf{Proceso de observación empírica:} Sea
+  \textbf{Proceso de observación empírica:} sea
   \(O = \{v_1, v_2, \dots, v_M\}\) un alfabeto finito de \(M\) símbolos
-  categóricos observables (en nuestra metodología, \(M = 256\)
-  categorías obtenidas al cuantificar y codificar en 8 bits los
-  descriptores geométricos de cada ventana). Se postula un proceso
-  acoplado \(Y = \{Y_k\}_{k=1}^T\), donde cada variable aleatoria
+  categóricos observables (en esta metodología, \(M = 256\) categorías
+  obtenidas al cuantificar y codificar en 8 bits los descriptores
+  geométricos de cada ventana). Se postula un proceso acoplado
+  \(Y = \{Y_k\}_{k=1}^T\), donde cada variable aleatoria
   \(Y_k : \Omega \to O\) registra el símbolo discreto observado en la
   \(k\)-ésima ventana.
 \end{enumerate}
@@ -1690,26 +1741,32 @@ conjuntas (\citeproc{ref-rabiner1989}{Rabiner 1989}).
 \begin{definition}[Condición de independencia local y Matriz de
 Emisión]\protect\hypertarget{def-independencia-emision}{}\label{def-independencia-emision}
 
-Denótense por \(\mathcal{F}_k^X := \sigma(X_1, \dots, X_k)\),
-\(\mathcal{F}_{k-1}^Y := \sigma(Y_1, \dots, Y_{k-1})\) y
-\(\mathcal{G}_k := \sigma(\mathcal{F}_k^X \cup \mathcal{F}_{k-1}^Y)\)
-las filtraciones generadas por ambos procesos (con
-\(\mathcal{F}_0^Y = \{\emptyset, \Omega\}\)). El proceso bivariado
-\((X, Y)\) conforma un \textbf{Modelo Oculto de Markov} si satisface,
-para todo \(k \in \{1, \dots, T\}\):
+Para dos sub-\(\sigma\)-álgebras
+\(\mathcal{A}, \mathcal{B} \subseteq \mathcal{F}\), denótese
+\(\mathcal{A} \vee \mathcal{B} := \sigma(\mathcal{A} \cup \mathcal{B})\).
+Sean \(\mathcal{F}_k^X := \sigma(X_1, \dots, X_k)\) y
+\(\mathcal{F}_{k-1}^Y := \sigma(Y_1, \dots, Y_{k-1})\) las filtraciones
+generadas por ambos procesos (con
+\(\mathcal{F}_0^Y = \{\emptyset, \Omega\}\)), y defínanse las
+filtraciones conjuntas
+\(\mathcal{H}_{k-1} := \mathcal{F}_{k-1}^X \vee \mathcal{F}_{k-1}^Y\)
+(para \(k \ge 2\)) y
+\(\mathcal{G}_k := \mathcal{F}_k^X \vee \mathcal{F}_{k-1}^Y\) (para
+\(k \ge 1\)). El proceso bivariado \((X, Y)\) conforma un \textbf{Modelo
+Oculto de Markov} si satisface, para todo \(k \in \{1, \dots, T\}\):
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
   \textbf{Propiedad markoviana latente respecto a la historia conjunta:}
-  Para todo \(k \ge 2\) y todo \(j \in S\), \[
-  \mathbb{P}\bigl(X_k = j \mid \mathcal{F}_{k-1}^X \vee \mathcal{F}_{k-1}^Y\bigr) = \mathbb{P}\bigl(X_k = j \mid \sigma(X_{k-1})\bigr) \qquad \text{c.s.}
+  para todo \(k \ge 2\) y todo \(j \in S\), \[
+  \mathbb{P}\bigl(X_k = j \mid \mathcal{H}_{k-1}\bigr) = \mathbb{P}\bigl(X_k = j \mid \sigma(X_{k-1})\bigr) \qquad \text{c.s.}
   \]
 \item
-  \textbf{Independencia condicional local de las emisiones:} Para todo
+  \textbf{Independencia condicional local de las emisiones:} para todo
   \(y \in O\), \begin{equation}\phantomsection\label{eq-matrizemision}{
-  \mathbb{P}\bigl(Y_k = y \mid \mathcal{F}_k^X \vee \mathcal{F}_{k-1}^Y\bigr)
+  \mathbb{P}\bigl(Y_k = y \mid \mathcal{G}_k\bigr)
   =
   \mathbb{P}\bigl(Y_k = y \mid \sigma(X_k)\bigr)
   \qquad \text{c.s.}
@@ -1742,19 +1799,22 @@ cuando \(y_k = v_m\).
 \begin{definition}[Modelo Oculto de Markov Categórico
 (Discreto)]\protect\hypertarget{def-hmm-categorico}{}\label{def-hmm-categorico}
 
-Un \textbf{Modelo Oculto de Markov Categórico} queda especificado
-unívocamente por la terna paramétrica
+Un \textbf{Modelo Oculto de Markov Categórico} en tiempo discreto queda
+especificado unívocamente por la terna paramétrica
 
 \[
-\lambda = (\pi, A, E) \qquad \bigl(\text{o equivalentemente } \lambda = (\pi, Q, E) \text{ en la formulación continua}\bigr),
+\lambda = (\pi, A, E) \in \Lambda := \Delta^{N-1} \times \bigl(\Delta^{N-1}\bigr)^N \times \bigl(\Delta^{M-1}\bigr)^N,
 \]
 
-perteneciente al espacio paramétrico
-\(\Lambda = \Delta_{N-1} \times \Delta_{N-1}^N \times \Delta_{M-1}^N\),
-donde \(\pi \in \Delta_{N-1}\) es el vector de distribución inicial,
-\(A \in \mathbb{R}^{N \times N}\) es la matriz estocástica de transición
-entre estados latentes y \(E \in \mathbb{R}^{N \times M}\) es la matriz
-estocástica de emisión sobre el alfabeto categórico \(O\).
+donde \(\pi \in \Delta^{N-1}\) es el vector de distribución inicial,
+\(A \in (\Delta^{N-1})^N\) es la matriz estocástica por filas de
+transición entre estados latentes y \(E \in (\Delta^{M-1})^N\) es la
+matriz estocástica por filas de emisión sobre el alfabeto categórico
+\(O\). En la extensión a pasos espaciales irregulares basada en la CTMC
+subyacente, la parametrización análoga es
+\(\lambda_{\mathrm{cont}} = (\pi, Q, E) \in \Delta^{N-1} \times \mathcal{Q}_N \times (\Delta^{M-1})^N\),
+donde la matriz de transición en cada paso \(\Delta t_k\) se recupera
+mediante \(P(\Delta t_k) = e^{Q\Delta t_k}\).
 
 \end{definition}
 
@@ -1767,12 +1827,13 @@ posteriores.
 HMM]\protect\hypertarget{prp-factorizacion-conjunta}{}\label{prp-factorizacion-conjunta}
 
 Sea \((X, Y) = \{(X_k, Y_k)\}_{k=1}^T\) un Modelo Oculto de Markov
-Categórico parametrizado por \(\lambda = (\pi, Q, E)\) con pasos
-\(\Delta t_k = t_k - t_{k-1} > 0\) (donde
-\(p_{ij}(\Delta t_k) = [e^{Q\Delta t_k}]_{ij}\), reduciéndose a
-\(a_{ij}\) cuando \(\Delta t_k = 1\)). Para toda trayectoria latente
-\(x_{1:T} = (x_1, \dots, x_T) \in S^T\) y toda secuencia observable
-\(y_{1:T} = (y_1, \dots, y_T) \in O^T\):
+Categórico con probabilidades de transición de un paso
+\(p_{ij}(\Delta t_k) = [e^{Q\Delta t_k}]_{ij}\) para
+\(\Delta t_k = t_k - t_{k-1} > 0\) (reduciéndose a
+\(p_{ij}(\Delta t_k) = a_{ij}\) en el modelo discreto homogéneo
+\(\lambda = (\pi, A, E)\) con paso uniforme \(\Delta t_k = 1\)). Para
+toda trayectoria latente \(x_{1:T} = (x_1, \dots, x_T) \in S^T\) y toda
+secuencia observable \(y_{1:T} = (y_1, \dots, y_T) \in O^T\):
 
 \begin{equation}\phantomsection\label{eq-factorizacion-conjunta}{
 \mathbb{P}(X_{1:T} = x_{1:T},\; Y_{1:T} = y_{1:T} \mid \lambda)
@@ -1824,12 +1885,12 @@ emergen dos problemas centrales de inferencia estadística
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Problema de evaluación (Filtrado y verosimilitud):} Evaluar la
+  \textbf{Problema de evaluación (filtrado y verosimilitud):} evaluar la
   verosimilitud marginal \(\mathbb{P}(Y \mid \lambda_c)\) para asignar
-  la clase estimada mediante la regla de máxima verosimilitud
-  \(\hat{c} = \arg\max_{c} \mathbb{P}(Y \mid \lambda_c)\).
+  la clase estimada mediante la regla de máxima log-verosimilitud
+  \(\hat{c} = \arg\max_{c} \log \mathbb{P}(Y \mid \lambda_c)\).
 \item
-  \textbf{Problema de decodificación:} Determinar la trayectoria óptima
+  \textbf{Problema de decodificación:} determinar la trayectoria óptima
   de estados ocultos \(\hat{X} = (\hat{x}_1, \dots, \hat{x}_T) \in S^T\)
   que maximiza la probabilidad posterior conjunta dada la evidencia
   \(Y\).
@@ -1886,7 +1947,7 @@ recursivo exacto:
   }\end{equation} donde \(p_{ij}(\Delta t_k) = [e^{Q\Delta t_k}]_{ij}\)
   (reduciéndose a \(a_{ij}\) cuando \(\Delta t_k = 1\)).
 \item
-  \textbf{Terminación:} La verosimilitud marginal total de la secuencia
+  \textbf{Terminación:} la verosimilitud marginal total de la secuencia
   observada se obtiene marginalizando sobre el estado terminal:
   \begin{equation}\phantomsection\label{eq-verosimilitud-total}{
   \mathbb{P}(Y = y_{1:T} \mid \lambda) = \sum_{i \in S} \alpha_T(i).
@@ -2026,23 +2087,23 @@ log-verosimilitud exacta mediante
 (\citeproc{ref-rabiner1989}{Rabiner 1989}).
 
 \subsubsection{Ejemplo ilustrativo del algoritmo
-Forward--Backward}\label{ejemplo-ilustrativo-del-algoritmo-forwardbackward}
+Forward-Backward}\label{ejemplo-ilustrativo-del-algoritmo-forward-backward}
 
 Para concretar el funcionamiento de las ecuaciones anteriores en el
 análisis de imágenes, considérese un píxel cuya intensidad verdadera
 puede encontrarse en uno de dos estados ocultos \(S = \{B, N\}\), donde
 \(B\) denota un píxel verdaderamente blanco y \(N\) un píxel
-verdaderamente negro.
+verdaderamente negro (véase la Figura~\ref{fig-pixelbn}).
 
 Debido al ruido de digitalización, la lectura empírica puede diferir del
 estado real. Supóngase una dinámica discretizada (\(\Delta t = 1\))
 gobernada por la matriz de transición
 
 \[
-P = \begin{pmatrix} 0.8 & 0.2 \\ 0.3 & 0.7 \end{pmatrix},
+A = \begin{pmatrix} 0.8 & 0.2 \\ 0.3 & 0.7 \end{pmatrix},
 \]
 
-donde \(p_{BN} = 0.2\) es la probabilidad de transitar de blanco a
+donde \(a_{BN} = 0.2\) es la probabilidad de transitar de blanco a
 negro, y una matriz de emisión sobre el alfabeto observable
 \(O = \{O_B, O_N\}\) dada por:
 
@@ -2057,7 +2118,7 @@ distribución inicial \(\pi = (0.6, 0.4)^\top\) y la secuencia observada
 
 \begin{itemize}
 \item
-  \textbf{Cálculo Forward:} Para la primera observación \(O_B\): \[
+  \textbf{Cálculo Forward:} para la primera observación \(O_B\): \[
   \alpha_1(B) = 0.6(0.9) = 0.54, \qquad \alpha_1(N) = 0.4(0.2) = 0.08.
   \] Para la segunda observación \(O_N\), aplicando la
   Ecuación~\ref{eq-forward-recursion}: \[
@@ -2068,13 +2129,13 @@ distribución inicial \(\pi = (0.6, 0.4)^\top\) y la secuencia observada
   Ecuación~\ref{eq-verosimilitud-total}) resulta
   \(\mathbb{P}(Y \mid \lambda) = 0.0456 + 0.1312 = 0.1768\).
 \item
-  \textbf{Cálculo Backward:} Partiendo de
+  \textbf{Cálculo Backward:} partiendo de
   \(\beta_2(B) = \beta_2(N) = 1\) y aplicando la
   Ecuación~\ref{eq-backward-recursion}: \[
   \beta_1(B) = 0.8(0.1)(1) + 0.2(0.8)(1) = 0.24, \qquad \beta_1(N) = 0.3(0.1)(1) + 0.7(0.8)(1) = 0.59.
   \]
 \item
-  \textbf{Inferencia posterior:} Aplicando la
+  \textbf{Inferencia posterior:} aplicando la
   Ecuación~\ref{eq-gamma-posterior} en \(k = 1\): \[
   \gamma_1(B) = \frac{0.54(0.24)}{0.1768} \approx 0.733, \qquad \gamma_1(N) = \frac{0.08(0.59)}{0.1768} \approx 0.267.
   \]
@@ -2082,7 +2143,7 @@ distribución inicial \(\pi = (0.6, 0.4)^\top\) y la secuencia observada
 
 A pesar de registrarse una transición ruidosa de blanco a negro, el
 modelo pondera la evidencia sensorial con la persistencia de la matriz
-\(P\) para inferir una probabilidad posterior de aproximadamente
+\(A\) para inferir una probabilidad posterior de aproximadamente
 \(73.3\%\) de que el color verdadero inicial haya sido blanco.
 
 \begin{figure}
@@ -2106,8 +2167,9 @@ probabilidad marginal de cada estado individualmente (decodificación MAP
 puntual), en el análisis estructural de glifos suele requerirse la
 trayectoria global más probable
 \(\hat{X} = (\hat{x}_1, \dots, \hat{x}_T) \in S^T\) que maximice la
-distribución posterior conjunta (\citeproc{ref-rabiner1989}{Rabiner
-1989}):
+distribución posterior conjunta (\citeproc{ref-viterbi1967}{Viterbi
+1967}; \citeproc{ref-forney1973}{Forney 1973};
+\citeproc{ref-rabiner1989}{Rabiner 1989}):
 
 \[
 \hat{X} \in \arg\max_{x_{1:T} \in S^T} \mathbb{P}(X_{1:T} = x_{1:T} \mid Y_{1:T} = y_{1:T}, \lambda).
@@ -2124,12 +2186,14 @@ la función de valor óptimo parcial:
 \delta_k(j) := \max_{x_{1:k-1} \in S^{k-1}} \mathbb{P}(X_{1:k-1} = x_{1:k-1},\; X_k = j,\; Y_{1:k} = y_{1:k} \mid \lambda).
 \]
 
-\begin{proposition}[Principio de optimalidad de Bellman y Algoritmo de
+\begin{proposition}[Principio de optimalidad y Algoritmo de
 Viterbi]\protect\hypertarget{prp-algoritmo-viterbi}{}\label{prp-algoritmo-viterbi}
 
 Las cantidades \(\{\delta_k(j)\}\) y los punteros de argumento óptimo
 \(\{\psi_k(j)\}\) satisfacen la siguiente recurrencia de programación
-dinámica en complejidad \(\mathcal{O}(N^2 T)\):
+dinámica en complejidad \(\mathcal{O}(N^2 T)\)
+(\citeproc{ref-viterbi1967}{Viterbi 1967};
+\citeproc{ref-forney1973}{Forney 1973}):
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -2144,7 +2208,7 @@ dinámica en complejidad \(\mathcal{O}(N^2 T)\):
   \delta_k(j) = \left(\max_{i \in S} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr]\right) e_{j, y_k}, \qquad \psi_k(j) \in \arg\max_{i \in S} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr].
   }\end{equation}
 \item
-  \textbf{Terminación y reconstrucción (\emph{Backtracking}):} \[
+  \textbf{Terminación y reconstrucción (\emph{backtracking}):} \[
   \hat{x}_T \in \arg\max_{i \in S} \delta_T(i), \qquad \hat{x}_k = \psi_{k+1}(\hat{x}_{k+1}) \quad \text{para } k = T-1, T-2, \dots, 1.
   \]
 \end{enumerate}
@@ -2166,9 +2230,9 @@ Ecuación~\ref{eq-factorizacion-conjunta}:
 \[
 \begin{aligned}
 \delta_k(j)
-&= \max_{i \in S} \max_{x_{1:k-2} \in S^{k-2}} \Bigl[ \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda)\, p_{ij}(\Delta t_k)\, e_{j, y_k} \Bigr] \\
+&= \max_{i \in S} \max_{x_{1:k-2} \in S^{k-2}} \left[ \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda)\, p_{ij}(\Delta t_k)\, e_{j, y_k} \right] \\
 &= \left( \max_{i \in S} \left[ \left( \max_{x_{1:k-2} \in S^{k-2}} \mathbb{P}(X_{1:k-2} = x_{1:k-2},\; X_{k-1} = i,\; Y_{1:k-1} = y_{1:k-1} \mid \lambda) \right) p_{ij}(\Delta t_k) \right] \right) e_{j, y_k} \\
-&= \left( \max_{i \in S} \bigl[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\bigr] \right) e_{j, y_k}.
+&= \left( \max_{i \in S} \left[\delta_{k-1}(i)\, p_{ij}(\Delta t_k)\right] \right) e_{j, y_k}.
 \end{aligned}
 \]
 
@@ -2196,10 +2260,9 @@ adoptando la convención \(\log 0 = -\infty\).
 \section{Estimación de Parámetros}\label{estimaciuxf3n-de-paruxe1metros}
 
 En la aplicación práctica sobre el alfabeto náhuatl, los parámetros
-\(\lambda = (\pi, Q, E)\) ---o su contraparte discretizada
-\(\lambda = (\pi, A, E)\)--- asociados a cada clase de glifo \(c\) son
-desconocidos y deben inferirse a partir de un conjunto de \(R\)
-secuencias de entrenamiento condicionalmente independientes
+\(\lambda = (\pi, A, E) \in \Lambda\) asociados a cada clase de glifo
+\(c\) son desconocidos y deben inferirse a partir de un conjunto de
+\(R\) secuencias de entrenamiento condicionalmente independientes
 \(\mathcal{D}_c = \{Y^{(1)}, Y^{(2)}, \dots, Y^{(R)}\}\), donde cada
 \(Y^{(r)} = (y_1^{(r)}, \dots, y_{T_r}^{(r)}) \in O^{T_r}\), mediante el
 principio de máxima verosimilitud:
@@ -2214,20 +2277,24 @@ involucra el logaritmo de una suma sobre \(N^{T_r}\) configuraciones
 latentes no observables, la función de log-verosimilitud es en general
 no cóncava y carece de una solución analítica cerrada. En consecuencia,
 la optimización se aborda mediante métodos iterativos de ascenso sobre
-cotas inferiores (\citeproc{ref-rabiner1989}{Rabiner 1989}).
+cotas inferiores (\citeproc{ref-baum1970}{Baum et~al. 1970};
+\citeproc{ref-dempster1977}{Dempster, Laird, y Rubin 1977};
+\citeproc{ref-rabiner1989}{Rabiner 1989}).
 
 \subsection{El algoritmo de Expectation-Maximization
 (Baum-Welch)}\label{el-algoritmo-de-expectation-maximization-baum-welch}
 
-El algoritmo de \textbf{Baum-Welch} constituye una especialización del
-método general \emph{Expectation-Maximization} (EM) para Modelos Ocultos
-de Markov. Para simplificar la exposición, se deduce primero la
-iteración para una única secuencia \(Y = y_{1:T}\) (con pasos unitarios
-discretos \(A = [a_{ij}]\)) y se presenta luego su extensión inmediata a
-múltiples secuencias independientes \(\mathcal{D}_c\) y al régimen
-continuo.
+El algoritmo de \textbf{Baum-Welch} (\citeproc{ref-baum1970}{Baum et~al.
+1970}) constituye una especialización del método general
+\emph{Expectation-Maximization} (EM) formalizado por Dempster, Laird, y
+Rubin (\citeproc{ref-dempster1977}{1977}) para modelos con variables
+latentes. Para simplificar la exposición, se deduce primero la iteración
+para una única secuencia \(Y = y_{1:T}\) (con paso espacial uniforme
+\(\Delta t = 1\) y matriz \(A = [a_{ij}]\)) y se presenta luego su
+extensión inmediata a múltiples secuencias independientes
+\(\mathcal{D}_c\) y al régimen continuo.
 
-Definamos la probabilidad posterior conjunta de efectuar la transición
+Se define la probabilidad posterior conjunta de efectuar la transición
 del estado \(i\) en el paso \(k\) al estado \(j\) en el paso \(k+1\)
 dada toda la observación \(Y\):
 
@@ -2248,11 +2315,12 @@ consistencia \(\sum_{j \in S} \xi_k(i, j) = \gamma_k(i)\) para todo
 \(k \in \{1, \dots, T-1\}\).
 
 Partiendo de una inicialización \(\lambda^{(0)} \in \Lambda\), cada
-iteración \(n \to n + 1\) del algoritmo alterna dos etapas:
+iteración \(n \to n + 1\) del algoritmo alterna dos etapas (véase la
+Figura~\ref{fig-ME}):
 
 \begin{itemize}
 \item
-  \textbf{Paso \(E\) (\emph{Expectation}):} Con el parámetro vigente
+  \textbf{Paso \(E\) (\emph{Expectation}):} con el parámetro vigente
   \(\lambda^{(n)}\), se ejecutan las recurrencias Forward
   (Ecuación~\ref{eq-forward-recursion}) y Backward
   (Ecuación~\ref{eq-backward-recursion}) para calcular las estadísticas
@@ -2262,7 +2330,7 @@ iteración \(n \to n + 1\) del algoritmo alterna dos etapas:
   \mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) := \mathbb{E}_{X \mid Y, \lambda^{(n)}}\bigl[\log \mathbb{P}(X, Y \mid \lambda)\bigr] = \sum_{x \in S^T} \mathbb{P}(X = x \mid Y, \lambda^{(n)}) \log \mathbb{P}(X = x, Y \mid \lambda).
   \]
 \item
-  \textbf{Paso \(M\) (\emph{Maximization}):} Se actualiza el modelo
+  \textbf{Paso \(M\) (\emph{Maximization}):} se actualiza el modelo
   resolviendo el problema de optimización cóncava restringida: \[
   \lambda^{(n+1)} \in \arg\max_{\lambda \in \Lambda} \mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr).
   \]
@@ -2272,9 +2340,10 @@ iteración \(n \to n + 1\) del algoritmo alterna dos etapas:
 Baum-Welch]\protect\hypertarget{thm-monotonicidad-em}{}\label{thm-monotonicidad-em}
 
 Sea \(\{\lambda^{(n)}\}_{n \ge 0} \subseteq \Lambda\) la sucesión de
-parámetros generada por el algoritmo EM. Para todo \(n \ge 0\) tal que
-\(\mathbb{P}(Y \mid \lambda^{(n)}) > 0\), cualquier parámetro
-\(\lambda \in \Lambda\) que satisfaga
+parámetros generada por el algoritmo EM
+(\citeproc{ref-dempster1977}{Dempster, Laird, y Rubin 1977}). Para todo
+\(n \ge 0\) tal que \(\mathbb{P}(Y \mid \lambda^{(n)}) > 0\), cualquier
+parámetro \(\lambda \in \Lambda\) que satisfaga
 \(\mathcal{Q}(\lambda, \lambda^{(n)}) \ge \mathcal{Q}(\lambda^{(n)}, \lambda^{(n)})\)
 verifica:
 
@@ -2313,7 +2382,7 @@ en \(\lambda\):
 \[
 \begin{aligned}
 \log \mathbb{P}(Y \mid \lambda) - \log \mathbb{P}(Y \mid \lambda^{(n)})
-&= \Bigl[\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) - \mathcal{Q}\bigl(\lambda^{(n)}, \lambda^{(n)}\bigr)\Bigr] \\
+&= \left[\mathcal{Q}\bigl(\lambda, \lambda^{(n)}\bigr) - \mathcal{Q}\bigl(\lambda^{(n)}, \lambda^{(n)}\bigr)\right] \\
 &\quad + \sum_{x \in S^T} q^{(n)}(x) \log \frac{\mathbb{P}(X = x \mid Y, \lambda^{(n)})}{\mathbb{P}(X = x \mid Y, \lambda)}.
 \end{aligned}
 \]
@@ -2340,8 +2409,9 @@ luego convergente en \(\mathbb{R}\).
 En el modelo discretizado \(\lambda = (\pi, A, E)\) con pasos uniformes
 \(\Delta t = 1\), siempre que las ocupaciones esperadas en los
 denominadores sean estrictamente positivas, el maximizador único de
-\(\mathcal{Q}(\lambda, \lambda^{(n)})\) sobre \(\Lambda\) viene dado
-por:
+\(\mathcal{Q}(\lambda, \lambda^{(n)})\) sobre \(\Lambda\) viene dado por
+(\citeproc{ref-baum1970}{Baum et~al. 1970};
+\citeproc{ref-rabiner1989}{Rabiner 1989}):
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -2356,7 +2426,7 @@ por:
   a_{ij}^{(n+1)} = \frac{\sum_{k=1}^{T-1} \xi_k^{(n)}(i, j)}{\sum_{k=1}^{T-1} \gamma_k^{(n)}(i)}, \qquad \forall\, i, j \in S.
   }\end{equation}
 \item
-  \textbf{Actualización de la matriz de emisión categórica:} Para cada
+  \textbf{Actualización de la matriz de emisión categórica:} para cada
   estado \(i \in S\) y cada símbolo \(v_m \in O\) (\(m = 1, \dots, M\)):
   \begin{equation}\phantomsection\label{eq-em-emision}{
   e_{im}^{(n+1)} = \frac{\sum_{k=1}^{T} \gamma_k^{(n)}(i)\, \mathbf{1}_{\{y_k = v_m\}}}{\sum_{k=1}^{T} \gamma_k^{(n)}(i)},
@@ -2418,9 +2488,9 @@ Ecuación~\ref{eq-em-transicion}. Como la función
 positiva del símplice definida por \(\{j : \Xi_{ij} > 0\}\), el punto
 estacionario hallado es el único maximizador global. Procediendo de modo
 idéntico con los multiplicadores de Lagrange para
-\(\pi \in \Delta_{N-1}\) (usando
+\(\pi \in \Delta^{N-1}\) (usando
 \(\sum_{i \in S} \gamma_1^{(n)}(i) = 1\)) y para cada fila
-\(e_{i\cdot} \in \Delta_{M-1}\) (usando
+\(e_{i\cdot} \in \Delta^{M-1}\) (usando
 \(\sum_{m=1}^{M} \mathbf{1}_{\{y_k = v_m\}} = 1\)) se obtienen las
 fórmulas de actualización de \(\pi_i^{(n+1)}\) y la
 Ecuación~\ref{eq-em-emision}.
@@ -2430,31 +2500,52 @@ Cuando se dispone de un conjunto de \(R\) secuencias de entrenamiento
 independientes \(\mathcal{D}_c = \{Y^{(1)}, \dots, Y^{(R)}\}\), la
 función auxiliar total es la suma
 \(\mathcal{Q}(\lambda, \lambda^{(n)}) = \sum_{r=1}^{R} \mathcal{Q}^{(r)}(\lambda, \lambda^{(n)})\),
-por lo que el mismo argumento de multiplicadores de Lagrange produce:
+por lo que el mismo argumento de multiplicadores de Lagrange produce las
+ecuaciones de reestimación multimuestra:
 
-\[
+\begin{equation}\phantomsection\label{eq-em-multimuestra}{
 \pi_i^{(n+1)} = \frac{1}{R} \sum_{r=1}^{R} \gamma_1^{(r, n)}(i), \qquad
 a_{ij}^{(n+1)} = \frac{\sum_{r=1}^{R} \sum_{k=1}^{T_r - 1} \xi_k^{(r, n)}(i, j)}{\sum_{r=1}^{R} \sum_{k=1}^{T_r - 1} \gamma_k^{(r, n)}(i)}, \qquad
 e_{im}^{(n+1)} = \frac{\sum_{r=1}^{R} \sum_{k=1}^{T_r} \gamma_k^{(r, n)}(i)\, \mathbf{1}_{\{y_k^{(r)} = v_m\}}}{\sum_{r=1}^{R} \sum_{k=1}^{T_r} \gamma_k^{(r, n)}(i)}.
-\]
+}\end{equation}
 
-En la formulación continua basada en la matriz generadora \(Q\), el
-estimador exacto por EM requiere evaluar las expectativas condicionales
-del número de saltos instantáneos y de los tiempos de permanencia
-continuos dentro de cada intervalo \([t_k, t_{k+1}]\). No obstante, en
-el régimen de muestreo fino donde \(\Delta t_k \|Q\|_\infty \ll 1\) (de
-modo que la probabilidad de que ocurran dos o más saltos latentes en un
-mismo intervalo es de orden \(o(\Delta t_k)\)), el desarrollo de primer
-orden \(P(\Delta t_k) = I + Q\Delta t_k + o(\Delta t_k)\) motiva la
-regla de actualización aproximada de las tasas fuera de la diagonal:
+En la extensión continua basada en la matriz generadora \(Q\), el
+estimador exacto por EM para procesos de salto observados discretamente
+requiere calcular las esperanzas condicionales del número de saltos
+instantáneos y de los tiempos de permanencia continuos dentro de cada
+intervalo \([t_k, t_{k+1}]\) de longitud
+\(\Delta t_{k+1} = t_{k+1} - t_k\) (\citeproc{ref-bladt2005}{Bladt y
+Sørensen 2005}). En el régimen particular de muestreo fino donde
+\(\Delta t_{k+1}\|Q\|_\infty \ll 1\) (de modo que la probabilidad de que
+ocurran dos o más saltos latentes dentro de \([t_k, t_{k+1}]\) es de
+orden \(o(\Delta t_{k+1})\)), la expansión de primer orden
+\(P(\Delta t_{k+1}) = I + Q\Delta t_{k+1} + o(\Delta t_{k+1})\) motiva
+la aproximación de las tasas fuera de la diagonal:
 
 \[
-q_{ij}^{(n+1)} = \frac{\sum_{k=1}^{T-1} \xi_k^{(n)}(i, j)}{\sum_{k=1}^{T-1} \gamma_k^{(n)}(i)\,\Delta t_k} \quad (i \neq j), \qquad q_{ii}^{(n+1)} = -\sum_{j \neq i} q_{ij}^{(n+1)},
+q_{ij}^{(n+1)} = \frac{\sum_{k=1}^{T-1} \xi_k^{(n)}(i, j)}{\sum_{k=1}^{T-1} \gamma_k^{(n)}(i)\,\Delta t_{k+1}} \quad (i \neq j), \qquad q_{ii}^{(n+1)} = -\sum_{j \neq i} q_{ij}^{(n+1)},
 \]
 
-la cual preserva explícitamente las restricciones
-\(q_{ij}^{(n+1)} \ge 0\) (\(i \neq j\)) y
-\(Q^{(n+1)}\mathbf{1} = \mathbf{0}\) en cada iteración.
+la cual preserva explícitamente las restricciones de pertenencia al cono
+\(\mathcal{Q}_N\) en cada iteración.
+
+Asimismo, en el ámbito computacional con alfabetos categóricos de tamaño
+moderado (\(M = 256\)) y muestras finitas, algunos símbolos observables
+pueden no ocurrir durante el entrenamiento de una clase determinada,
+produciendo estimaciones nulas \(\hat{e}_{im} = 0\) que colapsarían la
+log-verosimilitud de evaluación a \(-\infty\) si dicho símbolo
+apareciera en validación. Para regularizar las probabilidades de emisión
+tras la convergencia de Baum-Welch, se aplica un \textbf{suavizado
+aditivo de Laplace} con constante \(\varepsilon > 0\) pequeña
+(\(\varepsilon = 10^{-6}\) en la implementación):
+
+\begin{equation}\phantomsection\label{eq-suavizado-laplace}{
+\tilde{e}_{im} = \frac{\hat{e}_{im} + \varepsilon}{1 + M\varepsilon}, \qquad \forall\, i \in S,\; m \in \{1, \dots, M\},
+}\end{equation}
+
+transformación que garantiza \(\tilde{e}_{im} > 0\) conservando
+exactamente la estocasticidad por filas
+(\(\sum_{m=1}^{M} \tilde{e}_{im} = 1\)).
 
 \begin{figure}
 
@@ -2465,12 +2556,13 @@ la cual preserva explícitamente las restricciones
 }
 
 \caption{\label{fig-ME}Esquema general del algoritmo
-Expectation--Maximization (Baum--Welch) para un Modelo Oculto de Markov.
+Expectation-Maximization (Baum-Welch) para un Modelo Oculto de Markov.
 En el Paso E se estiman las probabilidades posteriores de los estados
 ocultos y las transiciones esperadas mediante los algoritmos
-Forward--Backward. En el Paso M se actualizan iterativamente la matriz
-generadora y la matriz de emisión para maximizar la verosimilitud de las
-observaciones.}
+Forward-Backward. En el Paso M se actualizan iterativamente la
+distribución inicial \(\pi\), la matriz de transición \(A\) (o el
+generador \(Q\) en el régimen continuo) y la matriz de emisión \(E\)
+para maximizar la verosimilitud de las observaciones.}
 
 \end{figure}%
 
@@ -2484,18 +2576,19 @@ libres en la matriz de transición y habilita ciclos arbitrarios de
 retroceso espacial. Sin embargo, dado que las ventanas deslizantes
 recorren cada glifo estrictamente de izquierda a derecha, la secuencia
 de rasgos morfológicos exhibe un ordenamiento espacial unidireccional
-bien definido (\citeproc{ref-plotz2009}{Plötz y Fink 2009}).
+bien definido (\citeproc{ref-bakis1976}{Bakis 1976};
+\citeproc{ref-plotz2009}{Plötz y Fink 2009}).
 
 \begin{definition}[Topología izquierda-derecha (Modelo de
 Bakis)]\protect\hypertarget{def-topologia-bakis}{}\label{def-topologia-bakis}
 
 Se dice que un Modelo Oculto de Markov discretizado
-\(\lambda = (\pi, A, E)\) posee una \textbf{topología de Bakis} de ancho
-de banda (u orden de salto) \(\Delta \in \{1, \dots, N-1\}\) si sus
-estados latentes \(S = \{1, 2, \dots, N\}\) están ordenados
-secuencialmente de izquierda a derecha y su matriz de transición \(A\)
-es triangular superior bandeada, satisfaciendo las restricciones de
-nulidad:
+\(\lambda = (\pi, A, E)\) posee una \textbf{topología de Bakis}
+(\citeproc{ref-bakis1976}{Bakis 1976}) de ancho de banda (u orden máximo
+de salto) \(\Delta \in \{1, \dots, N-1\}\) si sus estados latentes
+\(S = \{1, 2, \dots, N\}\) están ordenados secuencialmente de izquierda
+a derecha y su matriz de transición \(A\) es triangular superior
+bandeada, satisfaciendo las restricciones de nulidad:
 
 \begin{equation}\phantomsection\label{eq-bakis-restriccion}{
 a_{ij} = 0 \quad \forall\, j < i \qquad \text{y} \qquad a_{ij} = 0 \quad \forall\, j > i + \Delta,
@@ -2507,21 +2600,30 @@ junto con la distribución inicial determinista
 
 \end{definition}
 
-Conviene precisar que, en la formulación continua, exigir que el
-generador \(Q\) sea triangular superior (\(q_{ij} = 0\) para \(j < i\))
-garantiza que \(P(t) = e^{Qt}\) sea igualmente triangular superior para
-todo \(t \ge 0\) (conservando la unidireccionalidad), mientras que la
-restricción de banda superior \(a_{ij} = 0\) para \(j > i + \Delta\) se
-impone directamente sobre la matriz de transición discretizada \(A\)
-(pues las potencias sucesivas \(Q^n\) en la
-Ecuación~\ref{eq-exponencial-matricial} propagan entradas no nulas por
-encima de la \(\Delta\)-ésima superdiagonal para \(\Delta t > 0\)
-finito).
+Conviene señalar dos precisiones. Desde el punto de vista notacional,
+\(\Delta \in \{1, \dots, N-1\}\) designa aquí el orden entero de salto
+de la banda de Bakis, distinguiéndose por contexto del símplice de
+probabilidad \(\Delta^{N-1}\) y del incremento espacial \(\Delta t\).
+Desde el punto de vista estructural, en la formulación continua exigir
+que el generador \(Q\) sea triangular superior (\(q_{ij} = 0\) para
+\(j < i\)) garantiza que \(P(t) = e^{Qt}\) conserve dicha triangularidad
+para todo \(t \ge 0\) (preservando la unidireccionalidad), mientras que
+la restricción de banda superior \(a_{ij} = 0\) para \(j > i + \Delta\)
+se impone directamente sobre la matriz discretizada \(A\) (dado que las
+potencias \(Q^n\) en la Ecuación~\ref{eq-exponencial-matricial} propagan
+entradas positivas por encima de la \(\Delta\)-ésima superdiagonal para
+\(\Delta t > 0\) finito).
 
-Con \(\Delta = 2\) (configuración estándar de Bakis), el número de
-grados de libertad en la matriz de transición se reduce de \(N(N - 1)\)
-a \(2N - 3\) (para \(N \ge 2\)), y desde cualquier estado
-\(i \le N - 2\) el modelo únicamente puede:
+Con \(\Delta = 2\) (configuración estándar de Bakis) y \(N \ge 2\), la
+matriz de transición \(A\) reduce sus entradas activas no nulas a
+\(3N - 3\) y sus grados de libertad (parámetros libres independientes
+sujetos a suma unitaria por fila) de \(N(N - 1)\) a \(2N - 3\). Sumando
+los \(N(M - 1)\) parámetros libres de la matriz de emisión \(E\) (con
+\(\pi\) fijo), cada modelo de clase posee exactamente
+\((2N - 3) + N(M - 1)\) parámetros libres (por ejemplo,
+\(9 + 1{,}530 = 1{,}539\) parámetros libres por clase cuando \(N = 6\) y
+\(M = 256\)). Desde cualquier estado \(i \le N - 2\), el modelo
+únicamente puede:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -2545,10 +2647,13 @@ proyecciones adicionales.
 Baum-Welch]\protect\hypertarget{prp-invarianza-ceros-bakis}{}\label{prp-invarianza-ceros-bakis}
 
 Sea \(\{\lambda^{(n)}\}_{n \ge 0}\) la sucesión de parámetros producida
-por las ecuaciones de reestimación de la
-Proposición~\ref{prp-reestimacion-baum-welch}. Si la inicialización
+por las ecuaciones multimuestra de la Ecuación~\ref{eq-em-multimuestra},
+suponiendo que en cada iteración los denominadores de ocupación esperada
+son estrictamente positivos
+(\(\sum_{r=1}^{R}\sum_{k=1}^{T_r-1} \gamma_k^{(r,n)}(i) > 0\) para todo
+\(i \in S\)). Si la inicialización
 \(\lambda^{(0)} = (\pi^{(0)}, A^{(0)}, E^{(0)})\) satisface
-\(\pi_i^{(0)} = 0\) o \(a_{ij}^{(0)} = 0\) (o \(e_{im}^{(0)} = 0\)) para
+\(\pi_i^{(0)} = 0\), \(a_{ij}^{(0)} = 0\) o \(e_{im}^{(0)} = 0\) para
 algún índice, entonces dicha nulidad se preserva en todas las
 iteraciones subsecuentes:
 
@@ -2576,38 +2681,47 @@ acuerdo con la Ecuación~\ref{eq-xi-transicion} (con
 \xi_k^{(r, n)}(i, j) = \frac{\alpha_k^{(r, n)}(i)\, a_{ij}^{(n)}\, e_{j, y_{k+1}^{(r)}}^{(n)}\, \beta_{k+1}^{(r, n)}(j)}{\mathbb{P}(Y^{(r)} \mid \lambda^{(n)})} = 0.
 \]
 
-Al sustituir en la Ecuación~\ref{eq-em-transicion}, el numerador se
-anula idénticamente, lo que implica \(a_{ij}^{(n+1)} = 0\). El
-razonamiento para \(\pi_i^{(0)} = 0\) es análogo:
+Al sustituir en la Ecuación~\ref{eq-em-multimuestra}, el numerador se
+anula idénticamente (mientras el denominador es positivo por hipótesis),
+lo que implica \(a_{ij}^{(n+1)} = 0\). El razonamiento para
+\(\pi_i^{(0)} = 0\) es análogo:
 \(\alpha_1^{(r, n)}(i) = \pi_i^{(n)} e_{i, y_1^{(r)}}^{(n)} = 0\)
 conlleva \(\gamma_1^{(r, n)}(i) = 0\) por la
 Ecuación~\ref{eq-gamma-posterior}, luego \(\pi_i^{(n+1)} = 0\).
 Igualmente, si \(e_{im}^{(n)} = 0\), entonces para todo \(k\) con
 \(y_k^{(r)} = v_m\) se tiene \(\alpha_k^{(r, n)}(i) = 0\), luego
 \(\gamma_k^{(r, n)}(i)\,\mathbf{1}_{\{y_k^{(r)} = v_m\}} = 0\) y por la
-Ecuación~\ref{eq-em-emision} resulta \(e_{im}^{(n+1)} = 0\). En
+Ecuación~\ref{eq-em-multimuestra} resulta \(e_{im}^{(n+1)} = 0\). En
 particular, para la topología de Bakis, la condición
 \(a_{Nj}^{(0)} = 0\) para todo \(j \neq N\) implica \(a_{Nj}^{(n)} = 0\)
-para \(j \neq N\), lo cual fuerza \(a_{NN}^{(n)} = 1\) por
-estocasticidad de la última fila.
+para todo \(j \neq N\), lo cual fuerza \(a_{NN}^{(n)} = 1\) por
+estocasticidad de la última fila (siempre que la ocupación esperada
+acumulada en el estado \(N\) antes del paso final sea estrictamente
+positiva).
 \end{proof}
 
 Esta propiedad garantiza que el entrenamiento por máxima verosimilitud
 conserve estrictamente la morfología unidireccional de Bakis y mitigue
-de forma sustancial el sobreajuste en escenarios de escasez muestral.
+el riesgo de sobreajuste en escenarios de escasez muestral.
 
-Finalmente, dado que los estimadores de máxima verosimilitud
-\(\hat{\lambda}_c\) obtenidos en regímenes de muestras finitas presentan
-variabilidad muestral cuya distribución asintótica resulta difícil de
-evaluar analíticamente en modelos latentes no regulares, este marco
-probabilístico se complementa mediante \textbf{remuestreo bootstrap no
-paramétrico} (\citeproc{ref-efron1994}{Efron y Tibshirani 1994}).
-Generando \(B\) réplicas independientes \(\mathcal{D}_c^{*(b)}\)
-(\(b = 1, \dots, B\)) mediante muestreo aleatorio con reemplazo sobre el
-conjunto de secuencias de entrenamiento \(\mathcal{D}_c\), se reestiman
-los modelos \(\hat{\lambda}_c^{*(b)}\) para construir distribuciones
-empíricas de log-verosimilitud, estimaciones de error estándar e
-intervalos de confianza sobre las métricas de clasificación del sistema.
+Finalmente, para cuantificar la incertidumbre estadística de las
+métricas de desempeño en regímenes de muestras finitas sin imponer
+supuestos paramétricos sobre la distribución del error de clasificación,
+este marco se complementa con \textbf{remuestreo \emph{bootstrap} no
+paramétrico} (\citeproc{ref-efron1994}{Efron y Tibshirani 1994}). Con el
+fin de construir intervalos de confianza estrictamente comparables entre
+paradigmas, se generan \(B\) réplicas con reemplazo sobre los pares de
+evaluación del conjunto de validación
+\(\{(y_i, \hat{y}_i)\}_{i=1}^{N_{\mathrm{val}}}\), estimando la
+distribución empírica de la exactitud global, su error estándar y sus
+cuantiles percentiles al \(95\%\). De manera complementaria, cuando el
+análisis requiere caracterizar adicionalmente la dispersión muestral de
+los estimadores \(\hat{\lambda}_c\), el esquema admite su extensión
+directa al remuestreo estratificado con reemplazo sobre las secuencias
+de entrenamiento \(\mathcal{D}_c^{*(b)}\)
+(\(b = 1, \dots, B_{\mathrm{train}}\)) con reestimación de los modelos
+\(\hat{\lambda}_c^{*(b)}\), permitiendo evaluar la variabilidad de las
+matrices de transición y de las log-verosimilitudes estimadas.
 
 \bookmarksetup{startatroot}
 
@@ -5135,7 +5249,7 @@ conjuntamente sobre el lote y las \(H'W'\) posiciones espaciales
 \begin{equation}\phantomsection\label{eq-bn-stats}{
 \mu_{\mathcal{B}, f} = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} Z^{(n)}(i, j, f),
 \qquad
-\sigma_{\mathcal{B}, f}^2 = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} \Bigl(Z^{(n)}(i, j, f) - \mu_{\mathcal{B}, f}\Bigr)^2.
+\sigma_{\mathcal{B}, f}^2 = \frac{1}{M_{\mathcal{B}}} \sum_{n=1}^{B} \sum_{i=1}^{H'} \sum_{j=1}^{W'} \left(Z^{(n)}(i, j, f) - \mu_{\mathcal{B}, f}\right)^2.
 }\end{equation}
 
 La preactivación normalizada y su transformación afín aprendible quedan
@@ -5377,73 +5491,76 @@ con datos originales limitados.
 
 \bookmarksetup{startatroot}
 
-\chapter{Base de datos}\label{base-de-datos}
-
-bibliography: Referencias.bib execute: freeze: false language:
-crossref-nte-title: ``Definición'' crossref-nte-prefix: ``Definición''
-crossref-imp-title: ``Propiedad'' crossref-imp-prefix: ``Propiedad'' ---
+\chapter{Base de Datos y
+Preprocesamiento}\label{base-de-datos-y-preprocesamiento}
 
 \section{Generación y Caracterización del Conjunto de
 Datos}\label{generaciuxf3n-y-caracterizaciuxf3n-del-conjunto-de-datos}
 
-\subsection{Inexistencia de datasets públicos y
-justificación}\label{inexistencia-de-datasets-puxfablicos-y-justificaciuxf3n}
+\subsection{Inexistencia de conjuntos de datos públicos y
+justificación}\label{inexistencia-de-conjuntos-de-datos-puxfablicos-y-justificaciuxf3n}
 
-El reconocimiento óptico de caracteres para sistemas de escritura
-indígenas, particularmente para el alfabeto náhuatl
-(Figura~\ref{fig-alfabeto-nahuatl}), presenta una limitación inicial
-crítica: la inexistencia de un conjunto de datos público, estandarizado
-y etiquetado que permita entrenar modelos estadísticos y de aprendizaje
-profundo. A diferencia de alfabetos latinos o asiáticos, que cuentan con
-repositorios ampliamente documentados ---como MNIST o EMNIST
-(\citeproc{ref-cohen2017}{Cohen et~al. 2017})---, el dominio de los
-glifos náhuatl carece de recursos computacionales de código abierto.
-
-\begin{figure}
-
-\centering{
-
-\includegraphics[width=5.41667in,height=\textheight,keepaspectratio]{images/Alfabeto nahuatl.png}
-
-}
-
-\caption{\label{fig-alfabeto-nahuatl}Glifos del alfabeto náhuatl. Este
-alfabeto consta de 18 caracteres, para los cuales se emplean etiquetas
-del alfabeto latino para su manipulación computacional. Adaptado de
-Kanakue (s.f.).}
-
-\end{figure}%
+El reconocimiento óptico de caracteres aplicado a sistemas de escritura
+indígenas, y en particular a los 18 grafemas del \emph{Abecedario
+Provisional Náhuatl} presentados en la Figura~\ref{fig-abcnauatl},
+enfrenta una limitación inicial crítica: la inexistencia de un conjunto
+de datos público, estandarizado y etiquetado que permita entrenar y
+evaluar modelos probabilísticos y de aprendizaje profundo
+(\citeproc{ref-can2018}{Can, Odobez, y Gatica-Perez 2018}). A diferencia
+de los alfabetos latinos o de los dígitos arábigos, que cuentan con
+repositorios ampliamente documentados ---como MNIST
+(\citeproc{ref-lecun1998}{LeCun et~al. 1998}) o EMNIST
+(\citeproc{ref-cohen2017}{Cohen et~al. 2017})---, el repertorio glífico
+náhuatl carece de colecciones digitales de código abierto.
 
 Ante esta carencia, fue necesario construir un conjunto de datos propio.
-La decisión de generar un dataset sintético controlado se fundamenta en
-dos razones principales:
+La decisión de generar un conjunto sintético controlado (\emph{data
+augmentation} sistemático) (\citeproc{ref-shorten2019}{Shorten y
+Khoshgoftaar 2019}) se fundamenta en dos razones principales:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Volumen de datos:} proporcionar un número suficiente de
-  ejemplos por clase para evitar el sobreajuste en arquitecturas de alta
-  capacidad como las redes neuronales convolucionales.
+  \textbf{Volumen y balance muestral:} proporcionar un número suficiente
+  y equilibrado de instancias por clase para mitigar el sobreajuste en
+  arquitecturas de alta capacidad paramétrica como las redes neuronales
+  convolucionales.
 \item
-  \textbf{Variabilidad controlada:} introducir deformaciones geométricas
-  y perturbaciones estocásticas que permitan evaluar la capacidad de
-  generalización ante las irregularidades presentes en documentos
-  históricos reales (desalineación, degradación de tinta y variabilidad
-  del trazo).
+  \textbf{Variabilidad morfológica controlada:} introducir
+  transformaciones geométricas y perturbaciones estocásticas que emulen
+  las irregularidades presentes en documentos manuscritos e históricos
+  (desalineación, variaciones de escala, difusión de tinta y ruido de
+  digitalización).
 \end{enumerate}
 
 \subsection{Diseño de las plantillas base y morfología del glifo
 náhuatl}\label{diseuxf1o-de-las-plantillas-base-y-morfologuxeda-del-glifo-nuxe1huatl}
 
-Inicialmente, se diseñaron de forma manual y vectorial 25 plantillas
-base por cada uno de los 18 caracteres. Este diseño se fundamentó en el
-análisis morfológico de los glifos, los cuales combinan trazos curvos,
-segmentos rectos, puntos diacríticos aislados y bucles cerrados. La
-representación base se normalizó a una cuadrícula monocromática de
-\(28 \times 28\) píxeles, preservando la proporción y densidad de tinta
-característica, estableciendo así un punto de partida topológicamente
-válido para la posterior aumentación de datos.
+Para capturar tanto la forma canónica de cada carácter como la
+dispersión caligráfica propia del trazo manual, el conjunto de datos se
+construyó a partir de dos fuentes complementarias de plantillas base por
+cada una de las 18 clases:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Plantillas ideales canónicas (\(1\) por clase, \(18\) en
+  total):} versiones vectoriales limpias y de alta regularidad
+  geométrica correspondientes a cada grafema del repertorio de la
+  Figura~\ref{fig-abcnauatl}.
+\item
+  \textbf{Plantillas manuales (\(25\) por clase, \(450\) en total):}
+  trazos diseñados manualmente incorporando variaciones naturales en
+  curvatura, proporción, bucles cerrados y ubicación de puntos
+  diacríticos.
+\end{itemize}
+
+Todas las plantillas base se discretizaron y normalizaron sobre una
+cuadrícula monocromática de \(28 \times 28\) píxeles preservando la
+relación de aspecto y la densidad de tinta característica, tal como se
+ilustra en la Figura~\ref{fig-plantillas} para el grafema asociado al
+fonema \(/e/\) (\emph{etl}).
 
 \begin{figure}
 
@@ -5460,13 +5577,17 @@ base.}
 
 \end{figure}%
 
-\section{Transformaciones Geométricas y Estocásticas (Data
-Augmentation)}\label{transformaciones-geomuxe9tricas-y-estocuxe1sticas-data-augmentation}
+\section{\texorpdfstring{Transformaciones Geométricas y Estocásticas
+(\emph{Data
+Augmentation})}{Transformaciones Geométricas y Estocásticas (Data Augmentation)}}\label{transformaciones-geomuxe9tricas-y-estocuxe1sticas-data-augmentation}
 
-Para emular las condiciones de documentos históricos y variaciones
-caligráficas, se aplicaron transformaciones estocásticas a las
-plantillas base. A cada una de las 25 muestras iniciales se le generaron
-90 variantes, conformando un conjunto diverso y balanceado.
+Para emular las condiciones de documentos históricos y la variabilidad
+caligráfica sin alterar la identidad semántica de los grafemas, se
+aplicó un esquema controlado de aumentación sintética sobre ambas
+fuentes de plantillas (\citeproc{ref-shorten2019}{Shorten y Khoshgoftaar
+2019}). En el caso de las \(25\) plantillas manuales por clase, se
+generaron \(90\) variantes estocásticas por plantilla, como se
+esquematiza en la Figura~\ref{fig-dataset-augmentation}.
 
 \begin{figure}
 
@@ -5477,33 +5598,58 @@ plantillas base. A cada una de las 25 muestras iniciales se le generaron
 }
 
 \caption{\label{fig-dataset-augmentation}Proceso de aumentación de datos
-aplicado a cada una de las 25 plantillas por clase para generar 90
-variantes mediante rotación, traslación, distorsión elástica, cambio de
-escala y ruido aditivo.}
+aplicado a cada una de las 25 plantillas manuales por clase para generar
+90 variantes mediante rotación, traslación, distorsión elástica, cambio
+de escala y ruido aditivo.}
 
 \end{figure}%
 
-\subsection{Aplicación de grupos de Lie en transformaciones
-afines}\label{aplicaciuxf3n-de-grupos-de-lie-en-transformaciones-afines}
+\subsection{\texorpdfstring{Transformaciones afines en
+\(\mathrm{Aff}(2)\) y distorsiones
+locales}{Transformaciones afines en \textbackslash mathrm\{Aff\}(2) y distorsiones locales}}\label{transformaciones-afines-en-mathrmaff2-y-distorsiones-locales}
 
-Las transformaciones geométricas aplicadas (rotación, traslación y
-escalamiento) se formalizan como acciones del grupo afín
-\(\mathrm{Aff}(2)\) sobre el dominio bidimensional de la imagen. Una
-transformación afín se expresa como:
+Las transformaciones geométricas rígidas y de escala aplicadas sobre el
+dominio bidimensional de la imagen (rotación, escalamiento y traslación)
+corresponden a acciones del grupo afín bidimensional
+\(\mathrm{Aff}(2)\):
 
-\begin{equation}\phantomsection\label{eq-transformacion-afin}{\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} s_x \cos\theta & -s_y \sin\theta \\ s_x \sin\theta & s_y \cos\theta \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} t_x \\ t_y \end{pmatrix},}\end{equation}
+\begin{equation}\phantomsection\label{eq-transformacion-afin}{
+\begin{pmatrix}
+x' \\
+y'
+\end{pmatrix}
+=
+\begin{pmatrix}
+s_x \cos\theta & -s_y \sin\theta \\
+s_x \sin\theta & s_y \cos\theta
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
++
+\begin{pmatrix}
+t_x \\
+t_y
+\end{pmatrix},
+}\end{equation}
 
 donde \(\theta\) representa el ángulo de rotación, \((t_x, t_y)\) el
 vector de traslación y \((s_x, s_y)\) los factores de escalamiento. En
-la implementación práctica se emplearon parámetros aleatorios acotados
----por ejemplo, \(\theta \sim \mathcal{U}(-\pi/12, \pi/12)\)--- para
-preservar la identidad topológica y semántica de cada glifo.
+la generación práctica se muestrearon parámetros aleatorios acotados en
+la Ecuación~\ref{eq-transformacion-afin} (por ejemplo,
+\(\theta \sim \mathcal{U}(-\pi/12, \pi/12)\)) evitando reflexiones
+especulares para preservar la orientación y validez semántica de cada
+glifo. De forma complementaria, se incorporaron pequeñas distorsiones
+elásticas no lineales (campos de desplazamiento suaves) para reproducir
+curvaturas locales irregulares propias de la escritura manual.
 
-\subsection{Modelado de ruido y
-degradación}\label{modelado-de-ruido-y-degradaciuxf3n}
+\subsection{Modelado de ruido y degradación
+documental}\label{modelado-de-ruido-y-degradaciuxf3n-documental}
 
-Para simular la naturaleza física del papel histórico y la tinta, se
-inyectaron perturbaciones estocásticas adicionales:
+Con el propósito de reproducir las condiciones físicas del papel
+histórico y del proceso de digitalización, se inyectaron perturbaciones
+estocásticas adicionales sobre las imágenes transformadas:
 
 \begin{itemize}
 \tightlist
@@ -5512,295 +5658,364 @@ inyectaron perturbaciones estocásticas adicionales:
   \(\varepsilon \sim \mathcal{N}(0, \sigma^2)\) para emular
   imperfecciones del sensor óptico de escaneo.
 \item
-  \textbf{Degradación de bordes:} aplicación de un filtro de suavizado
-  gaussiano leve para simular la difusión o ``sangrado'' de la tinta
-  sobre soporte poroso.
+  \textbf{Degradación y engrosamiento de bordes:} aplicación aleatoria
+  de suavizado gaussiano leve y operaciones morfológicas (como
+  dilatación) para simular variaciones en la presión del instrumento de
+  escritura y la difusión («sangrado») de tinta sobre soporte poroso.
 \end{itemize}
 
-\subsection{Análisis estadístico del dataset
-resultante}\label{anuxe1lisis-estaduxedstico-del-dataset-resultante}
+\subsection{Composición y balance estadístico del conjunto de datos
+resultante}\label{composiciuxf3n-y-balance-estaduxedstico-del-conjunto-de-datos-resultante}
 
-El conjunto de datos final (\texttt{dataset\_hibrido\_final}) se
-conformó integrando dos fuentes sintéticas complementarias para cada una
-de las 18 clases:
+El conjunto de datos consolidado (\texttt{dataset\_hibrido\_final})
+integra las dos subcolecciones sintéticas para cada una de las \(18\)
+clases:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Perturbaciones morfológicas sobre plantillas ideales (250
-  imágenes por clase):} generadas a partir de 18 imágenes base limpias
-  de los glifos mediante combinaciones aleatorias de degradación,
+  \textbf{Perturbaciones morfológicas sobre plantillas ideales (\(250\)
+  imágenes por clase):} generadas a partir de la plantilla canónica
+  limpia de cada glifo mediante combinaciones aleatorias de suavizado,
   dilatación y ruido gaussiano.
 \item
-  \textbf{Aumentación sobre dibujos manuales (2,250 imágenes por
-  clase):} obtenidas al generar 90 variantes afines y estocásticas a
-  partir de las 25 plantillas trazadas a mano
-  (\(25 \times 90 = 2{,}250\)).
+  \textbf{Aumentación sobre plantillas manuales (\(2{,}250\) imágenes
+  por clase):} obtenidas al generar \(90\) variantes geométricas y
+  estocásticas a partir de cada una de las \(25\) plantillas trazadas a
+  mano (\(25 \times 90 = 2{,}250\)).
 \end{itemize}
 
-La integración de ambos subconjuntos produce un total de
+La integración de ambos subconjuntos produce exactamente
 \(18 \times 2{,}500 = 45{,}000\) imágenes monocromáticas normalizadas a
 \(28 \times 28\) píxeles (\(36{,}000\) para entrenamiento y \(9{,}000\)
-para validación bajo la partición \(80\% - 20\%\)). Este balance exacto
-entre clases evita sesgos hacia categorías mayoritarias y obliga tanto
-al HMM como a la CNN a aprender las invariantes morfológicas de cada
-glifo. Los \emph{scripts} completos de generación y preprocesamiento se
-encuentran disponibles en el repositorio de GitHub del proyecto.
+para validación bajo la partición estratificada \(80\%/20\%\), con
+\(500\) instancias de validación por clase). Este balance exacto evita
+sesgos hacia categorías mayoritarias. Los \emph{scripts} completos de
+generación y preprocesamiento se encuentran disponibles en el
+repositorio del proyecto
+(\url{https://github.com/maribecrurod-art/TESIS-Q}).
 
-\section{Carga y Organización de los Datos (Pipeline
-CNN)}\label{carga-y-organizaciuxf3n-de-los-datos-pipeline-cnn}
+\section{Carga y Organización de los Datos (Flujo
+CNN)}\label{carga-y-organizaciuxf3n-de-los-datos-flujo-cnn}
 
-Para garantizar una comparación experimental estrictamente equitativa,
-tanto la CNN como el HMM operan exactamente sobre las mismas rutas de
-archivos, a una resolución unificada de \(28 \times 28\) píxeles en
-escala de grises y con inversión de polaridad (fondo negro, tinta blanca
-normalizada en \([0, 1]\)).
+Para asegurar la consistencia experimental entre paradigmas, tanto la
+CNN como el HMM operan sobre la misma lista ordenada determinísticamente
+de archivos, con resolución unificada de \(28 \times 28\) píxeles en
+escala de grises (redimensionados mediante interpolación por área),
+normalización de intensidades en \([0, 1]\) e inversión automática de
+polaridad cuando la intensidad media excede \(0.5\) (garantizando fondo
+próximo a \(0\) y trazo activo próximo a \(1\)).
 
-La partición entrenamiento-validación (\(80\% - 20\%\), equivalente a
-\(36{,}000\) y \(9{,}000\) imágenes) se realiza de forma estratificada y
-reproducible sobre la lista ordenada de rutas mediante
-\texttt{train\_test\_split} (\texttt{random\_state=123}).
-Posteriormente, el flujo de la CNN construye los conjuntos mediante
-\texttt{tf.data.Dataset.from\_tensor\_slices}, aplicando almacenamiento
-en caché (\texttt{cache}) y precarga (\texttt{prefetch}) para acelerar
-el entrenamiento en GPU, además de aumentación \emph{en línea}
-(rotación, escala y traslación ligeras) exclusivamente sobre el conjunto
-de entrenamiento. La implementación completa se detalla en la Sección
-7.2.
+La partición entrenamiento-validación (\(80\%/20\%\), equivalente a
+\(36{,}000\) y \(9{,}000\) imágenes) se efectúa de forma estratificada y
+reproducible mediante \texttt{train\_test\_split} de
+\texttt{scikit-learn} (\citeproc{ref-pedregosa2011}{Pedregosa et~al.
+2011}) con semilla \texttt{random\_state\ =\ 123}. A partir de esas
+listas compartidas, el flujo de datos de la CNN construye objetos
+\texttt{tf.data.Dataset} en TensorFlow (\citeproc{ref-abadi2016}{Abadi
+et~al. 2016}), aplicando almacenamiento en caché (\texttt{cache}),
+mezclado completo en entrenamiento (\texttt{shuffle}), agrupamiento por
+lotes (\texttt{batch}) y precarga (\texttt{prefetch}), además de una
+etapa ligera de aumentación en línea (rotación \(\pm 5\%\), escalamiento
+\(\pm 10\%\) y traslación \(\pm 5\%\)) exclusivamente sobre el conjunto
+de entrenamiento. La implementación completa del flujo convolucional se
+detalla en la Sección~\ref{sec-implementacion-cnn}.
 
-Dado que los glifos del alfabeto náhuatl se distinguen por su geometría
-estructural y no por información cromática, el uso de un único canal
-(\(C = 1\)) reduce la dimensionalidad de entrada sin pérdida de
-información discriminativa.
+Dado que los glifos del alfabeto náhuatl se discriminan por su
+estructura geométrica y no por información cromática, el uso de un único
+canal (\(C = 1\)) reduce la dimensionalidad del tensor de entrada
+(\(X \in [0, 1]^{28 \times 28 \times 1}\)) sin pérdida de información
+relevante.
 
 \section{\texorpdfstring{Mapeo Dimensional: De
-\(\mathbb{R}^{28 \times 28}\) a \(O^T\) (Pipeline
-HMM)}{Mapeo Dimensional: De \textbackslash mathbb\{R\}\^{}\{28 \textbackslash times 28\} a O\^{}T (Pipeline HMM)}}\label{mapeo-dimensional-de-mathbbr28-times-28-a-ot-pipeline-hmm}
+\(\mathbb{R}^{28 \times 28}\) a \(O^T\) (Flujo
+HMM)}{Mapeo Dimensional: De \textbackslash mathbb\{R\}\^{}\{28 \textbackslash times 28\} a O\^{}T (Flujo HMM)}}\label{mapeo-dimensional-de-mathbbr28-times-28-a-ot-flujo-hmm}
 
-Para abordar el reconocimiento mediante un Modelo Oculto de Markov
-Categórico con topología de Bakis, cada imagen bidimensional
-\(X \in \mathbb{R}^{H \times W}\) (\(H = W = 28\)) debe proyectarse en
-una secuencia unidimensional ordenada de observaciones discretas
+Para abordar el reconocimiento mediante el \textbf{Modelo Oculto de
+Markov Categórico} con topología de Bakis formalizado en el Capítulo 2,
+cada imagen bidimensional normalizada \(X \in [0, 1]^{H \times W}\)
+(\(H = W = 28\)) debe proyectarse en una secuencia unidimensional
+ordenada de observaciones discretas
 \(Y = (y_1, y_2, \dots, y_T) \in O^T\) (\citeproc{ref-plotz2009}{Plötz y
-Fink 2009}). Dado que esta proyección conlleva una reducción dimensional
-que sacrifica vecindades bidimensionales simultáneas, la transición se
-realiza mediante extracción de rasgos estructurales sobre ventanas
-deslizantes verticales.
+Fink 2009}). Puesto que esta reducción dimensional sacrifica vecindades
+bidimensionales simultáneas, la proyección se realiza extrayendo
+descriptores estructurales sobre ventanas deslizantes verticales (cuya
+implementación completa se presenta en la
+Sección~\ref{sec-implementacion-hmm}).
 
 \begin{definition}[Operador de ventana deslizante
 vertical]\protect\hypertarget{def-ventana-deslizante}{}\label{def-ventana-deslizante}
 
-Sea \(X \in [0, 1]^{H \times W}\) una imagen normalizada con trazo
-activo (donde los píxeles de tinta tienen valores positivos tras
-invertir el fondo). El \textbf{operador de ventana deslizante vertical}
-recorre la imagen de izquierda a derecha extrayendo \(T\) submatrices
-(rebanadas verticales) de altura \(H\) y ancho \(w\) con paso
-(\emph{stride}) \(s\):
+Sea \(X \in [0, 1]^{H \times W}\) una imagen normalizada con polaridad
+de trazo activo (píxeles de tinta con intensidad positiva sobre fondo
+nulo), indexada con base cero en
+\(\{0, \dots, H-1\} \times \{0, \dots, W-1\}\). El \textbf{operador de
+ventana deslizante vertical} recorre la imagen de izquierda a derecha
+extrayendo \(T\) submatrices (rebanadas verticales) de altura \(H\) y
+ancho \(w \le W\) con desplazamiento (\emph{stride})
+\(s \in \mathbb{N}\):
 
 \begin{equation}\phantomsection\label{eq-longitud-secuencia}{
 T = \left\lfloor \frac{W - w}{s} \right\rfloor + 1.
 }\end{equation}
 
 Cada ventana \(S_t \in [0, 1]^{H \times w}\), para
-\(t \in \{1, \dots, T\}\), captura la distribución vertical del trazo en
-la \(t\)-ésima posición horizontal. Por ejemplo, para \(W = 28\),
-\(w = 4\) y \(s = 2\), se obtiene una secuencia de longitud \(T = 13\)
-pasos espaciales.
+\(t \in \{1, \dots, T\}\), captura la distribución vertical de tinta en
+la \(t\)-ésima posición horizontal.
 
 \end{definition}
 
-\section{Extracción Matemática de Rasgos Estructurales (Feature
-Engineering)}\label{extracciuxf3n-matemuxe1tica-de-rasgos-estructurales-feature-engineering}
+En el protocolo experimental (\(W = 28\), \(w = 4\) y \(s = 2\)), la
+Ecuación~\ref{eq-longitud-secuencia} produce secuencias de longitud
+exactamente \(T = 13\) pasos espaciales con un \(50\%\) de solapamiento
+entre ventanas consecutivas.
 
-Con el fin de preservar la geometría vertical del glifo dentro de cada
-ventana \(S_t\), se extraen tres descriptores morfológicos
-complementarios:
+\subsection{Extracción Matemática de Rasgos
+Estructurales}\label{extracciuxf3n-matemuxe1tica-de-rasgos-estructurales}
 
-\subsection{Cálculo del Centro de Gravedad
-Vertical}\label{cuxe1lculo-del-centro-de-gravedad-vertical}
+Para cada ventana \(S_t\), se define su masa total de tinta
+\(M_t = \sum_{i=0}^{H-1} \sum_{j=0}^{w-1} S_t(i, j)\), su perfil de
+proyección horizontal promediado por fila:
 
-El primer momento de la distribución de masa de tinta proporciona el
-centroide vertical \(\mu_y(t)\) dentro de la ventana \(S_t\). Denotando
-por \(M_t = \sum_{i=0}^{H-1} \sum_{j=0}^{w-1} S_t(i,j)\) la masa total
-de tinta en la ventana, el centroide vertical normalizado se define
-como:
+\[
+h_t(i) = \frac{1}{w} \sum_{j=0}^{w-1} S_t(i, j), \qquad i \in \{0, \dots, H-1\},
+\]
+
+y el conjunto de filas activas que superan un umbral de tinta
+\(\tau > 0\) (\(\tau = 0.25\) en la implementación):
+
+\[
+\mathcal{A}_t := \bigl\{ i \in \{0, \dots, H-1\} : h_t(i) > \tau \bigr\}.
+\]
+
+Fijado un umbral numérico de masa \(\epsilon > 0\)
+(\(\epsilon = 10^{-4}\)), una ventana se considera activa si
+\(M_t > \epsilon\) y \(\mathcal{A}_t \neq \emptyset\), y vacía (fondo
+sin trazo) en caso contrario. Con base en esta partición, se extraen
+tres descriptores morfológicos complementarios:
+
+\subsubsection{Centro de gravedad
+vertical}\label{centro-de-gravedad-vertical}
+
+El primer momento normalizado de la distribución vertical de masa de
+tinta proporciona el centroide vertical \(\mu_y(t) \in [0, 1]\) dentro
+de la ventana \(S_t\):
 
 \begin{equation}\phantomsection\label{eq-centroide-vertical}{
 \mu_y(t) =
 \begin{cases}
-\dfrac{1}{H - 1} \dfrac{\sum_{i=0}^{H-1} \sum_{j=0}^{w-1} i \cdot S_t(i,j)}{M_t}, & \text{si } M_t > \epsilon, \\[10pt]
-0.5, & \text{si } M_t \le \epsilon,
+\dfrac{1}{H - 1} \dfrac{\sum_{i=0}^{H-1} \sum_{j=0}^{w-1} i \cdot S_t(i, j)}{M_t}, & \text{si } M_t > \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0.5, & \text{en otro caso.}
 \end{cases}
 }\end{equation}
 
-donde \(\epsilon > 0\) es un umbral numérico para ventanas vacías (fondo
-sin trazo). Este descriptor captura la altura relativa del trazo a lo
-largo del eje horizontal.
+El descriptor de la Ecuación~\ref{eq-centroide-vertical} captura la
+altura relativa promedio del trazo conforme la ventana avanza
+horizontalmente sobre el glifo.
 
-\subsection{Transiciones de estado y cruces por
-cero}\label{transiciones-de-estado-y-cruces-por-cero}
+\subsubsection{Envolvente vertical (perfiles superior e
+inferior)}\label{envolvente-vertical-perfiles-superior-e-inferior}
 
-Se proyecta horizontalmente la ventana \(S_t\) sumando sus intensidades
-por fila para obtener el perfil vertical \[
-h_t(i) = \frac{1}{w} \sum_{j=0}^{w-1} S_t(i, j), \qquad i = 0, \dots, H-1,
-\]
-
-y se binariza mediante un umbral \(\tau\). El número de transiciones
-fondo-tinta \(z(t)\) se calcula contando los cambios de estado entre
-filas adyacentes:
-
-\begin{equation}\phantomsection\label{eq-transiciones-tinta}{
-z(t) = \sum_{i=0}^{H-2} \left| \mathbb{I}(h_t(i+1) > \tau) - \mathbb{I}(h_t(i) > \tau) \right|.
-}\end{equation}
-
-Este rasgo permite distinguir trazos simples de estructuras con bucles
-cerrados o trazos horizontales superpuestos (como en los glifos
-\emph{A}, \emph{Ch}, \emph{S} o \emph{Ts}).
-
-\subsection{Perfiles superior e inferior (envoltura
-convexa)}\label{perfiles-superior-e-inferior-envoltura-convexa}
-
-Para cada ventana \(S_t\) con tinta activa (\(M_t > \epsilon\)), se
-definen el \textbf{perfil superior} \(P_{\text{sup}}(t)\) y el
-\textbf{perfil inferior} \(P_{\text{inf}}(t)\) como los índices de fila
-mínimo y máximo donde la intensidad supera el umbral \(\tau\):
-
-\[
-P_{\text{sup}}(t) = \min \{ i : h_t(i) > \tau \}, \qquad P_{\text{inf}}(t) = \max \{ i : h_t(i) > \tau \}.
-\]
-
-Dado que el índice de fila crece de arriba hacia abajo
+Para caracterizar la extensión vertical local del trazo en cada paso
+\(t\), cuando la ventana es activa (\(\mathcal{A}_t \neq \emptyset\)) se
+definen el \textbf{perfil superior}
+\(P_{\text{sup}}(t) := \min \mathcal{A}_t\) y el \textbf{perfil
+inferior} \(P_{\text{inf}}(t) := \max \mathcal{A}_t\). Dado que el
+índice de fila crece de arriba hacia abajo
 (\(0 \le P_{\text{sup}}(t) \le P_{\text{inf}}(t) \le H - 1\)), el
-\textbf{espesor local de la envoltura} del carácter en el paso \(t\)
-queda definido de forma no negativa como:
+\textbf{espesor normalizado de la envolvente vertical}
+\(\Delta P(t) \in [0, 1]\) se define como:
 
 \begin{equation}\phantomsection\label{eq-espesor-envoltura}{
-\Delta P(t) = \frac{P_{\text{inf}}(t) - P_{\text{sup}}(t) + 1}{H} \in (0, 1]. 
+\Delta P(t) =
+\begin{cases}
+\dfrac{P_{\text{inf}}(t) - P_{\text{sup}}(t) + 1}{H}, & \text{si } M_t > \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0, & \text{en otro caso.}
+\end{cases}
 }\end{equation}
 
-\section{Cuantificación y Discretización del Espacio de
+La Ecuación~\ref{eq-espesor-envoltura} distingue franjas vacías
+(\(\Delta P(t) = 0\)) de trazos compactos y de estructuras abiertas que
+abarcan gran parte de la altura de la cuadrícula.
+
+\subsubsection{Transiciones de estado
+fondo-tinta}\label{transiciones-de-estado-fondo-tinta}
+
+Binarizando el perfil vertical \(h_t(i)\) mediante el umbral \(\tau\),
+el número de transiciones fondo-tinta \(z(t) \in \mathbb{Z}_{\ge 0}\)
+contabiliza los cambios de estado entre filas adyacentes:
+
+\begin{equation}\phantomsection\label{eq-transiciones-tinta}{
+z(t) =
+\begin{cases}
+\displaystyle\sum_{i=0}^{H-2} \left| \mathbf{1}_{\{h_t(i+1) > \tau\}} - \mathbf{1}_{\{h_t(i) > \tau\}} \right|, & \text{si } M_t > \epsilon \text{ y } \mathcal{A}_t \neq \emptyset, \\[10pt]
+0, & \text{en otro caso,}
+\end{cases}
+}\end{equation}
+
+donde \(\mathbf{1}_{\{\cdot\}}\) denota la función indicadora. El conteo
+de la Ecuación~\ref{eq-transiciones-tinta} aporta información sobre la
+complejidad vertical del trazo, separando segmentos simples
+(\(z(t) \le 2\)) de configuraciones con múltiples cruces verticales,
+bucles o trazos superpuestos (\(z(t) \ge 3\)).
+
+\subsection{Cuantificación y Discretización del Espacio de
 Observaciones}\label{cuantificaciuxf3n-y-discretizaciuxf3n-del-espacio-de-observaciones}
 
-Para alimentar el \textbf{Modelo Oculto de Markov Categórico}
-desarrollado en el capítulo teórico, el vector continuo de rasgos
-extraído en cada paso \(t\) debe mapearse a un alfabeto finito de
-símbolos observables \(O\).
+Para alimentar el \textbf{Modelo Oculto de Markov Categórico}, el vector
+de descriptores \(\bigl(\mu_y(t), \Delta P(t), z(t)\bigr)\) extraído en
+cada paso \(t\) debe mapearse a un alfabeto finito de símbolos
+observables \(O\).
 
-\subsection{Función de cuantificación uniforme
-(Binning)}\label{funciuxf3n-de-cuantificaciuxf3n-uniforme-binning}
+\subsubsection{\texorpdfstring{Función de cuantificación uniforme
+(\emph{binning})}{Función de cuantificación uniforme (binning)}}\label{funciuxf3n-de-cuantificaciuxf3n-uniforme-binning}
 
 Dado un rasgo continuo acotado \(v \in [v_{\min}, v_{\max}]\), se aplica
-una función de cuantificación uniforme que lo asigna a uno de \(N_b\)
-intervalos discretos \(\{0, 1, \dots, N_b - 1\}\):
+la función de cuantificación uniforme
+\(q_{N_b}: [v_{\min}, v_{\max}] \to \{0, 1, \dots, N_b - 1\}\) con
+\(N_b\) niveles discretos:
 
 \begin{equation}\phantomsection\label{eq-binning}{
-q(v) = \min\left( \left\lfloor \frac{v - v_{\min}}{v_{\max} - v_{\min}} \times N_b \right\rfloor,\; N_b - 1 \right).
+q_{N_b}(v) = \min\!\left( \left\lfloor \frac{v - v_{\min}}{v_{\max} - v_{\min}} \cdot N_b \right\rfloor,\; N_b - 1 \right).
 }\end{equation}
 
-\subsection{Codificación binaria y construcción del alfabeto de 256
-símbolos
-observables}\label{codificaciuxf3n-binaria-y-construcciuxf3n-del-alfabeto-de-256-suxedmbolos-observables}
+\subsubsection{Codificación en 8 bits y construcción del alfabeto de 256
+símbolos}\label{codificaciuxf3n-en-8-bits-y-construcciuxf3n-del-alfabeto-de-256-suxedmbolos}
 
-Para cada ventana \(S_t\), los rasgos estructurales se cuantifican
-asignando una resolución de bits específica a cada descriptor:
+Aplicando la Ecuación~\ref{eq-binning} sobre \([0, 1]\) a los dos rasgos
+continuos y una cota entera de saturación al conteo de transiciones, se
+asigna una resolución binaria fija a cada componente:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Centroide vertical \(\mu_y(t)\):} cuantificado uniformemente
-  en \(N_b = 8\) niveles (\(3\) bits) mediante la ecuación de
-  \emph{binning} sobre \([0, 1]\).
+  \textbf{Centroide vertical \(\mu_y(t)\):} cuantificado en \(N_b = 8\)
+  niveles (\(3\) bits) mediante
+  \(q_{\mu}(t) := q_8\bigl(\mu_y(t)\bigr) \in \{0, \dots, 7\}\).
 \item
-  \textbf{Espesor de la envoltura \(\Delta P(t)\):} cuantificado
-  uniformemente en \(N_b = 8\) niveles (\(3\) bits) sobre \([0, 1]\).
+  \textbf{Espesor de la envolvente vertical \(\Delta P(t)\):}
+  cuantificado en \(N_b = 8\) niveles (\(3\) bits) mediante
+  \(q_{\Delta P}(t) := q_8\bigl(\Delta P(t)\bigr) \in \{0, \dots, 7\}\).
 \item
-  \textbf{Número de transiciones \(z(t)\):} al tratarse de un conteo
-  entero, se acota directamente a \(N_b = 4\) niveles (\(2\) bits)
-  mediante:
+  \textbf{Número de transiciones \(z(t)\):} codificado en \(4\) niveles
+  (\(2\) bits) mediante
+  \(q_z(t) := \min\bigl(z(t), 3\bigr) \in \{0, 1, 2, 3\}\).
+  \emph{(Nótese que esta saturación agrupa los cortes con \(z(t) \ge 3\)
+  en el nivel superior, decisión de compromiso necesaria para mantener
+  un alfabeto de tamaño compacto sin incrementar la dispersión en las
+  matrices de emisión \(E\).)}
 \end{itemize}
 
-\[
-q(z(t)) = \min\bigl(z(t),\, 3\bigr) \in \{0, 1, 2, 3\}.
-\]
-
-Concatenando estas tres representaciones binarias (\(3 + 3 + 2 = 8\)
-bits), se obtiene un entero único \(y_t \in \{0, 1, \dots, 255\}\)
-mediante:
+Concatenando las tres representaciones binarias (\(3 + 3 + 2 = 8\)
+bits), se obtiene un símbolo entero único
+\(y_t \in O = \{0, 1, \dots, 255\}\) mediante:
 
 \begin{equation}\phantomsection\label{eq-codificacion-8bits}{
-y_t = 32 \cdot q\bigl(\mu_y(t)\bigr) + 4 \cdot q\bigl(\Delta P(t)\bigr) + q\bigl(z(t)\bigr).
+y_t = 32 \cdot q_{\mu}(t) + 4 \cdot q_{\Delta P}(t) + q_z(t).
 }\end{equation}
 
-De este modo, se construye un alfabeto discreto de exactamente
-\(M = 2^8 = 256\) símbolos observables, donde cada símbolo codifica una
-configuración morfológica local de la ventana deslizante.
+La codificación de la Ecuación~\ref{eq-codificacion-8bits} genera un
+alfabeto discreto de exactamente \(M = 2^8 = 256\) símbolos observables
+que sintetiza la morfología vertical de cada ventana deslizante.
 
-\subsection{Análisis de la entropía de Shannon de las secuencias
-generadas}\label{anuxe1lisis-de-la-entropuxeda-de-shannon-de-las-secuencias-generadas}
+\subsubsection{Evaluación de la entropía de Shannon de las secuencias
+generadas}\label{evaluaciuxf3n-de-la-entropuxeda-de-shannon-de-las-secuencias-generadas}
 
 Para verificar que la discretización no colapsa la variabilidad
 morfológica de los glifos en unos pocos símbolos triviales, se evalúa la
-\textbf{entropía de Shannon} \(H(Y)\) sobre la distribución empírica de
-los 256 símbolos en el conjunto de entrenamiento
+\textbf{entropía de Shannon} \(H(Y_{\text{train}})\) sobre la
+distribución empírica \(\{p(v_m)\}_{m=0}^{255}\) de los símbolos
+observados en el conjunto de entrenamiento
 (\citeproc{ref-shannon1948}{Shannon 1948}):
 
 \begin{equation}\phantomsection\label{eq-entropia-shannon}{
-H(Y) = - \sum_{m=0}^{255} p(v_m) \log_2 p(v_m) \in [0, 8] \text{ bits}.
+H(Y_{\text{train}}) = - \sum_{m=0}^{255} p(v_m) \log_2 p(v_m) \in [0, 8] \text{ bits}.
 }\end{equation}
 
-Un valor elevado de \(H(Y)\) confirma que el esquema de cuantificación
-preserva una alta diversidad informativa a lo largo de las secuencias,
-condición indispensable para que las matrices de emisión \(E\) del HMM
-discriminen eficazmente entre las 18 clases del alfabeto náhuatl.
+Un valor moderado o elevado de la Ecuación~\ref{eq-entropia-shannon}
+confirma que el alfabeto discretizado preserva diversidad informativa
+suficiente para entrenar las matrices de emisión \(E_c\) del HMM; el
+valor empírico obtenido sobre el conjunto de entrenamiento
+(\(H(Y_{\text{train}}) = 4.3122\text{ bits}\)) y su impacto sobre la
+discriminabilidad entre clases se analizan en el Capítulo 5.
 
 \bookmarksetup{startatroot}
 
-\chapter{Caso de estudio}\label{caso-de-estudio}
+\chapter{Caso de Estudio}\label{caso-de-estudio}
 
-En este apartado se contrasta el diseño, implementación y comportamiento
+En este capítulo se contrasta el diseño, implementación y desempeño
 empírico de dos paradigmas de modelado sobre el conjunto de datos de
 glifos del alfabeto náhuatl (\(45{,}000\) muestras distribuidas
 equitativamente en \(18\) clases, a razón de \(2{,}500\) imágenes de
 \(28 \times 28\) píxeles por grafema): un enfoque generativo secuencial
 basado en \textbf{Modelos Ocultos de Markov Categóricos con topología de
-Bakis (\texttt{CategoricalHMM})} y un enfoque discriminativo espacial
-profundo basado en \textbf{Redes Neuronales Convolucionales
-(\texttt{CNN})}.
+Bakis (\texttt{CategoricalHMM})} (\citeproc{ref-rabiner1989}{Rabiner
+1989}; \citeproc{ref-plotz2009}{Plötz y Fink 2009}) y un enfoque
+discriminativo espacial profundo basado en \textbf{Redes Neuronales
+Convolucionales (\texttt{CNN})} (\citeproc{ref-lecun1998}{LeCun et~al.
+1998}; \citeproc{ref-goodfellow2016}{Goodfellow, Bengio, y Courville
+2016}).
 
-Para garantizar una comparación estadística rigurosa y libre de sesgos
-de muestreo, ambos modelos se entrenan y evalúan bajo condiciones
-experimentales estrictamente idénticas: resolución monocromática de
-\(28 \times 28\) píxeles, polaridad normalizada de tinta activa,
-partición estratificada \(80\% / 20\%\) (\(36{,}000\) imágenes de
-entrenamiento y \(9{,}000\) de validación sobre exactamente los mismos
-archivos mediante \texttt{random\_state\ =\ 123}), e intervalos de
-confianza al \(95\%\) estimados mediante remuestreo \emph{bootstrap} no
-paramétrico (\(B = 200\) réplicas).
+Para garantizar una comparación estadística rigurosa y reproducible,
+ambos modelos se entrenan y evalúan sobre exactamente el mismo entorno
+de cómputo (entorno Linux 6.6.159+ x86\_64 en CPU de 2 núcleos lógicos y
+\(12.67\text{ GB}\) de RAM, sin aceleración GPU, bajo Python 3.13.18 y
+\texttt{scikit-learn} 1.6.1 (\citeproc{ref-pedregosa2011}{Pedregosa
+et~al. 2011})), con la misma resolución monocromática de
+\(28 \times 28\) píxeles, la misma polaridad normalizada de tinta
+activa, una partición estratificada idéntica \(80\% / 20\%\)
+(\(36{,}000\) imágenes de entrenamiento y \(9{,}000\) de validación
+sobre la misma lista ordenada de rutas mediante
+\texttt{random\_state\ =\ 123}) e intervalos de confianza al \(95\%\)
+estimados mediante remuestreo \emph{bootstrap} no paramétrico con
+\(B = 200\) réplicas (\citeproc{ref-efron1994}{Efron y Tibshirani
+1994}). Conviene señalar dos precisiones metodológicas: primero, la CNN
+incorpora aumentación estocástica ligera en línea exclusivamente sobre
+el subconjunto de entrenamiento para prevenir el sobreajuste propio de
+su alta capacidad paramétrica (\citeproc{ref-shorten2019}{Shorten y
+Khoshgoftaar 2019}), mientras que el HMM se entrena sobre las secuencias
+discretizadas sin perturbación adicional en línea; segundo, dado que la
+partición estratificada se realiza a nivel de imagen sobre variantes
+sintéticas generadas a partir de plantillas base, las métricas de
+validación cuantifican la capacidad de generalización frente a
+perturbaciones afines y ruido dentro de la familia caligráfica modelada,
+reservando la validación cruzada agrupada por plantilla madre
+(\emph{GroupKFold}) para una futura expansión del estudio.
 
 \section{Implementación del modelo HMM Categórico (Topología de
-Bakis)}\label{implementaciuxf3n-del-modelo-hmm-categuxf3rico-topologuxeda-de-bakis}
+Bakis)}\label{sec-implementacion-hmm}
 
 El enfoque basado en HMM reformula el reconocimiento de cada glifo como
 un problema de inferencia sobre secuencias unidimensionales observadas
-de izquierda a derecha. Se entrena un modelo generativo independiente
-\(\lambda_c = (\pi, A_c, E_c)\) por cada una de las \(18\) clases para
-clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
+de izquierda a derecha (\citeproc{ref-plotz2009}{Plötz y Fink 2009}).
+Mediante la biblioteca \texttt{hmmlearn} 0.3.3
+(\citeproc{ref-hmmlearn2024}{hmmlearn developers 2024}) y \texttt{NumPy}
+(\citeproc{ref-harris2020}{Harris et~al. 2020}), se entrena un modelo
+generativo independiente \(\lambda_c = (\pi, A_c, E_c)\) por cada una de
+las \(18\) clases, clasificando nuevas muestras mediante la regla de
+máxima log-verosimilitud
 \(\hat{c} = \arg\max_{c} \log \mathbb{P}(Y \mid \lambda_c)\).
 
 \phantomsection\label{hmm-config-imports}
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# 1. Instalación de dependencias e importaciones}
-\OperatorTok{!}\NormalTok{pip install hmmlearn opencv}\OperatorTok{{-}}\NormalTok{python}\OperatorTok{{-}}\NormalTok{headless scikit}\OperatorTok{{-}}\NormalTok{learn matplotlib seaborn tqdm }\OperatorTok{{-}}\NormalTok{q}
+\OperatorTok{!}\NormalTok{pip install hmmlearn opencv}\OperatorTok{{-}}\NormalTok{python}\OperatorTok{{-}}\NormalTok{headless scikit}\OperatorTok{{-}}\NormalTok{learn matplotlib seaborn tqdm psutil }\OperatorTok{{-}}\NormalTok{q}
 
 \ImportTok{import}\NormalTok{ os}
+\ImportTok{import}\NormalTok{ sys}
 \ImportTok{import}\NormalTok{ cv2}
 \ImportTok{import}\NormalTok{ time}
+\ImportTok{import}\NormalTok{ psutil}
 \ImportTok{import}\NormalTok{ logging}
+\ImportTok{import}\NormalTok{ platform}
 \ImportTok{import}\NormalTok{ warnings}
 \ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
+\ImportTok{import}\NormalTok{ pandas }\ImportTok{as}\NormalTok{ pd}
 \ImportTok{import}\NormalTok{ matplotlib.pyplot }\ImportTok{as}\NormalTok{ plt}
 \ImportTok{import}\NormalTok{ seaborn }\ImportTok{as}\NormalTok{ sns}
+\ImportTok{import}\NormalTok{ hmmlearn}
+\ImportTok{import}\NormalTok{ sklearn}
 \ImportTok{from}\NormalTok{ tqdm }\ImportTok{import}\NormalTok{ tqdm}
 \ImportTok{from}\NormalTok{ sklearn.model\_selection }\ImportTok{import}\NormalTok{ train\_test\_split}
 \ImportTok{from}\NormalTok{ sklearn.preprocessing }\ImportTok{import}\NormalTok{ LabelEncoder}
@@ -5816,33 +6031,35 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
 \CommentTok{\# 2. Hiperparámetros y configuración experimental}
 \NormalTok{DATASET\_PATH }\OperatorTok{=} \StringTok{"/content/drive/MyDrive/nahuatl\_dataset/dataset\_hibrido\_final"}
 
-\NormalTok{IMG\_SIZE }\OperatorTok{=}\NormalTok{ (}\DecValTok{28}\NormalTok{, }\DecValTok{28}\NormalTok{)       }\CommentTok{\# Misma resolución base que la CNN (H=28, W=28)}
-\NormalTok{WIN\_WIDTH }\OperatorTok{=} \DecValTok{4}             \CommentTok{\# Ancho de la ventana deslizante vertical (w)}
-\NormalTok{STRIDE }\OperatorTok{=} \DecValTok{2}                \CommentTok{\# Paso horizontal (s) {-}\textgreater{} T = floor((28{-}4)/2) + 1 = 13}
-\NormalTok{N\_STATES }\OperatorTok{=} \DecValTok{6}              \CommentTok{\# Estados ocultos ordenados de izquierda a derecha (N)}
-\NormalTok{BAKIS\_DELTA }\OperatorTok{=} \DecValTok{2}           \CommentTok{\# Orden de salto permitido en topología de Bakis (Delta=2)}
-\NormalTok{N\_SYMBOLS }\OperatorTok{=} \DecValTok{256}           \CommentTok{\# Alfabeto discreto de 8 bits (2\^{}8 = 256 símbolos)}
-\NormalTok{N\_ITER }\OperatorTok{=} \DecValTok{100}              \CommentTok{\# Iteraciones máximas de Baum{-}Welch (EM)}
-\NormalTok{TRAIN\_RATIO }\OperatorTok{=} \FloatTok{0.80}        \CommentTok{\# Partición 80\% entrenamiento / 20\% validación}
-\NormalTok{RANDOM\_STATE }\OperatorTok{=} \DecValTok{123}        \CommentTok{\# Semilla reproducible}
-\NormalTok{N\_BOOTSTRAP }\OperatorTok{=} \DecValTok{200}         \CommentTok{\# Réplicas bootstrap para intervalos de confianza}
+\NormalTok{IMG\_SIZE }\OperatorTok{=}\NormalTok{ (}\DecValTok{28}\NormalTok{, }\DecValTok{28}\NormalTok{)          }\CommentTok{\# Misma resolución base que la CNN (H=28, W=28)}
+\NormalTok{WIN\_WIDTH }\OperatorTok{=} \DecValTok{4}                \CommentTok{\# Ancho de la ventana deslizante vertical (w)}
+\NormalTok{STRIDE }\OperatorTok{=} \DecValTok{2}                   \CommentTok{\# Paso horizontal (s) {-}\textgreater{} T = floor((28{-}4)/2) + 1 = 13}
+\NormalTok{INK\_THRESH }\OperatorTok{=} \FloatTok{0.25}            \CommentTok{\# Umbral tau para binarización del perfil vertical h\_t(i)}
+\NormalTok{N\_STATES }\OperatorTok{=} \DecValTok{6}                 \CommentTok{\# Estados ocultos ordenados de izquierda a derecha (N)}
+\NormalTok{BAKIS\_DELTA }\OperatorTok{=} \DecValTok{2}              \CommentTok{\# Ancho de banda permitido en topología de Bakis (Delta=2)}
+\NormalTok{N\_SYMBOLS }\OperatorTok{=} \DecValTok{256}              \CommentTok{\# Alfabeto discreto de 8 bits (2\^{}8 = 256 símbolos)}
+\NormalTok{N\_ITER }\OperatorTok{=} \DecValTok{100}                 \CommentTok{\# Iteraciones máximas de Baum{-}Welch (EM)}
+\NormalTok{LAPLACE\_EPS }\OperatorTok{=} \FloatTok{1e{-}6}           \CommentTok{\# Suavizado de Laplace en matriz de emisión E}
+\NormalTok{TRAIN\_RATIO }\OperatorTok{=} \FloatTok{0.80}           \CommentTok{\# Partición 80\% entrenamiento / 20\% validación}
+\NormalTok{RANDOM\_STATE }\OperatorTok{=} \DecValTok{123}           \CommentTok{\# Semilla reproducible compartida con la CNN}
+\NormalTok{N\_BOOTSTRAP\_VAL }\OperatorTok{=} \DecValTok{200}        \CommentTok{\# Réplicas bootstrap para intervalos de confianza}
 \end{Highlighting}
 \end{Shaded}
 
-\textbf{Por qué se eligen estos parámetros y configuración:}
+\textbf{Justificación de los hiperparámetros y de la configuración:}
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Resolución unificada \texttt{IMG\_SIZE\ =\ (28,\ 28)} en
-  escala de grises:} Mantener exactamente la misma cuadrícula
+  escala de grises:} mantener exactamente la misma cuadrícula
   bidimensional de \(28 \times 28\) píxeles que recibe la CNN elimina
-  cualquier ventaja artificial derivada de interpolaciones de mayor
-  resolución, asegurando que las diferencias observadas provengan
-  exclusivamente de la naturaleza matemática de cada modelo.
+  cualquier ventaja derivada de interpolaciones de mayor resolución,
+  asegurando que las diferencias observadas provengan de la naturaleza
+  matemática de cada paradigma.
 \item
   \textbf{Ventana deslizante vertical (\texttt{WIN\_WIDTH\ =\ 4},
-  \texttt{STRIDE\ =\ 2}):} Recorre el glifo de izquierda a derecha
+  \texttt{STRIDE\ =\ 2}):} recorre el glifo de izquierda a derecha
   generando \(T = \lfloor (28 - 4)/2 \rfloor + 1 = 13\) rebanadas
   verticales de dimensión \(28 \times 4\). Un ancho de \(4\) píxeles
   captura la estructura vertical local del trazo, mientras que el
@@ -5850,12 +6067,14 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
   espacial que suaviza las transiciones entre observaciones
   consecutivas.
 \item
-  \textbf{Alfabeto categórico de} \(M = 256\) símbolos y \(N = 6\)
-  estados de Bakis: En lugar de vectorizar píxeles crudos en alta
-  dimensión (lo que induce dispersión y singularidades en covarianzas
-  continuas), cada ventana se proyecta en un símbolo discreto de \(8\)
-  bits, permitiendo emplear un \texttt{CategoricalHMM} con \(6\) fases
-  estructurales progresivas y salto máximo \(\Delta = 2\).
+  \textbf{Alfabeto categórico de \(M = 256\) símbolos y \(N = 6\)
+  estados de Bakis:} en lugar de vectorizar píxeles crudos en alta
+  dimensión ---lo cual induce dispersión y covarianzas singulares---,
+  cada ventana se proyecta en un símbolo discreto de \(8\) bits,
+  permitiendo emplear un \texttt{CategoricalHMM} con \(6\) fases
+  estructurales progresivas y salto máximo \(\Delta = 2\)
+  (\citeproc{ref-bakis1976}{Bakis 1976}; \citeproc{ref-plotz2009}{Plötz
+  y Fink 2009}).
 \end{itemize}
 
 \phantomsection\label{hmm-extraccion-division}
@@ -5885,7 +6104,7 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
 \NormalTok{        active\_rows }\OperatorTok{=}\NormalTok{ np.where(row\_profile }\OperatorTok{\textgreater{}}\NormalTok{ ink\_thresh)[}\DecValTok{0}\NormalTok{]}
 
         \ControlFlowTok{if}\NormalTok{ mass }\OperatorTok{\textless{}=} \FloatTok{1e{-}4} \KeywordTok{or} \BuiltInTok{len}\NormalTok{(active\_rows) }\OperatorTok{==} \DecValTok{0}\NormalTok{:}
-            \CommentTok{\# Ventana vacía (fondo sin tinta)}
+            \CommentTok{\# Ventana vacía (fondo sin tinta): rango consistente con delta\_p en [0, 1]}
 \NormalTok{            mu\_y }\OperatorTok{=} \FloatTok{0.5}
 \NormalTok{            delta\_p }\OperatorTok{=} \FloatTok{0.0}
 \NormalTok{            transitions }\OperatorTok{=} \DecValTok{0}
@@ -5894,7 +6113,7 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
 \NormalTok{            row\_indices }\OperatorTok{=}\NormalTok{ np.arange(H).reshape(}\OperatorTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)}
 \NormalTok{            mu\_y }\OperatorTok{=}\NormalTok{ np.}\BuiltInTok{sum}\NormalTok{(row\_indices }\OperatorTok{*}\NormalTok{ window) }\OperatorTok{/}\NormalTok{ (mass }\OperatorTok{*}\NormalTok{ (H }\OperatorTok{{-}} \DecValTok{1}\NormalTok{))}
 
-            \CommentTok{\# 2. Perfiles superior e inferior {-}\textgreater{} espesor de la envoltura Delta\_P(t)}
+            \CommentTok{\# 2. Envolvente vertical (perfiles superior e inferior) {-}\textgreater{} Delta\_P(t)}
 \NormalTok{            p\_sup }\OperatorTok{=}\NormalTok{ active\_rows[}\DecValTok{0}\NormalTok{]}
 \NormalTok{            p\_inf }\OperatorTok{=}\NormalTok{ active\_rows[}\OperatorTok{{-}}\DecValTok{1}\NormalTok{]}
 \NormalTok{            delta\_p }\OperatorTok{=}\NormalTok{ (p\_inf }\OperatorTok{{-}}\NormalTok{ p\_sup }\OperatorTok{+} \DecValTok{1}\NormalTok{) }\OperatorTok{/}\NormalTok{ H}
@@ -5904,9 +6123,9 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
 \NormalTok{            transitions }\OperatorTok{=} \BuiltInTok{int}\NormalTok{(np.}\BuiltInTok{sum}\NormalTok{(np.}\BuiltInTok{abs}\NormalTok{(np.diff(binary\_profile))))}
 
         \CommentTok{\# Cuantificación: 3 bits (8 niveles) + 3 bits (8 niveles) + 2 bits (4 niveles)}
-\NormalTok{        q\_mu }\OperatorTok{=}\NormalTok{ quantize\_uniform(mu\_y, }\FloatTok{0.0}\NormalTok{, }\FloatTok{1.0}\NormalTok{, }\DecValTok{8}\NormalTok{)          }\CommentTok{\# \{0..7\}}
-\NormalTok{        q\_dp }\OperatorTok{=}\NormalTok{ quantize\_uniform(delta\_p, }\FloatTok{0.0}\NormalTok{, }\FloatTok{1.0}\NormalTok{, }\DecValTok{8}\NormalTok{)       }\CommentTok{\# \{0..7\}}
-\NormalTok{        q\_tr }\OperatorTok{=} \BuiltInTok{min}\NormalTok{(transitions, }\DecValTok{3}\NormalTok{)                          }\CommentTok{\# \{0..3\}}
+\NormalTok{        q\_mu }\OperatorTok{=}\NormalTok{ quantize\_uniform(mu\_y, }\FloatTok{0.0}\NormalTok{, }\FloatTok{1.0}\NormalTok{, }\DecValTok{8}\NormalTok{)     }\CommentTok{\# \{0..7\}}
+\NormalTok{        q\_dp }\OperatorTok{=}\NormalTok{ quantize\_uniform(delta\_p, }\FloatTok{0.0}\NormalTok{, }\FloatTok{1.0}\NormalTok{, }\DecValTok{8}\NormalTok{)  }\CommentTok{\# \{0..7\}}
+\NormalTok{        q\_tr }\OperatorTok{=} \BuiltInTok{min}\NormalTok{(transitions, }\DecValTok{3}\NormalTok{)                     }\CommentTok{\# \{0..3\}}
 
         \CommentTok{\# Codificación entera de 8 bits: y\_t in \{0, ..., 255\}}
 \NormalTok{        symbol }\OperatorTok{=} \DecValTok{32} \OperatorTok{*}\NormalTok{ q\_mu }\OperatorTok{+} \DecValTok{4} \OperatorTok{*}\NormalTok{ q\_dp }\OperatorTok{+}\NormalTok{ q\_tr}
@@ -5919,9 +6138,9 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
 \NormalTok{    all\_symbols }\OperatorTok{=}\NormalTok{ np.concatenate(sequences).ravel()}
 \NormalTok{    counts }\OperatorTok{=}\NormalTok{ np.bincount(all\_symbols, minlength}\OperatorTok{=}\NormalTok{n\_symbols)}
 \NormalTok{    probs }\OperatorTok{=}\NormalTok{ counts[counts }\OperatorTok{\textgreater{}} \DecValTok{0}\NormalTok{] }\OperatorTok{/} \BuiltInTok{len}\NormalTok{(all\_symbols)}
-    \ControlFlowTok{return} \OperatorTok{{-}}\NormalTok{np.}\BuiltInTok{sum}\NormalTok{(probs }\OperatorTok{*}\NormalTok{ np.log2(probs))}
+    \ControlFlowTok{return} \BuiltInTok{float}\NormalTok{(}\OperatorTok{{-}}\NormalTok{np.}\BuiltInTok{sum}\NormalTok{(probs }\OperatorTok{*}\NormalTok{ np.log2(probs)))}
 
-\CommentTok{\# 4. Carga y preprocesamiento del dataset (28x28)}
+\CommentTok{\# 4. Carga determinista y preprocesamiento del dataset (28x28)}
 \KeywordTok{def}\NormalTok{ load\_dataset\_hmm(dataset\_path):}
 \NormalTok{    sequences, labels }\OperatorTok{=}\NormalTok{ [], []}
 \NormalTok{    class\_names }\OperatorTok{=} \BuiltInTok{sorted}\NormalTok{([}
@@ -5939,95 +6158,88 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
 \NormalTok{            img\_path }\OperatorTok{=}\NormalTok{ os.path.join(class\_dir, fname)}
 \NormalTok{            img }\OperatorTok{=}\NormalTok{ cv2.imread(img\_path, cv2.IMREAD\_GRAYSCALE)}
             \ControlFlowTok{if}\NormalTok{ img }\KeywordTok{is} \VariableTok{None}\NormalTok{:}
-                \ControlFlowTok{continue}
+                \ControlFlowTok{raise} \PreprocessorTok{ValueError}\NormalTok{(}\SpecialStringTok{f"Archivo corrupto o ilegible detectado: }\SpecialCharTok{\{}\NormalTok{img\_path}\SpecialCharTok{\}}\SpecialStringTok{"}\NormalTok{)}
 
             \ControlFlowTok{if}\NormalTok{ img.shape }\OperatorTok{!=}\NormalTok{ IMG\_SIZE:}
 \NormalTok{                img }\OperatorTok{=}\NormalTok{ cv2.resize(img, IMG\_SIZE, interpolation}\OperatorTok{=}\NormalTok{cv2.INTER\_AREA)}
 
 \NormalTok{            img\_norm }\OperatorTok{=}\NormalTok{ img.astype(np.float32) }\OperatorTok{/} \FloatTok{255.0}
-
-            \CommentTok{\# Asegurar polaridad: tinta = valores altos (\textgreater{}0.5), fondo = cerca de 0}
             \ControlFlowTok{if}\NormalTok{ np.mean(img\_norm) }\OperatorTok{\textgreater{}} \FloatTok{0.5}\NormalTok{:}
 \NormalTok{                img\_norm }\OperatorTok{=} \FloatTok{1.0} \OperatorTok{{-}}\NormalTok{ img\_norm}
 
-\NormalTok{            seq }\OperatorTok{=}\NormalTok{ extract\_discrete\_sequence(img\_norm, WIN\_WIDTH, STRIDE)}
-            \ControlFlowTok{if} \BuiltInTok{len}\NormalTok{(seq) }\OperatorTok{\textgreater{}=}\NormalTok{ N\_STATES:}
-\NormalTok{                sequences.append(seq)}
-\NormalTok{                labels.append(class\_name)}
+\NormalTok{            seq }\OperatorTok{=}\NormalTok{ extract\_discrete\_sequence(img\_norm, WIN\_WIDTH, STRIDE, INK\_THRESH)}
+\NormalTok{            sequences.append(seq)}
+\NormalTok{            labels.append(class\_name)}
 
     \ControlFlowTok{return}\NormalTok{ sequences, np.array(labels), class\_names}
 
 \NormalTok{t0\_prep }\OperatorTok{=}\NormalTok{ time.time()}
 \NormalTok{sequences, labels, class\_names }\OperatorTok{=}\NormalTok{ load\_dataset\_hmm(DATASET\_PATH)}
 \NormalTok{prep\_time }\OperatorTok{=}\NormalTok{ time.time() }\OperatorTok{{-}}\NormalTok{ t0\_prep}
-\NormalTok{entropy\_bits }\OperatorTok{=}\NormalTok{ compute\_shannon\_entropy(sequences, N\_SYMBOLS)}
 
-\CommentTok{\# Partición estratificada 80\% / 20\%}
 \NormalTok{le }\OperatorTok{=}\NormalTok{ LabelEncoder()}
 \NormalTok{y\_encoded }\OperatorTok{=}\NormalTok{ le.fit\_transform(labels)}
+\NormalTok{indices }\OperatorTok{=}\NormalTok{ np.arange(}\BuiltInTok{len}\NormalTok{(sequences))}
 
-\NormalTok{seq\_train, seq\_val, y\_train, y\_val }\OperatorTok{=}\NormalTok{ train\_test\_split(}
-\NormalTok{    sequences, y\_encoded,}
-\NormalTok{    train\_size}\OperatorTok{=}\NormalTok{TRAIN\_RATIO,}
-\NormalTok{    random\_state}\OperatorTok{=}\NormalTok{RANDOM\_STATE,}
-\NormalTok{    stratify}\OperatorTok{=}\NormalTok{y\_encoded}
+\NormalTok{idx\_train, idx\_val }\OperatorTok{=}\NormalTok{ train\_test\_split(}
+\NormalTok{    indices, train\_size}\OperatorTok{=}\NormalTok{TRAIN\_RATIO, random\_state}\OperatorTok{=}\NormalTok{RANDOM\_STATE, stratify}\OperatorTok{=}\NormalTok{y\_encoded}
 \NormalTok{)}
+\NormalTok{seq\_train }\OperatorTok{=}\NormalTok{ [sequences[i] }\ControlFlowTok{for}\NormalTok{ i }\KeywordTok{in}\NormalTok{ idx\_train]}
+\NormalTok{seq\_val }\OperatorTok{=}\NormalTok{ [sequences[i] }\ControlFlowTok{for}\NormalTok{ i }\KeywordTok{in}\NormalTok{ idx\_val]}
+\NormalTok{y\_train, y\_val }\OperatorTok{=}\NormalTok{ y\_encoded[idx\_train], y\_encoded[idx\_val]}
+
+\NormalTok{entropy\_train }\OperatorTok{=}\NormalTok{ compute\_shannon\_entropy(seq\_train, N\_SYMBOLS)}
 \end{Highlighting}
 \end{Shaded}
 
-\textbf{Por qué se diseña así la extracción de rasgos y la partición:}
+\textbf{Diseño de la extracción de rasgos y la partición:}
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Normalización de polaridad
-  (\texttt{np.mean(img\_norm)\ \textgreater{}\ 0.5}):} Garantiza que los
-  píxeles pertenecientes al trazo activo tengan intensidades positivas
-  cercanas a \(1\) y el fondo cercano a \(0\), condición necesaria para
-  que el cálculo del centro de gravedad \(\mu_y(t)\) y los perfiles de
-  envoltura \(P_{\text{sup}}(t), P_{\text{inf}}(t)\) midan correctamente
+  (\texttt{np.mean(img\_norm)\ \textgreater{}\ 0.5}):} garantiza que los
+  píxeles pertenecientes al trazo activo adopten intensidades positivas
+  cercanas a \(1\) y el fondo cercanas a \(0\), condición necesaria para
+  que el centroide vertical \(\mu_y(t)\) y los perfiles de la envolvente
+  vertical \(P_{\text{sup}}(t), P_{\text{inf}}(t)\) midan correctamente
   la masa de tinta.
 \item
-  \textbf{Codificación combinatoria de} \(8\) bits
-  (\(32 \cdot q_{\mu} + 4 \cdot q_{\Delta P} + q_{z}\)): Sintetiza
-  simultáneamente la posición vertical del trazo (\(3\) bits), su grosor
-  o apertura vertical (\(3\) bits) y su complejidad de cruces
-  fondo-tinta (\(2\) bits) en un entero único en \(\{0, \dots, 255\}\).
+  \textbf{Codificación combinatoria de \(8\) bits
+  (\(32 \cdot q_{\mu} + 4 \cdot q_{\Delta P} + q_{z}\)):} sintetiza
+  simultáneamente la posición vertical del trazo (\(3\) bits), el
+  espesor de su envolvente vertical (\(3\) bits) y su complejidad de
+  cruces fondo-tinta (\(2\) bits) en un entero único en
+  \(\{0, \dots, 255\}\).
 \item
-  \textbf{Ordenamiento determinista y partición estratificada
-  (\texttt{sorted(...)}, \texttt{random\_state\ =\ 123}):} Asegura que
-  las \(36{,}000\) muestras de entrenamiento y \(9{,}000\) de validación
-  correspondan exactamente a los mismos archivos empleados
-  posteriormente en la CNN.
+  \textbf{Ordenamiento determinista y verificación de integridad
+  (\texttt{sorted(...)}, \texttt{random\_state\ =\ 123}):} lanzar una
+  excepción ante cualquier archivo ilegible impide desalineaciones
+  silenciosas y asegura que las \(36{,}000\) muestras de entrenamiento y
+  \(9{,}000\) de validación correspondan archivo por archivo con las
+  empleadas en la CNN.
 \end{itemize}
 
 \phantomsection\label{hmm-entrenamiento-evaluacion}
 \begin{Shaded}
 \begin{Highlighting}[]
-\CommentTok{\# 5. Construcción y entrenamiento de HMM categóricos con topología de Bakis}
+\CommentTok{\# 5. Construcción, verificación topológica y entrenamiento de HMM de Bakis}
 \KeywordTok{def}\NormalTok{ build\_bakis\_categorical\_hmm(n\_states, n\_symbols, delta}\OperatorTok{=}\DecValTok{2}\NormalTok{, random\_state}\OperatorTok{=}\DecValTok{123}\NormalTok{):}
-    \CommentTok{"""}
-\CommentTok{    Inicializa un CategoricalHMM con topología izquierda{-}derecha de Bakis:}
-\CommentTok{    {-} pi = (1, 0, ..., 0)}
-\CommentTok{    {-} a\_ij = 0 para j \textless{} i y j \textgreater{} i + delta}
-\CommentTok{    """}
 \NormalTok{    rng }\OperatorTok{=}\NormalTok{ np.random.default\_rng(random\_state)}
 \NormalTok{    model }\OperatorTok{=}\NormalTok{ CategoricalHMM(}
 \NormalTok{        n\_components}\OperatorTok{=}\NormalTok{n\_states,}
 \NormalTok{        n\_features}\OperatorTok{=}\NormalTok{n\_symbols,}
 \NormalTok{        n\_iter}\OperatorTok{=}\NormalTok{N\_ITER,}
 \NormalTok{        tol}\OperatorTok{=}\FloatTok{1e{-}4}\NormalTok{,}
-\NormalTok{        init\_params}\OperatorTok{=}\StringTok{""}\NormalTok{,   }\CommentTok{\# Preservar matrices estructuradas}
+\NormalTok{        init\_params}\OperatorTok{=}\StringTok{""}\NormalTok{,   }\CommentTok{\# Preservar inicialización estructurada}
 \NormalTok{        params}\OperatorTok{=}\StringTok{"te"}\NormalTok{,      }\CommentTok{\# Actualizar solo transiciones (t) y emisiones (e)}
 \NormalTok{        random\_state}\OperatorTok{=}\NormalTok{random\_state}
 \NormalTok{    )}
 
-    \CommentTok{\# Vector inicial determinista en el primer estado}
 \NormalTok{    startprob }\OperatorTok{=}\NormalTok{ np.zeros(n\_states, dtype}\OperatorTok{=}\NormalTok{np.float64)}
 \NormalTok{    startprob[}\DecValTok{0}\NormalTok{] }\OperatorTok{=} \FloatTok{1.0}
 \NormalTok{    model.startprob\_ }\OperatorTok{=}\NormalTok{ startprob}
 
-    \CommentTok{\# Matriz de transición triangular superior en banda (Bakis)}
 \NormalTok{    transmat }\OperatorTok{=}\NormalTok{ np.zeros((n\_states, n\_states), dtype}\OperatorTok{=}\NormalTok{np.float64)}
     \ControlFlowTok{for}\NormalTok{ i }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(n\_states):}
 \NormalTok{        max\_j }\OperatorTok{=} \BuiltInTok{min}\NormalTok{(n\_states }\OperatorTok{{-}} \DecValTok{1}\NormalTok{, i }\OperatorTok{+}\NormalTok{ delta)}
@@ -6036,12 +6248,20 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
 \NormalTok{        transmat[i, valid\_cols] }\OperatorTok{=}\NormalTok{ weights }\OperatorTok{/}\NormalTok{ np.}\BuiltInTok{sum}\NormalTok{(weights)}
 \NormalTok{    model.transmat\_ }\OperatorTok{=}\NormalTok{ transmat}
 
-    \CommentTok{\# Matriz de emisión inicializada cerca de uniforme}
 \NormalTok{    emissionprob }\OperatorTok{=}\NormalTok{ rng.uniform(}\FloatTok{0.8}\NormalTok{, }\FloatTok{1.2}\NormalTok{, size}\OperatorTok{=}\NormalTok{(n\_states, n\_symbols))}
 \NormalTok{    emissionprob }\OperatorTok{/=}\NormalTok{ emissionprob.}\BuiltInTok{sum}\NormalTok{(axis}\OperatorTok{=}\DecValTok{1}\NormalTok{, keepdims}\OperatorTok{=}\VariableTok{True}\NormalTok{)}
 \NormalTok{    model.emissionprob\_ }\OperatorTok{=}\NormalTok{ emissionprob}
-
     \ControlFlowTok{return}\NormalTok{ model}
+
+\KeywordTok{def}\NormalTok{ verify\_bakis\_structure(model, delta, tol}\OperatorTok{=}\FloatTok{1e{-}12}\NormalTok{):}
+    \CommentTok{"""Comprueba numéricamente la invariancia de los ceros estructurales de Bakis."""}
+\NormalTok{    A }\OperatorTok{=}\NormalTok{ model.transmat\_}
+\NormalTok{    n }\OperatorTok{=}\NormalTok{ A.shape[}\DecValTok{0}\NormalTok{]}
+    \ControlFlowTok{for}\NormalTok{ i }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(n):}
+        \ControlFlowTok{for}\NormalTok{ j }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(n):}
+            \ControlFlowTok{if}\NormalTok{ j }\OperatorTok{\textless{}}\NormalTok{ i }\KeywordTok{or}\NormalTok{ j }\OperatorTok{\textgreater{}}\NormalTok{ i }\OperatorTok{+}\NormalTok{ delta:}
+                \ControlFlowTok{assert} \BuiltInTok{abs}\NormalTok{(A[i, j]) }\OperatorTok{\textless{}=}\NormalTok{ tol}
+    \ControlFlowTok{assert} \BuiltInTok{abs}\NormalTok{(A[}\OperatorTok{{-}}\DecValTok{1}\NormalTok{, }\OperatorTok{{-}}\DecValTok{1}\NormalTok{] }\OperatorTok{{-}} \FloatTok{1.0}\NormalTok{) }\OperatorTok{\textless{}=}\NormalTok{ tol}
 
 \NormalTok{t0\_train }\OperatorTok{=}\NormalTok{ time.time()}
 \NormalTok{hmm\_models }\OperatorTok{=}\NormalTok{ \{\}}
@@ -6052,74 +6272,75 @@ clasificar nuevas muestras mediante la regla de máxima log-verosimilitud
 \NormalTok{    X\_concat }\OperatorTok{=}\NormalTok{ np.vstack(class\_seqs)}
 
 \NormalTok{    model }\OperatorTok{=}\NormalTok{ build\_bakis\_categorical\_hmm(}
-\NormalTok{        n\_states}\OperatorTok{=}\NormalTok{N\_STATES,}
-\NormalTok{        n\_symbols}\OperatorTok{=}\NormalTok{N\_SYMBOLS,}
-\NormalTok{        delta}\OperatorTok{=}\NormalTok{BAKIS\_DELTA,}
-\NormalTok{        random\_state}\OperatorTok{=}\NormalTok{RANDOM\_STATE }\OperatorTok{+}\NormalTok{ idx}
+\NormalTok{        n\_states}\OperatorTok{=}\NormalTok{N\_STATES, n\_symbols}\OperatorTok{=}\NormalTok{N\_SYMBOLS,}
+\NormalTok{        delta}\OperatorTok{=}\NormalTok{BAKIS\_DELTA, random\_state}\OperatorTok{=}\NormalTok{RANDOM\_STATE }\OperatorTok{+}\NormalTok{ idx}
 \NormalTok{    )}
 \NormalTok{    model.fit(X\_concat, lengths)}
+\NormalTok{    verify\_bakis\_structure(model, BAKIS\_DELTA)}
 
-    \CommentTok{\# Suavizado de Laplace (epsilon = 1e{-}6) en emisiones para evitar log(0)}
-\NormalTok{    eps }\OperatorTok{=} \FloatTok{1e{-}6}
-\NormalTok{    model.emissionprob\_ }\OperatorTok{=}\NormalTok{ (model.emissionprob\_ }\OperatorTok{+}\NormalTok{ eps) }\OperatorTok{/}\NormalTok{ (}\FloatTok{1.0} \OperatorTok{+}\NormalTok{ N\_SYMBOLS }\OperatorTok{*}\NormalTok{ eps)}
+    \CommentTok{\# Suavizado aditivo de Laplace (epsilon = 1e{-}6) en emisiones}
+\NormalTok{    model.emissionprob\_ }\OperatorTok{=}\NormalTok{ (model.emissionprob\_ }\OperatorTok{+}\NormalTok{ LAPLACE\_EPS) }\OperatorTok{/}\NormalTok{ (}\FloatTok{1.0} \OperatorTok{+}\NormalTok{ N\_SYMBOLS }\OperatorTok{*}\NormalTok{ LAPLACE\_EPS)}
 \NormalTok{    hmm\_models[class\_name] }\OperatorTok{=}\NormalTok{ model}
 
 \NormalTok{train\_time }\OperatorTok{=}\NormalTok{ time.time() }\OperatorTok{{-}}\NormalTok{ t0\_train}
 
-\CommentTok{\# 6. Inferencia por máxima verosimilitud y remuestreo Bootstrap}
+\CommentTok{\# 6. Inferencia por máxima log{-}verosimilitud y remuestreo Bootstrap}
 \NormalTok{t0\_inf }\OperatorTok{=}\NormalTok{ time.time()}
 \NormalTok{y\_true\_names }\OperatorTok{=}\NormalTok{ [le.inverse\_transform([lbl])[}\DecValTok{0}\NormalTok{] }\ControlFlowTok{for}\NormalTok{ lbl }\KeywordTok{in}\NormalTok{ y\_val]}
-\NormalTok{y\_pred\_names }\OperatorTok{=}\NormalTok{ []}
 \NormalTok{log\_likelihood\_matrix }\OperatorTok{=}\NormalTok{ np.zeros((}\BuiltInTok{len}\NormalTok{(seq\_val), }\BuiltInTok{len}\NormalTok{(class\_names)))}
 
 \ControlFlowTok{for}\NormalTok{ i, seq }\KeywordTok{in} \BuiltInTok{enumerate}\NormalTok{(tqdm(seq\_val, desc}\OperatorTok{=}\StringTok{"Clasificando validación"}\NormalTok{)):}
     \ControlFlowTok{for}\NormalTok{ c\_idx, c\_name }\KeywordTok{in} \BuiltInTok{enumerate}\NormalTok{(class\_names):}
 \NormalTok{        log\_likelihood\_matrix[i, c\_idx] }\OperatorTok{=}\NormalTok{ hmm\_models[c\_name].score(seq)}
-\NormalTok{    best\_c\_idx }\OperatorTok{=}\NormalTok{ np.argmax(log\_likelihood\_matrix[i])}
-\NormalTok{    y\_pred\_names.append(class\_names[best\_c\_idx])}
 
+\NormalTok{y\_pred\_names }\OperatorTok{=}\NormalTok{ [class\_names[idx] }\ControlFlowTok{for}\NormalTok{ idx }\KeywordTok{in}\NormalTok{ np.argmax(log\_likelihood\_matrix, axis}\OperatorTok{=}\DecValTok{1}\NormalTok{)]}
 \NormalTok{inf\_time }\OperatorTok{=}\NormalTok{ time.time() }\OperatorTok{{-}}\NormalTok{ t0\_inf}
 \NormalTok{global\_acc }\OperatorTok{=}\NormalTok{ accuracy\_score(y\_true\_names, y\_pred\_names)}
 
-\CommentTok{\# Intervalo de confianza Bootstrap (B = 200)}
+\CommentTok{\# Intervalo de confianza Bootstrap sobre validación (B = 200)}
 \NormalTok{rng\_boot }\OperatorTok{=}\NormalTok{ np.random.default\_rng(RANDOM\_STATE)}
 \NormalTok{n\_val }\OperatorTok{=} \BuiltInTok{len}\NormalTok{(y\_true\_names)}
-\NormalTok{y\_true\_arr }\OperatorTok{=}\NormalTok{ np.array(y\_true\_names)}
-\NormalTok{y\_pred\_arr }\OperatorTok{=}\NormalTok{ np.array(y\_pred\_names)}
+\NormalTok{y\_true\_arr, y\_pred\_arr }\OperatorTok{=}\NormalTok{ np.array(y\_true\_names), np.array(y\_pred\_names)}
 \NormalTok{boot\_accuracies }\OperatorTok{=}\NormalTok{ np.array([}
 \NormalTok{    np.mean(y\_true\_arr[idx] }\OperatorTok{==}\NormalTok{ y\_pred\_arr[idx])}
-    \ControlFlowTok{for}\NormalTok{ idx }\KeywordTok{in}\NormalTok{ (rng\_boot.integers(}\DecValTok{0}\NormalTok{, n\_val, size}\OperatorTok{=}\NormalTok{n\_val) }\ControlFlowTok{for}\NormalTok{ \_ }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(N\_BOOTSTRAP))}
+    \ControlFlowTok{for}\NormalTok{ idx }\KeywordTok{in}\NormalTok{ (rng\_boot.integers(}\DecValTok{0}\NormalTok{, n\_val, size}\OperatorTok{=}\NormalTok{n\_val) }\ControlFlowTok{for}\NormalTok{ \_ }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(N\_BOOTSTRAP\_VAL))}
 \NormalTok{])}
 \NormalTok{ci\_low, ci\_high }\OperatorTok{=}\NormalTok{ np.percentile(boot\_accuracies, [}\FloatTok{2.5}\NormalTok{, }\FloatTok{97.5}\NormalTok{])}
+\NormalTok{se\_val }\OperatorTok{=}\NormalTok{ np.std(boot\_accuracies, ddof}\OperatorTok{=}\DecValTok{1}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\textbf{Por qué se diseña así el entrenamiento e inferencia del HMM:}
+\textbf{Decisiones clave en el entrenamiento e inferencia del HMM:}
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Preservación algebraica de la topología de Bakis
-  (\texttt{init\_params=""}, \texttt{params="te"}):} Al inicializar
+  (\texttt{init\_params=""}, \texttt{params="te"}):} al inicializar
   \(a_{ij}^{(0)} = 0\) fuera de la banda \(0 \le j - i \le 2\) y fijar
-  \(\pi_1 = 1\), las ecuaciones de actualización multiplicativa del
-  algoritmo Baum-Welch mantienen estrictamente en cero las transiciones
-  prohibidas en cada iteración EM, forzando una alineación monotónica
-  izquierda-derecha.
+  \(\pi_1 = 1\), la Proposición~\ref{prp-invarianza-ceros-bakis} asegura
+  que las iteraciones de Baum-Welch mantengan estrictamente nulas las
+  transiciones prohibidas y absorbente el estado terminal
+  (\(a_{66} = 1\)), propiedad verificada numéricamente mediante
+  \texttt{verify\_bakis\_structure}.
 \item
-  \textbf{Suavizado de Laplace (}\(\epsilon = 10^{-6}\)) en la matriz de
-  emisión \(E\): Evita que la aparición en validación de un símbolo
-  categórico no observado durante el entrenamiento de una clase colapse
-  toda la log-verosimilitud de la secuencia a \(-\infty\).
+  \textbf{Suavizado aditivo de Laplace (\(\varepsilon = 10^{-6}\)) en la
+  matriz de emisión \(E\):} conforme a la
+  Ecuación~\ref{eq-suavizado-laplace}, impide que la aparición en
+  validación de un símbolo categórico no observado durante el
+  entrenamiento de una clase colapse la log-verosimilitud de la
+  secuencia a \(-\infty\).
 \end{itemize}
 
-\section{Implementación del modelo
-CNN}\label{implementaciuxf3n-del-modelo-cnn}
+\section{Implementación del modelo CNN}\label{sec-implementacion-cnn}
 
 El enfoque basado en Redes Neuronales Convolucionales sustituye la
 extracción manual de descriptores unidimensionales por jerarquías de
-filtros convolucionales bidimensionales entrenados extremo a extremo
-mediante retropropagación y optimización estocástica Adam.
+filtros convolucionales bidimensionales entrenados de extremo a extremo
+mediante retropropagación (\citeproc{ref-rumelhart1986}{Rumelhart,
+Hinton, y Williams 1986}) y optimización estocástica Adam
+(\citeproc{ref-kingma2015}{Kingma y Ba 2015}) en TensorFlow 2.21.0
+(\citeproc{ref-abadi2016}{Abadi et~al. 2016}).
 
 \phantomsection\label{cnn-datos-aumentacion}
 \begin{Shaded}
@@ -6128,8 +6349,6 @@ mediante retropropagación y optimización estocástica Adam.
 \ImportTok{import}\NormalTok{ time}
 \ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
 \ImportTok{import}\NormalTok{ tensorflow }\ImportTok{as}\NormalTok{ tf}
-\ImportTok{import}\NormalTok{ matplotlib.pyplot }\ImportTok{as}\NormalTok{ plt}
-\ImportTok{import}\NormalTok{ seaborn }\ImportTok{as}\NormalTok{ sns}
 \ImportTok{from}\NormalTok{ sklearn.model\_selection }\ImportTok{import}\NormalTok{ train\_test\_split}
 \ImportTok{from}\NormalTok{ sklearn.preprocessing }\ImportTok{import}\NormalTok{ LabelEncoder}
 \ImportTok{from}\NormalTok{ sklearn.metrics }\ImportTok{import}\NormalTok{ confusion\_matrix, classification\_report, accuracy\_score}
@@ -6147,6 +6366,8 @@ mediante retropropagación y optimización estocástica Adam.
 \NormalTok{TRAIN\_RATIO }\OperatorTok{=} \FloatTok{0.80}
 \NormalTok{RANDOM\_STATE }\OperatorTok{=} \DecValTok{123}
 \NormalTok{EPOCHS\_MAX }\OperatorTok{=} \DecValTok{60}
+\NormalTok{N\_BOOTSTRAP }\OperatorTok{=} \DecValTok{200}
+\NormalTok{USE\_ONLINE\_AUGMENTATION }\OperatorTok{=} \VariableTok{True}
 
 \NormalTok{file\_paths, labels }\OperatorTok{=}\NormalTok{ [], []}
 \NormalTok{class\_names }\OperatorTok{=} \BuiltInTok{sorted}\NormalTok{([}
@@ -6175,27 +6396,34 @@ mediante retropropagación y optimización estocástica Adam.
 \NormalTok{    stratify}\OperatorTok{=}\NormalTok{y\_encoded}
 \NormalTok{)}
 
-\CommentTok{\# 2. Pipeline de datos en TensorFlow (tf.data)}
+\CommentTok{\# 2. Flujo de datos en TensorFlow (tf.data)}
 \NormalTok{AUTOTUNE }\OperatorTok{=}\NormalTok{ tf.data.AUTOTUNE}
 
 \KeywordTok{def}\NormalTok{ load\_and\_preprocess\_image(path, label):}
 \NormalTok{    img\_bytes }\OperatorTok{=}\NormalTok{ tf.io.read\_file(path)}
 \NormalTok{    img }\OperatorTok{=}\NormalTok{ tf.io.decode\_image(img\_bytes, channels}\OperatorTok{=}\DecValTok{1}\NormalTok{, expand\_animations}\OperatorTok{=}\VariableTok{False}\NormalTok{)}
-\NormalTok{    img }\OperatorTok{=}\NormalTok{ tf.image.resize(img, IMG\_SIZE)}
+\NormalTok{    img }\OperatorTok{=}\NormalTok{ tf.image.resize(img, IMG\_SIZE, method}\OperatorTok{=}\StringTok{\textquotesingle{}area\textquotesingle{}}\NormalTok{)}
 \NormalTok{    img }\OperatorTok{=}\NormalTok{ tf.cast(img, tf.float32) }\OperatorTok{/} \FloatTok{255.0}
 \NormalTok{    img }\OperatorTok{=}\NormalTok{ tf.cond(tf.reduce\_mean(img) }\OperatorTok{\textgreater{}} \FloatTok{0.5}\NormalTok{, }\KeywordTok{lambda}\NormalTok{: }\FloatTok{1.0} \OperatorTok{{-}}\NormalTok{ img, }\KeywordTok{lambda}\NormalTok{: img)}
+\NormalTok{    img.set\_shape((IMG\_SIZE[}\DecValTok{0}\NormalTok{], IMG\_SIZE[}\DecValTok{1}\NormalTok{], }\DecValTok{1}\NormalTok{))}
     \ControlFlowTok{return}\NormalTok{ img, label}
 
 \NormalTok{data\_augmentation }\OperatorTok{=}\NormalTok{ tf.keras.Sequential([}
-\NormalTok{    tf.keras.layers.RandomRotation(}\FloatTok{0.05}\NormalTok{),}
-\NormalTok{    tf.keras.layers.RandomZoom(}\FloatTok{0.1}\NormalTok{),}
-\NormalTok{    tf.keras.layers.RandomTranslation(}\FloatTok{0.05}\NormalTok{, }\FloatTok{0.05}\NormalTok{)}
-\NormalTok{])}
+\NormalTok{    tf.keras.layers.RandomRotation(}\FloatTok{0.05}\NormalTok{, seed}\OperatorTok{=}\NormalTok{RANDOM\_STATE),}
+\NormalTok{    tf.keras.layers.RandomZoom(}\FloatTok{0.10}\NormalTok{, seed}\OperatorTok{=}\NormalTok{RANDOM\_STATE }\OperatorTok{+} \DecValTok{1}\NormalTok{),}
+\NormalTok{    tf.keras.layers.RandomTranslation(}\FloatTok{0.05}\NormalTok{, }\FloatTok{0.05}\NormalTok{, seed}\OperatorTok{=}\NormalTok{RANDOM\_STATE }\OperatorTok{+} \DecValTok{2}\NormalTok{)}
+\NormalTok{], name}\OperatorTok{=}\StringTok{"online\_data\_augmentation"}\NormalTok{)}
 
 \NormalTok{train\_ds }\OperatorTok{=}\NormalTok{ tf.data.Dataset.from\_tensor\_slices((train\_paths, y\_train))}
 \NormalTok{train\_ds }\OperatorTok{=}\NormalTok{ train\_ds.}\BuiltInTok{map}\NormalTok{(load\_and\_preprocess\_image, num\_parallel\_calls}\OperatorTok{=}\NormalTok{AUTOTUNE)}
-\NormalTok{train\_ds }\OperatorTok{=}\NormalTok{ train\_ds.cache().shuffle(}\DecValTok{5000}\NormalTok{, seed}\OperatorTok{=}\NormalTok{RANDOM\_STATE).batch(BATCH\_SIZE)}
-\NormalTok{train\_ds }\OperatorTok{=}\NormalTok{ train\_ds.}\BuiltInTok{map}\NormalTok{(}\KeywordTok{lambda}\NormalTok{ x, y: (data\_augmentation(x, training}\OperatorTok{=}\VariableTok{True}\NormalTok{), y), num\_parallel\_calls}\OperatorTok{=}\NormalTok{AUTOTUNE)}
+\NormalTok{train\_ds }\OperatorTok{=}\NormalTok{ train\_ds.cache().shuffle(}
+\NormalTok{    buffer\_size}\OperatorTok{=}\BuiltInTok{len}\NormalTok{(train\_paths), seed}\OperatorTok{=}\NormalTok{RANDOM\_STATE, reshuffle\_each\_iteration}\OperatorTok{=}\VariableTok{True}
+\NormalTok{).batch(BATCH\_SIZE)}
+\ControlFlowTok{if}\NormalTok{ USE\_ONLINE\_AUGMENTATION:}
+\NormalTok{    train\_ds }\OperatorTok{=}\NormalTok{ train\_ds.}\BuiltInTok{map}\NormalTok{(}
+        \KeywordTok{lambda}\NormalTok{ x, y: (data\_augmentation(x, training}\OperatorTok{=}\VariableTok{True}\NormalTok{), y),}
+\NormalTok{        num\_parallel\_calls}\OperatorTok{=}\NormalTok{AUTOTUNE}
+\NormalTok{    )}
 \NormalTok{train\_ds }\OperatorTok{=}\NormalTok{ train\_ds.prefetch(AUTOTUNE)}
 
 \NormalTok{val\_ds }\OperatorTok{=}\NormalTok{ tf.data.Dataset.from\_tensor\_slices((val\_paths, y\_val))}
@@ -6204,49 +6432,55 @@ mediante retropropagación y optimización estocástica Adam.
 \end{Highlighting}
 \end{Shaded}
 
-\textbf{Por qué se diseña así el pipeline de datos de la CNN:}
+\textbf{Diseño del flujo de datos de la CNN:}
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Alineación exacta de particiones (\texttt{train\_test\_split}
-  con \texttt{random\_state\ =\ 123}):} Construir los objetos
-  \texttt{tf.data.Dataset} a partir de las mismas listas ordenadas
-  \texttt{train\_paths} y \texttt{val\_paths} garantiza que ambos
-  modelos sean evaluados exactamente sobre los mismos \(9{,}000\) glifos
-  de validación.
+  \textbf{Alineación exacta de preprocesamiento y particiones:} el uso
+  de \texttt{method=\textquotesingle{}area\textquotesingle{}} en
+  \texttt{tf.image.resize} reproduce la interpolación
+  \texttt{cv2.INTER\_AREA} empleada en el HMM, y construir
+  \texttt{tf.data.Dataset} sobre las mismas listas ordenadas garantiza
+  que ambos modelos se evalúen exactamente sobre los mismos \(9{,}000\)
+  glifos de validación.
 \item
-  \textbf{Aumentación estocástica en línea sin reflexiones:} Se aplican
+  \textbf{Aumentación estocástica en línea sin reflexiones:} se aplican
   pequeñas rotaciones (\(\pm 5\%\)), escalamientos (\(\pm 10\%\)) y
-  traslaciones (\(\pm 5\%\)) únicamente sobre \texttt{train\_ds} para
-  reforzar la invarianza local sin alterar la orientación semántica de
-  los caracteres.
+  traslaciones (\(\pm 5\%\)) exclusivamente sobre \texttt{train\_ds} con
+  semillas fijas para reforzar la invarianza local sin invertir la
+  orientación semántica de los grafemas
+  (\citeproc{ref-shorten2019}{Shorten y Khoshgoftaar 2019}).
 \end{itemize}
 
 \phantomsection\label{cnn-arquitectura-entrenamiento}
 \begin{Shaded}
 \begin{Highlighting}[]
-\CommentTok{\# 3. Arquitectura de la CNN (393,362 parámetros totales; 392,914 entrenables)}
+\CommentTok{\# 3. Arquitectura de la CNN (393,138 totales; 392,690 entrenables; 448 no entrenables BN)}
+\CommentTok{\# Orden canónico: Conv2D(use\_bias=False) {-}\textgreater{} BatchNormalization {-}\textgreater{} Activation(\textquotesingle{}relu\textquotesingle{})}
 \NormalTok{tf.keras.utils.set\_random\_seed(RANDOM\_STATE)}
 
 \NormalTok{model }\OperatorTok{=}\NormalTok{ tf.keras.Sequential([}
 \NormalTok{    tf.keras.layers.Input(shape}\OperatorTok{=}\NormalTok{(}\DecValTok{28}\NormalTok{, }\DecValTok{28}\NormalTok{, }\DecValTok{1}\NormalTok{)),}
 
     \CommentTok{\# Bloque convolucional 1 {-}\textgreater{} salida (14, 14, 32)}
-\NormalTok{    tf.keras.layers.Conv2D(}\DecValTok{32}\NormalTok{, }\DecValTok{3}\NormalTok{, activation}\OperatorTok{=}\StringTok{\textquotesingle{}relu\textquotesingle{}}\NormalTok{, padding}\OperatorTok{=}\StringTok{\textquotesingle{}same\textquotesingle{}}\NormalTok{),}
+\NormalTok{    tf.keras.layers.Conv2D(}\DecValTok{32}\NormalTok{, }\DecValTok{3}\NormalTok{, padding}\OperatorTok{=}\StringTok{\textquotesingle{}same\textquotesingle{}}\NormalTok{, use\_bias}\OperatorTok{=}\VariableTok{False}\NormalTok{),}
 \NormalTok{    tf.keras.layers.BatchNormalization(),}
+\NormalTok{    tf.keras.layers.Activation(}\StringTok{\textquotesingle{}relu\textquotesingle{}}\NormalTok{),}
 \NormalTok{    tf.keras.layers.MaxPooling2D(),}
 \NormalTok{    tf.keras.layers.SpatialDropout2D(}\FloatTok{0.25}\NormalTok{),}
 
     \CommentTok{\# Bloque convolucional 2 {-}\textgreater{} salida (7, 7, 64)}
-\NormalTok{    tf.keras.layers.Conv2D(}\DecValTok{64}\NormalTok{, }\DecValTok{3}\NormalTok{, activation}\OperatorTok{=}\StringTok{\textquotesingle{}relu\textquotesingle{}}\NormalTok{, padding}\OperatorTok{=}\StringTok{\textquotesingle{}same\textquotesingle{}}\NormalTok{),}
+\NormalTok{    tf.keras.layers.Conv2D(}\DecValTok{64}\NormalTok{, }\DecValTok{3}\NormalTok{, padding}\OperatorTok{=}\StringTok{\textquotesingle{}same\textquotesingle{}}\NormalTok{, use\_bias}\OperatorTok{=}\VariableTok{False}\NormalTok{),}
 \NormalTok{    tf.keras.layers.BatchNormalization(),}
+\NormalTok{    tf.keras.layers.Activation(}\StringTok{\textquotesingle{}relu\textquotesingle{}}\NormalTok{),}
 \NormalTok{    tf.keras.layers.MaxPooling2D(),}
 \NormalTok{    tf.keras.layers.SpatialDropout2D(}\FloatTok{0.25}\NormalTok{),}
 
     \CommentTok{\# Bloque convolucional 3 {-}\textgreater{} salida (3, 3, 128)}
-\NormalTok{    tf.keras.layers.Conv2D(}\DecValTok{128}\NormalTok{, }\DecValTok{3}\NormalTok{, activation}\OperatorTok{=}\StringTok{\textquotesingle{}relu\textquotesingle{}}\NormalTok{, padding}\OperatorTok{=}\StringTok{\textquotesingle{}same\textquotesingle{}}\NormalTok{),}
+\NormalTok{    tf.keras.layers.Conv2D(}\DecValTok{128}\NormalTok{, }\DecValTok{3}\NormalTok{, padding}\OperatorTok{=}\StringTok{\textquotesingle{}same\textquotesingle{}}\NormalTok{, use\_bias}\OperatorTok{=}\VariableTok{False}\NormalTok{),}
 \NormalTok{    tf.keras.layers.BatchNormalization(),}
+\NormalTok{    tf.keras.layers.Activation(}\StringTok{\textquotesingle{}relu\textquotesingle{}}\NormalTok{),}
 \NormalTok{    tf.keras.layers.MaxPooling2D(),}
 \NormalTok{    tf.keras.layers.SpatialDropout2D(}\FloatTok{0.25}\NormalTok{),}
 
@@ -6255,7 +6489,7 @@ mediante retropropagación y optimización estocástica Adam.
 \NormalTok{    tf.keras.layers.Dense(}\DecValTok{256}\NormalTok{, activation}\OperatorTok{=}\StringTok{\textquotesingle{}relu\textquotesingle{}}\NormalTok{),}
 \NormalTok{    tf.keras.layers.Dropout(}\FloatTok{0.5}\NormalTok{),}
 \NormalTok{    tf.keras.layers.Dense(num\_classes, activation}\OperatorTok{=}\StringTok{\textquotesingle{}softmax\textquotesingle{}}\NormalTok{)}
-\NormalTok{])}
+\NormalTok{], name}\OperatorTok{=}\StringTok{"CNN\_Nahuatl"}\NormalTok{)}
 
 \NormalTok{model.}\BuiltInTok{compile}\NormalTok{(}
 \NormalTok{    optimizer}\OperatorTok{=}\StringTok{\textquotesingle{}adam\textquotesingle{}}\NormalTok{,}
@@ -6263,7 +6497,7 @@ mediante retropropagación y optimización estocástica Adam.
 \NormalTok{    metrics}\OperatorTok{=}\NormalTok{[}\StringTok{\textquotesingle{}accuracy\textquotesingle{}}\NormalTok{]}
 \NormalTok{)}
 
-\CommentTok{\# 4. Entrenamiento con parada temprana y evaluación}
+\CommentTok{\# 4. Entrenamiento con parada temprana, inferencia y Bootstrap}
 \NormalTok{early\_stop }\OperatorTok{=}\NormalTok{ EarlyStopping(}
 \NormalTok{    monitor}\OperatorTok{=}\StringTok{\textquotesingle{}val\_loss\textquotesingle{}}\NormalTok{, patience}\OperatorTok{=}\DecValTok{7}\NormalTok{, restore\_best\_weights}\OperatorTok{=}\VariableTok{True}\NormalTok{, verbose}\OperatorTok{=}\DecValTok{1}
 \NormalTok{)}
@@ -6286,41 +6520,63 @@ mediante retropropagación y optimización estocástica Adam.
 
 \NormalTok{y\_pred }\OperatorTok{=}\NormalTok{ np.argmax(y\_pred\_probs, axis}\OperatorTok{=}\DecValTok{1}\NormalTok{)}
 \NormalTok{global\_acc\_cnn }\OperatorTok{=}\NormalTok{ accuracy\_score(y\_val, y\_pred)}
+
+\CommentTok{\# Intervalo de confianza Bootstrap sobre validación (B = 200)}
+\NormalTok{rng\_boot }\OperatorTok{=}\NormalTok{ np.random.default\_rng(RANDOM\_STATE)}
+\NormalTok{n\_val }\OperatorTok{=} \BuiltInTok{len}\NormalTok{(y\_val)}
+\NormalTok{boot\_accs }\OperatorTok{=}\NormalTok{ np.array([}
+\NormalTok{    np.mean(y\_val[idx] }\OperatorTok{==}\NormalTok{ y\_pred[idx])}
+    \ControlFlowTok{for}\NormalTok{ idx }\KeywordTok{in}\NormalTok{ (rng\_boot.integers(}\DecValTok{0}\NormalTok{, n\_val, size}\OperatorTok{=}\NormalTok{n\_val) }\ControlFlowTok{for}\NormalTok{ \_ }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(N\_BOOTSTRAP))}
+\NormalTok{])}
+\NormalTok{ci\_low, ci\_high }\OperatorTok{=}\NormalTok{ np.percentile(boot\_accs, [}\FloatTok{2.5}\NormalTok{, }\FloatTok{97.5}\NormalTok{])}
+\NormalTok{se\_boot }\OperatorTok{=} \BuiltInTok{float}\NormalTok{(np.std(boot\_accs, ddof}\OperatorTok{=}\DecValTok{1}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
 
-\textbf{Por qué se diseña así la arquitectura y optimización de la CNN:}
+\textbf{Diseño de la arquitectura y regularización de la CNN:}
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Jerarquía convolucional con
   \texttt{padding=\textquotesingle{}same\textquotesingle{}}
-  (\texttt{32\ -\textgreater{}\ 64\ -\textgreater{}\ 128} filtros de}
-  \(3 \times 3\)): Preserva la información de los bordes de la
+  (\texttt{32\ -\textgreater{}\ 64\ -\textgreater{}\ 128} filtros de
+  \(3 \times 3\)):} preserva la información de los bordes de la
   cuadrícula de \(28 \times 28\) antes de cada reducción espacial
   mediante \texttt{MaxPooling2D} (\(28 \to 14 \to 7 \to 3\)), extrayendo
   progresivamente bordes locales, curvaturas y configuraciones
   topológicas globales.
 \item
-  \textbf{Regularización estructural (\texttt{BatchNormalization},
-  \texttt{SpatialDropout2D(0.25)} y \texttt{Dropout(0.5)}):} Previene la
-  co-adaptación de mapas de activación adyacentes y estabiliza el
-  descenso estocástico con \texttt{adam}, mientras que
+  \textbf{Integración canónica de \emph{Batch Normalization}
+  (\texttt{use\_bias=False} \(\to\) \texttt{BatchNormalization} \(\to\)
+  \texttt{ReLU}):} de acuerdo con Ioffe y Szegedy
+  (\citeproc{ref-ioffe2015}{2015}) y la
+  Proposición~\ref{prp-invarianza-sesgo-bn}, omitir el sesgo
+  convolucional elimina \(224\) parámetros redundantes
+  (\(32 + 64 + 128\)) absorbidos por \(\beta_f\), y normalizar las
+  preactivaciones antes de la no linealidad estabiliza la distribución
+  que recibe cada bloque.
+\item
+  \textbf{Regularización estocástica y parada temprana:} la combinación
+  de \texttt{SpatialDropout2D(0.25)} (\citeproc{ref-tompson2015}{Tompson
+  et~al. 2015}) en los bloques convolucionales y \texttt{Dropout(0.5)}
+  (\citeproc{ref-srivastava2014}{Srivastava et~al. 2014}) en la capa
+  densa mitiga la co-adaptación de mapas y neuronas, mientras que
   \texttt{EarlyStopping(patience=7,\ restore\_best\_weights=True)}
-  detiene automáticamente el entrenamiento al alcanzar el mínimo de
+  restaura automáticamente los pesos correspondientes al mínimo de
   pérdida de validación.
 \end{itemize}
 
 \section{Resultados Experimentales y Análisis
 Comparativo}\label{resultados-experimentales-y-anuxe1lisis-comparativo}
 
-Ambos modelos fueron ejecutados sobre el conjunto completo de
-\(45{,}000\) muestras (\(36{,}000\) de entrenamiento y \(9{,}000\) de
-validación, con \(500\) instancias por glifo en validación). La
-Tabla~\ref{tbl-comparativa-modelos} resume las métricas globales de
-desempeño, incertidumbre estadística y eficiencia computacional
-obtenidas.
+Ambos modelos fueron ejecutados de principio a fin sobre el mismo
+hardware CPU (2 núcleos lógicos, \(12.67\text{ GB}\) de RAM) y el
+conjunto completo de \(45{,}000\) muestras (\(36{,}000\) de
+entrenamiento y \(9{,}000\) de validación, con \(500\) instancias por
+glifo en validación). La Tabla~\ref{tbl-comparativa-modelos} resume las
+métricas globales de desempeño, incertidumbre estadística, complejidad
+paramétrica y eficiencia computacional obtenidas.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -6328,8 +6584,8 @@ obtenidas.
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \caption{Comparación cuantitativa entre el Modelo Oculto de Markov
-Categórico de Bakis y la Red Neuronal Convolucional sobre el conjunto de
-validación
+Categórico de Bakis y la Red Neuronal Convolucional ejecutados sobre el
+mismo entorno CPU y el conjunto de validación
 (\(N_{\text{val}} = 9{,}000\)).}\label{tbl-comparativa-modelos}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -6357,34 +6613,141 @@ Diferencia / Relación
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{Exactitud Global (\emph{Accuracy})} & \(50.03\%\) & \(99.38\%\)
-& \(+49.35\text{ pp}\) a favor de CNN \\
-\textbf{IC Bootstrap} \(95\%\) (\(B = 200\)) & \([48.93\%,\; 51.02\%]\)
-& \([99.23\%,\; 99.54\%]\) & Intervalos completamente disjuntos \\
-\textbf{Macro F1-Score} & \(0.50\) & \(0.99\) & \(+0.49\) puntos de F1
-promedio \\
-\textbf{Parámetros Entrenables} & \(27{,}810\) \emph{(18 modelos}
-\(\times\) 1,545) & \(392{,}914\) \emph{(1.50 MB)} & HMM usa
-\(14.1\times\) menos parámetros \\
-\textbf{Tiempo Total de Entrenamiento} & \(2{,}061.18\text{ s}\)
-\emph{(978.5s rasgos + 1,082.7s EM)} & \(419.29\text{ s}\) \emph{(39
-épocas en GPU)} & CNN es \(4.9\times\) más rápida \\
-\textbf{Tiempo de Inferencia (9,000 glifos)} & \(48.310\text{ s}\)
-(\(5.37\text{ ms/glifo}\)) & \(1.749\text{ s}\)
-(\(0.194\text{ ms/glifo}\)) & CNN es \(27.6\times\) más rápida \\
+\textbf{Exactitud Global (\emph{Accuracy})} & \(50.38\%\) & \(99.03\%\)
+& \(+48.65\text{ pp}\) a favor de CNN \\
+\textbf{IC Bootstrap \(95\%\) (\(B = 200\))} & \([49.34\%,\; 51.35\%]\)
+(\(\text{EE} = 0.54\%\)) & \([98.82\%,\; 99.20\%]\)
+(\(\text{EE} = 0.11\%\)) & Intervalos completamente disjuntos \\
+\textbf{Macro Precision / Recall / F1} & \(0.54\ /\ 0.50\ /\ 0.50\) &
+\(0.99\ /\ 0.99\ /\ 0.99\) & \(+0.49\) puntos en Macro F1 \\
+\textbf{Parámetros Entrenables (Libres)} & \(27{,}702\)
+(\(18 \times 1{,}539\); \(27{,}918\) activos) & \(392{,}690\)
+(\(393{,}138\) totales; \(1.50\text{ MB}\)) & HMM usa \(14.2\times\)
+menos parámetros \\
+\textbf{Tiempo Total de Entrenamiento (CPU)} & \(2{,}671.18\text{ s}\)
+(\(1{,}477.69\text{ s}\) rasgos + \(1{,}193.49\text{ s}\) EM) &
+\(5{,}592.48\text{ s}\) (\(44\) épocas; mejor época: \(37\)) & HMM es
+\(2.1\times\) más rápido en CPU \\
+\textbf{Tiempo de Inferencia (\(9{,}000\) glifos, CPU)} &
+\(62.621\text{ s}\) (\(6.96\text{ ms/glifo}\)) & \(6.307\text{ s}\)
+(\(0.701\text{ ms/glifo}\)) & CNN es \(9.9\times\) más rápida en CPU \\
+\end{longtable}
+
+Para examinar el comportamiento detallado en cada grafema del
+repertorio, la Tabla~\ref{tbl-metricas-clase} presenta las métricas de
+precisión (\emph{Precision}), exhaustividad (\emph{Recall}) y puntaje F1
+(\emph{F1-Score}) por clase para ambos modelos sobre las \(500\)
+instancias de validación de cada glifo.
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0814}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1744}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1395}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0930}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1744}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1395}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0930}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1047}}@{}}
+\caption{Desempeño detallado por clase sobre el conjunto de validación
+(\(N_{\text{val}} = 9{,}000\), \(500\) muestras por glifo) para
+\emph{CategoricalHMM} y
+\emph{CNN}.}\label{tbl-metricas-clase}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Glifo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+HMM Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+HMM Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+HMM F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CNN Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CNN Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CNN F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Soporte
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Glifo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+HMM Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+HMM Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+HMM F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CNN Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CNN Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CNN F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Soporte
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{A} & \(0.23\) & \(0.15\) & \(0.18\) & \(0.99\) & \(0.98\) &
+\(0.98\) & \(500\) \\
+\texttt{Ch} & \(0.25\) & \(0.27\) & \(0.26\) & \(0.98\) & \(0.98\) &
+\(0.98\) & \(500\) \\
+\texttt{E} & \(0.31\) & \(0.35\) & \(0.33\) & \(0.99\) & \(0.98\) &
+\(0.98\) & \(500\) \\
+\texttt{HJ} & \(0.41\) & \(0.91\) & \(0.57\) & \(0.99\) & \(1.00\) &
+\(0.99\) & \(500\) \\
+\texttt{I} & \(0.73\) & \(0.42\) & \(0.54\) & \(0.96\) & \(0.97\) &
+\(0.97\) & \(500\) \\
+\texttt{K} & \(0.59\) & \(0.32\) & \(0.41\) & \(1.00\) & \(1.00\) &
+\(1.00\) & \(500\) \\
+\texttt{L} & \(0.78\) & \(0.56\) & \(0.65\) & \(0.98\) & \(0.99\) &
+\(0.99\) & \(500\) \\
+\texttt{M} & \(0.70\) & \(0.63\) & \(0.66\) & \(0.99\) & \(0.99\) &
+\(0.99\) & \(500\) \\
+\texttt{N} & \(0.82\) & \(0.58\) & \(0.68\) & \(1.00\) & \(1.00\) &
+\(1.00\) & \(500\) \\
+\texttt{O} & \(0.71\) & \(0.89\) & \(0.79\) & \(1.00\) & \(1.00\) &
+\(1.00\) & \(500\) \\
+\texttt{P} & \(0.27\) & \(0.54\) & \(0.36\) & \(0.99\) & \(0.99\) &
+\(0.99\) & \(500\) \\
+\texttt{S} & \(0.37\) & \(0.32\) & \(0.35\) & \(1.00\) & \(0.99\) &
+\(0.99\) & \(500\) \\
+\texttt{Sh} & \(0.46\) & \(0.46\) & \(0.46\) & \(1.00\) & \(1.00\) &
+\(1.00\) & \(500\) \\
+\texttt{T} & \(0.63\) & \(0.71\) & \(0.67\) & \(0.99\) & \(1.00\) &
+\(0.99\) & \(500\) \\
+\texttt{TS} & \(0.70\) & \(0.63\) & \(0.66\) & \(1.00\) & \(1.00\) &
+\(1.00\) & \(500\) \\
+\texttt{Tl} & \(0.55\) & \(0.32\) & \(0.41\) & \(0.99\) & \(1.00\) &
+\(0.99\) & \(500\) \\
+\texttt{UW} & \(0.49\) & \(0.52\) & \(0.51\) & \(0.98\) & \(0.96\) &
+\(0.97\) & \(500\) \\
+\texttt{Y} & \(0.71\) & \(0.47\) & \(0.57\) & \(1.00\) & \(1.00\) &
+\(1.00\) & \(500\) \\
+\textbf{Promedio macro} & \textbf{\(0.54\)} & \textbf{\(0.50\)} &
+\textbf{\(0.50\)} & \textbf{\(0.99\)} & \textbf{\(0.99\)} &
+\textbf{\(0.99\)} & \textbf{\(9{,}000\)} \\
 \end{longtable}
 
 \subsection{\texorpdfstring{Análisis del desempeño del Modelo Oculto de
 Markov
 (\emph{CategoricalHMM})}{Análisis del desempeño del Modelo Oculto de Markov (CategoricalHMM)}}\label{anuxe1lisis-del-desempeuxf1o-del-modelo-oculto-de-markov-categoricalhmm}
 
-La cuantificación de los descriptores geométricos produjo una
-\textbf{entropía de Shannon de} \(H(Y) = 4.3121 \text{ bits}\) sobre el
-máximo teórico de \(8.0000 \text{ bits}\), confirmando que la
-discretización conserva diversidad morfológica sin colapsar en un único
-símbolo trivial, aunque concentra la masa probabilística en
-aproximadamente \(2^{4.31} \approx 20\) configuraciones verticales
-dominantes.
+La cuantificación de los descriptores geométricos sobre el conjunto de
+entrenamiento produjo una \textbf{entropía de Shannon}
+(\citeproc{ref-shannon1948}{Shannon 1948}) de
+\(H(Y_{\text{train}}) = 4.3122 \text{ bits}\) (\(4.3121 \text{ bits}\)
+sobre el conjunto total) frente al máximo teórico de
+\(8.0000 \text{ bits}\). Esto confirma que la discretización conserva
+diversidad morfológica sin colapsar en unos pocos símbolos triviales,
+aunque concentra la masa probabilística en un número efectivo aproximado
+de \(2^{4.3122} \approx 20\) configuraciones verticales dominantes.
 
 \begin{figure}
 
@@ -6402,55 +6765,62 @@ aprendida para el glifo A (derecha).}
 
 \end{figure}%
 
-Como se observa en la Figura~\ref{fig-resultados-hmm}, el comportamiento
-del HMM revela tres hallazgos fundamentales:
+Como se aprecia en la Tabla~\ref{tbl-metricas-clase} y la
+Figura~\ref{fig-resultados-hmm}, el comportamiento del HMM revela tres
+hallazgos principales:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Verificación empírica de la topología de Bakis:} En el panel
+  \textbf{Verificación empírica de la topología de Bakis:} en el panel
   derecho de la Figura~\ref{fig-resultados-hmm}, la matriz de transición
-  aprendida para el glifo \emph{A} presenta valores estrictamente
+  aprendida para el glifo \texttt{A} exhibe valores estrictamente
   iguales a \(0.00\) en toda la región triangular inferior (\(j < i\)) y
-  fuera de la banda \(\Delta = 2\), culminando en un estado final
-  absorbente (\(a_{66} = 1.00\)). Esto demuestra que el algoritmo
-  Baum-Welch respeta la restricción de progresión unidireccional de
-  izquierda a derecha.
+  por encima de la banda \(\Delta = 2\), culminando en un estado final
+  absorbente (\(a_{66} = 1.00\)). Esto confirma experimentalmente la
+  Proposición~\ref{prp-invarianza-ceros-bakis} y la progresión
+  unidireccional izquierda-derecha de las seis fases latentes.
 \item
-  \textbf{Alta discriminabilidad en glifos con envolvente asimétrica:}
-  Los caracteres \textbf{\texttt{O}} (\(\text{Recall} = 92\%\),
-  \(\text{F1} = 0.80\)), \textbf{\texttt{HJ}} (\(\text{Recall} = 89\%\),
-  \(\text{F1} = 0.55\)), \textbf{\texttt{T}} (\(\text{Recall} = 69\%\),
-  \(\text{F1} = 0.65\)) y \textbf{\texttt{M}} (\(\text{Recall} = 63\%\),
-  \(\text{F1} = 0.68\)) son identificados con alta eficacia gracias a
-  que su perfil vertical cambia de manera distintiva a lo largo del eje
-  horizontal.
+  \textbf{Discriminabilidad favorable en glifos con perfil horizontal
+  distintivo:} los caracteres \texttt{O} (\(\text{Recall} = 0.89\),
+  \(\text{F1} = 0.79\)), \texttt{N} (\(\text{Precision} = 0.82\),
+  \(\text{F1} = 0.68\)), \texttt{T} (\(\text{Recall} = 0.71\),
+  \(\text{F1} = 0.67\)), \texttt{M} (\(\text{F1} = 0.66\)), \texttt{TS}
+  (\(\text{F1} = 0.66\)) y \texttt{L} (\(\text{F1} = 0.65\)) obtienen el
+  mejor desempeño gracias a que la variación de su centroide y
+  envolvente vertical a lo largo del eje horizontal genera secuencias
+  diferenciables. El glifo \texttt{HJ} alcanza el mayor \emph{recall}
+  (\(0.91\)), aunque con precisión moderada (\(0.41\),
+  \(\text{F1} = 0.57\)), actuando como clase atractora para trazos
+  geométricamente ambiguos.
 \item
   \textbf{Ambigüedad por proyección dimensional en glifos con trazos
-  compuestos:} Los glifos \textbf{\texttt{A}} (\(\text{F1} = 0.17\)),
-  \textbf{\texttt{Ch}} (\(\text{F1} = 0.25\)) y \textbf{\texttt{E}}
-  (\(\text{F1} = 0.31\)) presentan las tasas más altas de confusión
-  cruzada con \texttt{P} y \texttt{HJ}. Asimismo, existe una confusión
-  simétrica marcada entre \textbf{\texttt{I}} y \textbf{\texttt{UW}}
-  (\(126\) muestras de \texttt{I} clasificadas como \texttt{UW} y \(57\)
-  viceversa). Este fenómeno evidencia la limitación teórica anticipada
-  en el mapeo \(\mathbb{R}^{28 \times 28} \to O^{13}\): al proyectar
-  rebanadas verticales mediante centroides y espesores agregados, dos
-  glifos distintos cuyas secciones verticales poseen similar altura
-  media y grosor generan secuencias de símbolos casi idénticas.
+  compuestos:} los glifos \texttt{A} (\(\text{Recall} = 0.15\),
+  \(\text{F1} = 0.18\)), \texttt{Ch} (\(\text{F1} = 0.26\)), \texttt{E}
+  (\(\text{F1} = 0.33\)), \texttt{S} (\(\text{F1} = 0.35\)) y \texttt{P}
+  (\(\text{F1} = 0.36\)) concentran las tasas más severas de confusión
+  cruzada. Asimismo, \texttt{I} (\(\text{Recall} = 0.42\),
+  \(\text{F1} = 0.54\)) y \texttt{UW} (\(\text{Precision} = 0.49\),
+  \(\text{F1} = 0.51\)) muestran una superposición estructural notable.
+  Este comportamiento materializa la limitación teórica anticipada en la
+  proyección \(\mathbb{R}^{28 \times 28} \to O^{13}\): al resumir cada
+  rebanada vertical mediante momentos agregados y truncar las
+  transiciones a \(2\) bits, caracteres distintos con distribuciones
+  verticales medias similares generan secuencias observables
+  difícilmente separables.
 \end{enumerate}
 
 \subsection{\texorpdfstring{Análisis del desempeño de la Red Neuronal
 Convolucional
 (\emph{CNN})}{Análisis del desempeño de la Red Neuronal Convolucional (CNN)}}\label{anuxe1lisis-del-desempeuxf1o-de-la-red-neuronal-convolucional-cnn}
 
-Por su parte, la arquitectura convolucional alcanzó una
-\textbf{exactitud global de} \(99.38\%\)
-(\(\text{IC } 95\%: [99.23\%, 99.54\%]\)) y un
-\(\text{Macro F1-Score} = 0.99\), activando la parada temprana en la
-época \(39\) tras alcanzar su pérdida mínima de validación en la época
-\(32\) (\(\text{val\_loss} = 0.0182\)).
+Por su parte, la arquitectura convolucional con normalización por lotes
+sobre preactivaciones alcanzó una \textbf{exactitud global de
+\(99.03\%\)} (\(\text{IC } 95\%: [98.82\%, 99.20\%]\),
+\(\text{EE} = 0.11\%\)) y un \(\text{Macro F1-Score} = 0.99\), activando
+la parada temprana en la época \(44\) tras alcanzar su pérdida mínima de
+validación en la época \(37\) (\(\text{val\_loss} = 0.0251\)).
 
 \begin{figure}
 
@@ -6467,34 +6837,45 @@ conjunto de validación (derecha).}
 
 \end{figure}%
 
-A partir de la Figura~\ref{fig-resultados-cnn} se destacan los
-siguientes aspectos:
+A partir de la Tabla~\ref{tbl-metricas-clase} y la
+Figura~\ref{fig-resultados-cnn} se desprenden tres conclusiones
+operativas:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Estabilidad de convergencia y ausencia de sobreajuste:} La
-  pérdida de validación desciende de manera paralela a la de
-  entrenamiento sin divergir en épocas tardías, confirmando la
-  efectividad conjunta de \texttt{BatchNormalization},
-  \texttt{SpatialDropout2D(0.25)} y la aumentación estocástica en línea.
+  \textbf{Estabilidad de convergencia y control del sobreajuste:} la
+  pérdida de validación desciende de \(0.3435\) en la época \(1\) hasta
+  \(0.0251\) en la época \(37\), manteniéndose consistentemente por
+  debajo de la pérdida de entrenamiento perturbada por
+  \emph{SpatialDropout2D}, \emph{Dropout} y aumentación en línea. Esto
+  confirma que la secuencia
+  \texttt{Conv2D(use\_bias=False)\ -\textgreater{}\ BatchNormalization\ -\textgreater{}\ ReLU}
+  estabiliza eficazmente la optimización con Adam.
 \item
-  \textbf{Resolución de ambigüedades topológicas 2D:} Al operar
-  directamente sobre vecindades bidimensionales mediante filtros
-  aprendidos, la CNN elimina prácticamente todas las confusiones
-  estructurales del HMM: los glifos \texttt{A}, \texttt{Ch}, \texttt{E},
-  \texttt{P} y \texttt{HJ} alcanzan valores de \(\text{F1}\) entre
-  \(0.98\) y \(1.00\), y el par morfológicamente cercano \texttt{I}
-  vs.~\texttt{UW} reduce sus errores cruzados de \(183\) (en el HMM) a
-  apenas \(23\) instancias (\(14\) y \(9\) respectivamente, logrando
-  \(\text{F1} = 0.98\) en ambos).
+  \textbf{Resolución de ambigüedades topológicas 2D:} al operar
+  directamente sobre vecindades bidimensionales, la CNN resuelve casi
+  por completo las confusiones estructurales del HMM: seis grafemas
+  (\texttt{K}, \texttt{N}, \texttt{O}, \texttt{Sh}, \texttt{TS} y
+  \texttt{Y}) alcanzan \(\text{F1} = 1.00\), otros siete (\texttt{HJ},
+  \texttt{L}, \texttt{M}, \texttt{P}, \texttt{S}, \texttt{T} y
+  \texttt{Tl}) alcanzan \(\text{F1} = 0.99\), y los glifos críticos del
+  HMM (\texttt{A}, \texttt{Ch} y \texttt{E}) ascienden a
+  \(\text{F1} = 0.98\). Incluso el par morfológicamente más próximo
+  (\texttt{I} y \texttt{UW}) mantiene un desempeño sobresaliente
+  (\(\text{F1} = 0.97\) en ambos).
 \item
-  \textbf{Eficiencia computacional en producción:} Gracias a la
-  paralelización matricial de las operaciones de convolución en GPU, la
-  CNN completa tanto el entrenamiento (\(419.29\text{ s}\)) como la
-  inferencia por lote (\(0.194\text{ ms}\) por glifo) en una fracción
-  del tiempo requerido por el cálculo secuencial ventana a ventana del
-  HMM.
+  \textbf{Compromiso computacional en entrenamiento frente a inferencia
+  sobre CPU:} al ejecutarse ambos enfoques en igualdad estricta de
+  hardware sin GPU, el entrenamiento completo del HMM
+  (\(2{,}671.18\text{ s}\)) resulta \(2.1\) veces más rápido que las
+  \(44\) épocas de retropropagación de la CNN (\(5{,}592.48\text{ s}\)).
+  Sin embargo, en fase de despliegue e inferencia por lotes, la CNN
+  clasifica los \(9{,}000\) glifos en apenas \(6.307\text{ s}\)
+  (\(0.701\text{ ms/glifo}\)), siendo \(9.9\) veces más veloz que la
+  evaluación secuencial de los \(18\) modelos HMM (\(62.621\text{ s}\),
+  \(6.96\text{ ms/glifo}\)), ventaja que se amplifica en entornos con
+  aceleración GPU.
 \end{itemize}
 
 \bookmarksetup{startatroot}
@@ -6506,141 +6887,159 @@ Futuro}\label{conclusiones-y-trabajo-futuro}
 Hipótesis}\label{suxedntesis-de-resultados-y-validaciuxf3n-de-la-hipuxf3tesis}
 
 El presente trabajo de tesis abordó el problema del reconocimiento
-óptico de caracteres (OCR) aplicado a los \(18\) glifos del alfabeto
-náhuatl mediante el contraste matemático, algorítmico y empírico de dos
-paradigmas fundamentales: un modelo generativo secuencial basado en
-\textbf{Modelos Ocultos de Markov Categóricos con topología de Bakis
-(\texttt{CategoricalHMM})} y un modelo discriminativo profundo basado en
-\textbf{Redes Neuronales Convolucionales (\texttt{CNN})}.
+óptico de caracteres (OCR) aplicado a los \(18\) glifos del
+\emph{Abecedario Provisional Náhuatl} mediante el contraste matemático,
+algorítmico y empírico de dos paradigmas fundamentales: un modelo
+generativo secuencial basado en \textbf{Modelos Ocultos de Markov
+Categóricos con topología de Bakis (\texttt{CategoricalHMM})} y un
+modelo discriminativo profundo basado en \textbf{Redes Neuronales
+Convolucionales (\texttt{CNN})}.
 
-A partir de la evidencia experimental obtenida bajo condiciones
-estrictamente equiparables (\(45{,}000\) muestras monocromáticas de
-\(28 \times 28\) píxeles, partición estratificada idéntica
-\(80\% / 20\%\) y remuestreo \emph{bootstrap} no paramétrico con
-\(B = 200\) réplicas), se \textbf{confirma plenamente la hipótesis
-planteada}:
+A partir de la evidencia experimental obtenida sobre el mismo entorno de
+cómputo en CPU, el mismo conjunto de datos balanceado de \(45{,}000\)
+muestras monocromáticas de \(28 \times 28\) píxeles, una partición
+estratificada compartida \(80\% / 20\%\) y remuestreo \emph{bootstrap}
+no paramétrico con \(B = 200\) réplicas, los resultados
+\textbf{respaldan de forma concluyente la superioridad discriminativa
+del enfoque convolucional} dentro del protocolo evaluado:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
   \textbf{Superioridad discriminativa y preservación topológica
-  bidimensional:} La arquitectura CNN alcanzó una exactitud global de
-  \(99.38\%\) (\(\text{IC } 95\%: [99.23\%, 99.54\%]\)) y un
-  \(\text{Macro F1-Score} = 0.99\), superando por \(+49.35\) puntos
+  bidimensional:} la arquitectura CNN con normalización por lotes
+  alcanzó una exactitud global de \(99.03\%\)
+  (\(\text{IC } 95\%: [98.82\%, 99.20\%]\), \(\text{EE} = 0.11\%\)) y un
+  \(\text{Macro F1-Score} = 0.99\), superando por \(+48.65\) puntos
   porcentuales al \texttt{CategoricalHMM} de Bakis, el cual obtuvo una
-  exactitud global de \(50.03\%\)
-  (\(\text{IC } 95\%: [48.93\%, 51.02\%]\)). Al ser completamente
-  disjuntos los intervalos de confianza \emph{bootstrap} al \(95\%\), la
-  diferencia de desempeño es estadísticamente significativa.
+  exactitud global de \(50.38\%\)
+  (\(\text{IC } 95\%: [49.34\%, 51.35\%]\), \(\text{EE} = 0.54\%\)). Al
+  resultar completamente disjuntos los intervalos de confianza
+  \emph{bootstrap} al \(95\%\), la diferencia de desempeño es
+  estadísticamente significativa.
 \item
   \textbf{El costo de la proyección dimensional en modelos
-  secuenciales:} El análisis de la entropía de Shannon sobre el alfabeto
-  discretizado de \(256\) símbolos (\(H(Y) = 4.3121 \text{ bits}\)) y
-  las matrices de confusión demostraron que proyectar una cuadrícula
+  secuenciales:} la entropía de Shannon sobre el alfabeto discretizado
+  de \(256\) símbolos en entrenamiento
+  (\(H(Y_{\text{train}}) = 4.3122 \text{ bits}\)) y las métricas
+  detalladas por clase evidenciaron que proyectar una cuadrícula
   bidimensional \(\mathbb{R}^{28 \times 28}\) hacia una secuencia
   unidimensional de ventanas deslizantes verticales \(O^{13}\) conlleva
   una pérdida irreversible de conectividad espacial. Si bien el HMM de
-  Bakis modela con alta eficacia glifos de envolvente horizontal
-  asimétrica (\texttt{O} con \(92\%\) de \emph{recall}, \texttt{HJ} con
-  \(89\%\)), colapsa ante caracteres compuestos cuyos perfiles
-  verticales agregados se solapan (\texttt{A}, \texttt{Ch}, \texttt{E} y
-  \texttt{P}, o el par \texttt{I} vs.~\texttt{UW}). Por el contrario,
-  los filtros convolucionales bidimensionales operan directamente sobre
-  vecindades locales en ambos ejes, preservando simultáneamente
-  curvaturas, intersecciones y puntos diacríticos.
+  Bakis modela con eficacia aceptable glifos de perfil horizontal
+  distintivo (\texttt{O} con \(\text{F1} = 0.79\), \texttt{N} con
+  \(\text{F1} = 0.68\) y \texttt{T} con \(\text{F1} = 0.67\)), se
+  degrada marcadamente ante grafemas compuestos cuyos perfiles
+  verticales agregados se solapan (\texttt{A} con \(\text{F1} = 0.18\),
+  \texttt{Ch} con \(\text{F1} = 0.26\), \texttt{E} con
+  \(\text{F1} = 0.33\) y \texttt{S} con \(\text{F1} = 0.35\)). Por el
+  contrario, los filtros convolucionales bidimensionales operan
+  directamente sobre vecindades locales en ambos ejes, alcanzando
+  \(\text{F1} \ge 0.97\) en las \(18\) clases (incluidos seis grafemas
+  con \(\text{F1} = 1.00\)).
 \item
   \textbf{Compromiso entre parsimonia paramétrica, interpretabilidad y
-  eficiencia:} Desde una perspectiva matemática, el HMM ofrece una
-  estructura altamente interpretable y compacta (\(27{,}810\) parámetros
-  totales distribuidos en \(18\) modelos independientes, \(14.1\) veces
-  menos que los \(392{,}914\) parámetros entrenables de la CNN), donde
-  las matrices de transición \(A_c\) y emisión \(E_c\) admiten una
-  lectura probabilística directa de las fases izquierda-derecha del
-  glifo. No obstante, en términos computacionales prácticos, la
-  paralelización tensorial en GPU permite que la CNN entrene \(4.9\)
-  veces más rápido (\(419.29\text{ s}\) frente a
-  \(2{,}061.18\text{ s}\)) y ejecute la inferencia \(27.6\) veces más
-  rápido (\(0.194\text{ ms/glifo}\) frente a \(5.37\text{ ms/glifo}\)).
+  costo computacional:} desde el punto de vista estructural, el ensamble
+  HMM ofrece una representación compacta e interpretable (\(27{,}702\)
+  parámetros libres distribuidos en \(18\) modelos independientes,
+  \(14.2\) veces menos que los \(392{,}690\) parámetros entrenables de
+  la CNN), donde las matrices de transición \(A_c\) y emisión \(E_c\)
+  admiten una lectura probabilística directa de las fases
+  izquierda-derecha del glifo. En igualdad estricta de hardware sobre
+  CPU, el HMM requiere \(2.1\) veces menos tiempo total de entrenamiento
+  (\(2{,}671.18\text{ s}\) frente a \(5{,}592.48\text{ s}\) en \(44\)
+  épocas de la CNN); no obstante, en etapa de inferencia la CNN resulta
+  \(9.9\) veces más rápida (\(0.701\text{ ms/glifo}\) frente a
+  \(6.96\text{ ms/glifo}\)), consolidando su ventaja operativa en
+  despliegue.
 \end{enumerate}
 
 \section{Cumplimiento de los Objetivos
 Específicos}\label{cumplimiento-de-los-objetivos-especuxedficos}
 
-A lo largo del desarrollo de esta investigación se satisficieron de
-manera íntegra los objetivos establecidos:
+A lo largo de la investigación se cumplieron los objetivos técnicos
+planteados:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Construcción del repositorio digital:} Ante la ausencia de
-  bases de datos abiertas para la escritura náhuatl, se diseñó y generó
-  un conjunto de datos sintético controlado y perfectamente balanceado
-  de \(45{,}000\) imágenes (\(2{,}500\) por clase), incorporando
+  \textbf{Construcción del conjunto de datos digital:} ante la ausencia
+  de bases de datos abiertas para el repertorio gráfico náhuatl, se
+  generó un conjunto de datos sintético controlado y balanceado de
+  \(45{,}000\) imágenes (\(2{,}500\) por clase), incorporando
   transformaciones del grupo afín \(\mathrm{Aff}(2)\) y perturbaciones
-  de ruido para emular condiciones documentales reales.
+  de ruido y degradación de tinta.
 \item
-  \textbf{Formalización matemática:} Se establecieron con rigor los
-  fundamentos de ambos enfoques, desde los espacios de probabilidad
-  filtrados, las ecuaciones de Kolmogorov y el semigrupo
-  \(P(t) = e^{Qt}\) que sustentan la discretización hacia los algoritmos
-  de Baum-Welch, Viterbi y la topología de Bakis, hasta la formulación
-  tensorial de la convolución, la equivarianza por traslación y la
-  regularización estocástica (\emph{SpatialDropout2D} y \emph{Adam}) en
-  las CNN.
+  \textbf{Formalización matemática:} se desarrollaron de forma
+  axiomática los fundamentos de ambos enfoques, desde los espacios de
+  probabilidad filtrados, las ecuaciones diferenciales de Kolmogorov y
+  el semigrupo \(P(t) = e^{Qt}\) que sustentan el esqueleto discreto, el
+  algoritmo Baum-Welch, Viterbi, el suavizado de Laplace y la topología
+  de Bakis, hasta la estructura euclidiana de los tensores de imagen, la
+  equivarianza por traslación, la optimización estocástica con Adam, la
+  normalización por lotes (\emph{Batch Normalization}) y la
+  regularización con \emph{Dropout} y \emph{SpatialDropout2D} en las
+  CNN.
 \item
-  \textbf{Evaluación comparativa reproducible:} Se implementaron ambos
-  pipelines en Python bajo una partición determinista compartida,
-  cuantificando tanto la incertidumbre estadística (\emph{bootstrap})
-  como las métricas detalladas por clase y los tiempos de cómputo.
+  \textbf{Evaluación comparativa reproducible:} se implementaron ambos
+  flujos de procesamiento en Python bajo una partición determinista
+  compartida y el mismo hardware CPU, cuantificando la incertidumbre
+  estadística (\emph{bootstrap}), las métricas completas por clase, el
+  conteo exacto de parámetros y los tiempos de entrenamiento e
+  inferencia.
 \end{itemize}
 
 \section{Limitaciones del Estudio y Trabajo
 Futuro}\label{limitaciones-del-estudio-y-trabajo-futuro}
 
-Si bien los resultados demuestran que las redes neuronales
-convolucionales constituyen el estándar óptimo para la clasificación de
-glifos náhuatl aislados, el análisis realizado abre tres líneas
-naturales de investigación futura:
+Si bien la evidencia empírica demuestra que las redes neuronales
+convolucionales constituyen una herramienta altamente eficaz para
+clasificar glifos del náhuatl aislados, el análisis crítico del
+protocolo experimental señala tres limitaciones y líneas prioritarias de
+trabajo futuro:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Arquitecturas Híbridas CNN-HMM para transcripción de líneas
-  completas:} Mientras que la CNN sobresale en el reconocimiento de
-  caracteres previamente segmentados, los Modelos Ocultos de Markov
-  poseen una ventaja estructural insustituible para la alineación
-  temporal de secuencias de longitud variable sin segmentación previa.
-  Como extensión directa de esta tesis, se propone acoplar ambos
-  paradigmas en un esquema híbrido \textbf{CNN-HMM} (o redes
-  convolucionales-recurrentes con pérdida CTC), donde la CNN actúe como
-  extractor de características espaciales 2D que alimente las
-  verosimilitudes de emisión de una cadena de Bakis para transcribir
-  palabras y códices completos de forma continua.
+  \textbf{Partición agrupada por plantilla base (\emph{GroupKFold}) y
+  control de aumentación:} debido a que la partición aleatoria
+  estratificada distribuye variantes sintéticas derivadas de las mismas
+  \(25\) plantillas manuales entre entrenamiento y validación ---y a que
+  la CNN empleó aumentación ligera adicional en línea---, los resultados
+  miden la generalización dentro del espectro de estilos modelado. En
+  futuras iteraciones del conjunto de datos, resulta prioritario
+  implementar validación cruzada agrupada por plantilla madre
+  (\emph{GroupKFold}) para evaluar de manera más estricta la
+  generalización hacia estilos caligráficos completamente inéditos.
 \item
-  \textbf{Evaluación sobre manuscritos históricos reales y aprendizaje
-  por transferencia:} Validar y calibrar los modelos entrenados sobre
-  fotografías de códices coloniales y documentos históricos
-  digitalizados, empleando técnicas de adaptación de dominio
-  (\emph{Domain Adaptation}) y \emph{Fine-Tuning} para absorber
-  variaciones paleográficas no contempladas en las plantillas
-  sintéticas.
+  \textbf{Arquitecturas híbridas CNN-HMM para transcripción continua:}
+  mientras la CNN sobresale en el reconocimiento de grafemas previamente
+  segmentados, los Modelos Ocultos de Markov conservan una ventaja
+  estructural relevante para alinear secuencias de longitud variable sin
+  segmentación explícita. Como extensión natural, se propone acoplar
+  ambos paradigmas en esquemas híbridos \textbf{CNN-HMM} ---o redes
+  convolucionales-recurrentes con pérdida CTC---, donde los bloques
+  convolucionales actúen como extractores bidimensionales de
+  características que alimenten las emisiones de una cadena
+  izquierda-derecha para transcribir palabras y líneas completas.
 \item
-  \textbf{Partición agrupada por plantilla base (\emph{GroupKFold}):} En
-  futuras expansiones del dataset sintético, implementar esquemas de
-  validación cruzada agrupados por plantilla madre para medir de forma
-  aún más estricta la capacidad de generalización frente a estilos
-  caligráficos completamente inéditos.
+  \textbf{Validación sobre documentos históricos reales y adaptación de
+  dominio:} calibrar y evaluar los modelos sobre fotografías de códices
+  y manuscritos reales mediante aprendizaje por transferencia
+  (\emph{fine-tuning}) y adaptación de dominio (\emph{domain
+  adaptation}) para absorber degradaciones físicas y variantes
+  paleográficas ausentes en el conjunto sintético.
 \end{enumerate}
 
-En síntesis, aunque los Modelos Ocultos de Markov sentaron las bases
-probabilísticas del reconocimiento de patrones secuenciales y conservan
-su valor por su transparencia estructural y bajo número de parámetros,
-las Redes Neuronales Convolucionales se consolidan como la herramienta
-idónea para la preservación digital y el procesamiento automatizado de
-sistemas de escritura indígenas como el náhuatl, combinando rigor
-geométrico, escalabilidad y precisión casi perfecta.
+En síntesis, aunque los Modelos Ocultos de Markov proporcionan una base
+probabilística transparente, compacta y rápida de entrenar en CPU, las
+Redes Neuronales Convolucionales regularizadas con normalización por
+lotes se consolidan como la alternativa más sólida para la clasificación
+automatizada de los glifos del alfabeto náhuatl, combinando preservación
+geométrica bidimensional, alta velocidad de inferencia y una precisión
+superior al \(99\%\).
 
 \bookmarksetup{startatroot}
 
@@ -6648,6 +7047,31 @@ geométrico, escalabilidad y precisión casi perfecta.
 
 \phantomsection\label{refs}
 \begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-abadi2016}
+Abadi, Martı́n, Paul Barham, Jianmin Chen, Zhifeng Chen, Andy Davis,
+Jeffrey Dean, Matthieu Devin, et~al. 2016. {«{TensorFlow}: A System for
+Large-Scale Machine Learning»}. En \emph{12th USENIX Symposium on
+Operating Systems Design and Implementation (OSDI 16)}, 265-83. USENIX
+Association. \url{https://doi.org/10.48550/arXiv.1605.08695}.
+
+\bibitem[\citeproctext]{ref-bakis1976}
+Bakis, Raimo. 1976. {«Continuous speech recognition via centisecond
+acoustic states»}. \emph{The Journal of the Acoustical Society of
+America} 59 (S1): S97. \url{https://doi.org/10.1121/1.2003011}.
+
+\bibitem[\citeproctext]{ref-baum1970}
+Baum, Leonard E., Ted Petrie, George Soules, y Norman Weiss. 1970. {«A
+maximization technique occurring in the statistical analysis of
+probabilistic functions of {Markov} chains»}. \emph{The Annals of
+Mathematical Statistics} 41 (1): 164-71.
+\url{https://doi.org/10.1214/aoms/1177697196}.
+
+\bibitem[\citeproctext]{ref-bladt2005}
+Bladt, Mogens, y Michael Sørensen. 2005. {«Statistical inference for
+discretely observed {Markov} jump processes»}. \emph{Journal of the
+Royal Statistical Society: Series B (Statistical Methodology)} 67 (3):
+395-410. \url{https://doi.org/10.1111/j.1467-9868.2005.00508.x}.
+
 \bibitem[\citeproctext]{ref-bottou2018}
 Bottou, Léon, Frank E. Curtis, y Jorge Nocedal. 2018. {«Optimization
 Methods for Large-Scale Machine Learning»}. \emph{SIAM Review} 60 (2):
@@ -6665,13 +7089,30 @@ Cohen, Gregory, Saeed Afshar, Jonathan Tapson, y André van Schaik. 2017.
 International Joint Conference on Neural Networks (IJCNN)}, 2921-26.
 \url{https://doi.org/10.1109/IJCNN.2017.7966217}.
 
+\bibitem[\citeproctext]{ref-dempster1977}
+Dempster, Arthur P., Nan M. Laird, y Donald B. Rubin. 1977. {«Maximum
+likelihood from incomplete data via the {EM} algorithm»}. \emph{Journal
+of the Royal Statistical Society: Series B (Methodological)} 39 (1):
+1-22. \url{https://doi.org/10.1111/j.2517-6161.1977.tb01600.x}.
+
 \bibitem[\citeproctext]{ref-efron1994}
 Efron, Bradley, y Robert J. Tibshirani. 1994. \emph{An Introduction to
 the Bootstrap}. Chapman; Hall/CRC.
 
+\bibitem[\citeproctext]{ref-forney1973}
+Forney, G. David. 1973. {«The {Viterbi} algorithm»}. \emph{Proceedings
+of the IEEE} 61 (3): 268-78.
+\url{https://doi.org/10.1109/PROC.1973.9030}.
+
 \bibitem[\citeproctext]{ref-goodfellow2016}
 Goodfellow, Ian, Yoshua Bengio, y Aaron Courville. 2016. \emph{Deep
 Learning}. MIT Press. \url{https://www.deeplearningbook.org/}.
+
+\bibitem[\citeproctext]{ref-harris2020}
+Harris, Charles R., K. Jarrod Millman, Stéfan J. van der Walt, Ralf
+Gommers, Pauli Virtanen, David Cournapeau, Eric Wieser, et~al. 2020.
+{«Array programming with {NumPy}»}. \emph{Nature} 585 (7825): 357-62.
+\url{https://doi.org/10.1038/s41586-020-2649-2}.
 
 \bibitem[\citeproctext]{ref-he2015}
 He, Kaiming, Xiangyu Zhang, Shaoqing Ren, y Jian Sun. 2015. {«Delving
@@ -6684,6 +7125,11 @@ Conference on Computer Vision (ICCV)}, 1026-34.
 ---------. 2016. {«Deep Residual Learning for Image Recognition»}. En
 \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern
 Recognition (CVPR)}, 770-78. \url{https://doi.org/10.1109/CVPR.2016.90}.
+
+\bibitem[\citeproctext]{ref-hmmlearn2024}
+hmmlearn developers. 2024. {«hmmlearn: Hidden {Markov} Models in
+{Python}, with scikit-learn like {API} (Versión 0.3.3)»}.
+\url{https://github.com/hmmlearn/hmmlearn}.
 
 \bibitem[\citeproctext]{ref-hornik1989}
 Hornik, Kurt, Maxwell Stinchcombe, y Halbert White. 1989. {«Multilayer
@@ -6733,6 +7179,13 @@ Optimization}. 2.ª ed. New York: Springer.
 Norris, J. R. 1998. \emph{Markov Chains}. Cambridge: Cambridge
 University Press.
 
+\bibitem[\citeproctext]{ref-pedregosa2011}
+Pedregosa, Fabian, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel,
+Bertrand Thirion, Olivier Grisel, Mathieu Blondel, et~al. 2011.
+{«Scikit-learn: Machine Learning in {Python}»}. \emph{Journal of Machine
+Learning Research} 12 (85): 2825-30.
+\url{https://doi.org/10.5555/1953048.2078195}.
+
 \bibitem[\citeproctext]{ref-plotz2009}
 Plötz, Thomas, y Gernot A. Fink. 2009. {«Markov models for offline
 handwriting recognition: a survey»}. \emph{International Journal on
@@ -6780,6 +7233,12 @@ Bregler. 2015. {«Efficient Object Localization Using Convolutional
 Networks»}. En \emph{Proceedings of the IEEE Conference on Computer
 Vision and Pattern Recognition (CVPR)}, 648-56.
 \url{https://doi.org/10.1109/CVPR.2015.7298664}.
+
+\bibitem[\citeproctext]{ref-viterbi1967}
+Viterbi, Andrew J. 1967. {«Error bounds for convolutional codes and an
+asymptotically optimum decoding algorithm»}. \emph{IEEE Transactions on
+Information Theory} 13 (2): 260-69.
+\url{https://doi.org/10.1109/TIT.1967.1054010}.
 
 \bibitem[\citeproctext]{ref-wager2013}
 Wager, Stefan, Sida Wang, y Percy Liang. 2013. {«Dropout Training as
